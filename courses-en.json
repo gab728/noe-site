@@ -1,0 +1,1042 @@
+{
+ "it": {
+  "lessons": 96,
+  "levels": [
+   {
+    "t": "Solid foundations",
+    "cecr": "A1 → A2",
+    "goal": "Talk about yourself and your daily life in the present, using the most common verbs and full sentences.",
+    "units": [
+     {
+      "t": "First words",
+      "goal": "Greet people, introduce yourself, order and get by with the phrases you need from day one."
+     },
+     {
+      "t": "Introducing yourself",
+      "goal": "Say who you are, where you're from, and what you do, and ask the same questions."
+     },
+     {
+      "t": "My everyday life",
+      "goal": "Describe your day, your habits, and the people around you."
+     },
+     {
+      "t": "The verbs you use all the time",
+      "goal": "Master the irregular present-tense verbs, a few at a time."
+     },
+     {
+      "t": "Around town: where, when, with whom",
+      "goal": "Find places, ask questions, buy, and order."
+     },
+     {
+      "t": "The people around me",
+      "goal": "Talk about your family, your friends, and what you like."
+     },
+     {
+      "t": "The present in motion",
+      "goal": "Say what's happening and what's about to happen, and build longer sentences."
+     }
+    ]
+   },
+   {
+    "t": "Telling and interacting",
+    "cecr": "A2",
+    "goal": "Tell what happened, make plans, travel on your own, and handle everyday situations.",
+    "units": [
+     {
+      "t": "Telling what happened",
+      "goal": "The passato prossimo, step by step."
+     },
+     {
+      "t": "Memories",
+      "goal": "The imperfect and the art of storytelling."
+     },
+     {
+      "t": "Traveling",
+      "goal": "Get by on your own in Italy."
+     },
+     {
+      "t": "Little words that stand in for others",
+      "goal": "Pronouns in conversation."
+     },
+     {
+      "t": "Plans and politeness",
+      "goal": "Talk about the future, make suggestions, accept, and decline."
+     },
+     {
+      "t": "Comparing and choosing",
+      "goal": "Compare, shop, and say what you prefer."
+     }
+    ]
+   },
+   {
+    "t": "Real conversations",
+    "cecr": "B1",
+    "goal": "Give your opinion, work in Italian, and follow a conversation between Italians.",
+    "units": [
+     {
+      "t": "At work",
+      "goal": "Common situations at work."
+     },
+     {
+      "t": "Building richer sentences",
+      "goal": "Advanced pronouns, relative clauses, and impersonal constructions."
+     },
+     {
+      "t": "Giving your opinion",
+      "goal": "The subjunctive and the art of debate."
+     },
+     {
+      "t": "Imagining and regretting",
+      "goal": "Hypotheticals, regrets, and what happened before."
+     },
+     {
+      "t": "Culture and free time",
+      "goal": "Talk about movies, books, and music."
+     },
+     {
+      "t": "Reporting what people say",
+      "goal": "Reported speech and the sequence of tenses."
+     }
+    ]
+   },
+   {
+    "t": "Speaking with ease",
+    "cecr": "B2",
+    "goal": "Make your case, add nuance, understand the media, and work without a safety net.",
+    "units": [
+     {
+      "t": "The sequence of tenses",
+      "goal": "The subjunctive in all its richness."
+     },
+     {
+      "t": "The media",
+      "goal": "Understand and discuss the news."
+     },
+     {
+      "t": "Work without a safety net",
+      "goal": "Negotiate, present, and persuade."
+     },
+     {
+      "t": "The living language",
+      "goal": "Registers, idioms, and Italy's regions."
+     },
+     {
+      "t": "Reading and storytelling",
+      "goal": "The passato remoto and written storytelling."
+     }
+    ]
+   },
+   {
+    "t": "Mastering nuance",
+    "cecr": "C1",
+    "goal": "Express yourself with precision, humor, and ease in any context.",
+    "units": [
+     {
+      "t": "Nuance and finesse",
+      "goal": "What sets a truly advanced speaker apart."
+     },
+     {
+      "t": "Literature and society",
+      "goal": "Authentic texts and big debates."
+     }
+    ]
+   }
+  ],
+  "sample": {
+   "title": "At the café: I'd like…",
+   "dlg": [
+    [
+     "Cameriere",
+     "Buongiorno! Prego?",
+     "Good morning! What can I get you?"
+    ],
+    [
+     "Léa",
+     "Buongiorno. Vorrei un cappuccino e un cornetto, per favore.",
+     "Good morning. I'd like a cappuccino and a croissant, please."
+    ],
+    [
+     "Cameriere",
+     "Ecco! Altro?",
+     "Here you go! Anything else?"
+    ],
+    [
+     "Léa",
+     "No, grazie. Quant'è?",
+     "No, thank you. How much is it?"
+    ],
+    [
+     "Cameriere",
+     "Tre euro.",
+     "Three euros."
+    ],
+    [
+     "Léa",
+     "Ecco. Grazie mille!",
+     "Here you go. Thank you very much!"
+    ],
+    [
+     "Cameriere",
+     "Grazie a Lei. Arrivederci!",
+     "Thank you, too. Goodbye!"
+    ]
+   ],
+   "vocab": [
+    [
+     "vorrei…",
+     "I'd like…"
+    ],
+    [
+     "un caffè",
+     "a coffee (an espresso)"
+    ],
+    [
+     "un cornetto",
+     "a croissant"
+    ],
+    [
+     "un panino",
+     "a sandwich"
+    ],
+    [
+     "una pizza",
+     "a pizza"
+    ],
+    [
+     "una birra",
+     "a beer"
+    ],
+    [
+     "una bottiglia d'acqua",
+     "a bottle of water"
+    ],
+    [
+     "il conto",
+     "the bill, the check"
+    ]
+   ]
+  }
+ },
+ "es": {
+  "lessons": 90,
+  "levels": [
+   {
+    "t": "Solid foundations",
+    "cecr": "A1 → A2",
+    "goal": "Talk about yourself and your daily life in the present, using the most common verbs and full sentences.",
+    "units": [
+     {
+      "t": "Introducing yourself",
+      "goal": "Say who you are, where you're from, and what you do, and ask the same questions."
+     },
+     {
+      "t": "My everyday life",
+      "goal": "Talk about your day, describe things, and say when things happen."
+     },
+     {
+      "t": "The verbs you use all the time",
+      "goal": "Master the common irregular present-tense verbs."
+     },
+     {
+      "t": "Around town: where, when, with whom",
+      "goal": "Find your way, go shopping, and order."
+     },
+     {
+      "t": "The people around me",
+      "goal": "Talk about your family and your tastes, and describe someone."
+     },
+     {
+      "t": "The present in motion",
+      "goal": "Say what's happening and what you're going to do, and link your ideas."
+     }
+    ]
+   },
+   {
+    "t": "Telling and interacting",
+    "cecr": "A2",
+    "goal": "Tell what happened, make plans, travel on your own, and handle everyday situations.",
+    "units": [
+     {
+      "t": "Telling what happened",
+      "goal": "Talk about your day, your weekend, and your experiences."
+     },
+     {
+      "t": "Memories",
+      "goal": "Recall your childhood, describe the past, and tell a story."
+     },
+     {
+      "t": "Traveling",
+      "goal": "Get by on your own when you travel, from the station to the hotel."
+     },
+     {
+      "t": "Little words that stand in for others",
+      "goal": "Use pronouns to avoid repeating yourself."
+     },
+     {
+      "t": "Plans and politeness",
+      "goal": "Make plans, give advice, make suggestions, and reply tactfully."
+     },
+     {
+      "t": "Comparing and choosing",
+      "goal": "Compare, choose, and buy."
+     }
+    ]
+   },
+   {
+    "t": "Real conversations",
+    "cecr": "B1",
+    "goal": "Give your opinion, work in Spanish, and follow a conversation between Spaniards.",
+    "units": [
+     {
+      "t": "At work",
+      "goal": "Work in Spanish: introduce yourself, write, make calls, and take part in a meeting."
+     },
+     {
+      "t": "Building richer sentences",
+      "goal": "Link, specify, and generalize."
+     },
+     {
+      "t": "Giving your opinion",
+      "goal": "Express opinions, wishes, doubts, and feelings."
+     },
+     {
+      "t": "Imagining and regretting",
+      "goal": "Talk about hypotheticals, express regrets, and tell stories precisely."
+     },
+     {
+      "t": "Culture and free time",
+      "goal": "Talk about movies, read the press, and understand idioms."
+     },
+     {
+      "t": "Reporting what people say",
+      "goal": "Report what others say and hold a real conversation."
+     }
+    ]
+   },
+   {
+    "t": "Speaking with ease",
+    "cecr": "B2",
+    "goal": "Make your case, add nuance, understand the media, and work without a safety net.",
+    "units": [
+     {
+      "t": "The subjunctive across time",
+      "goal": "Handle the subjunctive in every time frame."
+     },
+     {
+      "t": "The media",
+      "goal": "Understand and discuss the news."
+     },
+     {
+      "t": "Work without a safety net",
+      "goal": "Present, negotiate, and handle disagreement."
+     },
+     {
+      "t": "The living language",
+      "goal": "Understand registers and the diversity of Spanish."
+     },
+     {
+      "t": "Reading and storytelling",
+      "goal": "Read stories and write your own."
+     }
+    ]
+   },
+   {
+    "t": "Mastering nuance",
+    "cecr": "C1",
+    "goal": "Express yourself with precision, humor, and ease in any context.",
+    "units": [
+     {
+      "t": "Nuance and finesse",
+      "goal": "Refine the way you express yourself."
+     },
+     {
+      "t": "Literature and society",
+      "goal": "Read, debate, and speak naturally."
+     }
+    ]
+   }
+  ],
+  "sample": {
+   "title": "Grocery shopping: quantities",
+   "dlg": [
+    [
+     "Jorge",
+     "¡Buenos días! ¿Qué quería?",
+     "Good morning! What can I get you?"
+    ],
+    [
+     "Marta",
+     "Buenos días. Me pone un kilo de tomates y medio kilo de cebollas, por favor.",
+     "Good morning. Could I have a kilo of tomatoes and half a kilo of onions, please?"
+    ],
+    [
+     "Jorge",
+     "Aquí tiene. ¿Algo más?",
+     "Here you go. Anything else?"
+    ],
+    [
+     "Marta",
+     "Sí. ¿Cuánto cuestan las fresas?",
+     "Yes. How much are the strawberries?"
+    ],
+    [
+     "Jorge",
+     "Cuatro euros el kilo. Son de Huelva y están muy dulces.",
+     "Four euros a kilo. They're from Huelva and they're really sweet."
+    ],
+    [
+     "Marta",
+     "Pues medio kilo de fresas. Y también quería una docena de huevos.",
+     "Then half a kilo of strawberries. And I'd also like a dozen eggs."
+    ],
+    [
+     "Jorge",
+     "Muy bien. ¿Algo más?",
+     "Very good. Anything else?"
+    ],
+    [
+     "Marta",
+     "No, nada más, gracias. ¿Cuánto es?",
+     "No, nothing else, thanks. How much is that?"
+    ],
+    [
+     "Jorge",
+     "Son ocho euros con cincuenta. ¿Con tarjeta o en efectivo?",
+     "That's eight euros fifty. Card or cash?"
+    ]
+   ],
+   "vocab": [
+    [
+     "el kilo",
+     "the kilo"
+    ],
+    [
+     "medio kilo",
+     "half a kilo"
+    ],
+    [
+     "cien gramos",
+     "a hundred grams"
+    ],
+    [
+     "la docena",
+     "the dozen"
+    ],
+    [
+     "la botella",
+     "the bottle"
+    ],
+    [
+     "la lata",
+     "the can, the tin"
+    ],
+    [
+     "el paquete",
+     "the package, the packet"
+    ],
+    [
+     "el mercado",
+     "the market"
+    ]
+   ]
+  }
+ },
+ "fr": {
+  "lessons": 90,
+  "levels": [
+   {
+    "t": "Solid foundations",
+    "cecr": "A1 → A2",
+    "goal": "Talk about yourself and your daily life in the present, with the most frequent verbs and complete sentences.",
+    "units": [
+     {
+      "t": "Introducing yourself",
+      "goal": "Say who you are, where you're from, what you do, and ask the same questions."
+     },
+     {
+      "t": "My everyday life",
+      "goal": "Describe your day, say the time and the date, describe places and things."
+     },
+     {
+      "t": "The verbs you use all the time",
+      "goal": "Master the most frequent irregular verbs of the present."
+     },
+     {
+      "t": "In town: where, what and how much",
+      "goal": "Find your way, shop, order at a café or restaurant."
+     },
+     {
+      "t": "The people around me",
+      "goal": "Talk about your family, your tastes, describe someone."
+     },
+     {
+      "t": "The present in motion",
+      "goal": "Say what is happening, what you're going to do, and link your ideas."
+     }
+    ]
+   },
+   {
+    "t": "Telling and interacting",
+    "cecr": "A2",
+    "goal": "Tell what happened, make plans, travel on your own, handle everyday situations.",
+    "units": [
+     {
+      "t": "Telling what happened",
+      "goal": "Tell about your day, your weekend, your experiences."
+     },
+     {
+      "t": "Memories",
+      "goal": "Talk about your childhood, describe the past, tell a story."
+     },
+     {
+      "t": "Travelling",
+      "goal": "Get by on your own when travelling, from the station to the hotel."
+     },
+     {
+      "t": "The little words that replace",
+      "goal": "Avoid repetition with pronouns."
+     },
+     {
+      "t": "Plans and politeness",
+      "goal": "Make plans, give advice, invite and answer tactfully."
+     },
+     {
+      "t": "Comparing and choosing",
+      "goal": "Compare, choose, buy."
+     }
+    ]
+   },
+   {
+    "t": "Real conversations",
+    "cecr": "B1",
+    "goal": "Give your opinion, work in French, follow a conversation between French speakers.",
+    "units": [
+     {
+      "t": "At work",
+      "goal": "Work in French: introduce yourself, write, call, take part in a meeting."
+     },
+     {
+      "t": "Building richer sentences",
+      "goal": "Link, specify, generalize."
+     },
+     {
+      "t": "Giving your opinion",
+      "goal": "Express opinions, wishes, doubts and feelings."
+     },
+     {
+      "t": "Imagining and regretting",
+      "goal": "Make hypotheses, express regrets, narrate precisely."
+     },
+     {
+      "t": "Culture and leisure",
+      "goal": "Talk about films and books, read the press, understand idioms."
+     },
+     {
+      "t": "Reporting what people say",
+      "goal": "Report what others say and hold a real conversation."
+     }
+    ]
+   },
+   {
+    "t": "Speaking with ease",
+    "cecr": "B2",
+    "goal": "Argue, nuance, understand the media, work without a safety net.",
+    "units": [
+     {
+      "t": "The subjunctive, further",
+      "goal": "Handle the subjunctive across time and after conjunctions."
+     },
+     {
+      "t": "The media",
+      "goal": "Understand and discuss the news."
+     },
+     {
+      "t": "Working without a safety net",
+      "goal": "Present, negotiate, handle a disagreement."
+     },
+     {
+      "t": "Living language",
+      "goal": "Understand registers and the diversity of French."
+     },
+     {
+      "t": "Reading and narrating",
+      "goal": "Read stories and write your own."
+     }
+    ]
+   },
+   {
+    "t": "Mastering the nuances",
+    "cecr": "C1",
+    "goal": "Express yourself with precision, humor and naturalness in every context.",
+    "units": [
+     {
+      "t": "Nuance and finesse",
+      "goal": "Refine your expression."
+     },
+     {
+      "t": "Literature and society",
+      "goal": "Read, debate and speak naturally."
+     }
+    ]
+   }
+  ],
+  "sample": {
+   "title": "At the café and the restaurant",
+   "dlg": [
+    [
+     "Julien",
+     "Bonsoir Madame, bonsoir Monsieur. Voici la carte.",
+     "Good evening, ma'am, good evening, sir. Here's the menu."
+    ],
+    [
+     "Chloé",
+     "Merci. Le plat du jour, qu'est-ce que c'est ?",
+     "Thank you. What's today's special?"
+    ],
+    [
+     "Julien",
+     "C'est un bœuf bourguignon. Et en entrée, il y a une soupe à l'oignon.",
+     "It's beef bourguignon. And as a starter, there's onion soup."
+    ],
+    [
+     "Nicolas",
+     "Pour moi, le menu à vingt-deux euros : la soupe et le bœuf bourguignon.",
+     "For me, the twenty-two-euro set menu: the soup and the beef bourguignon."
+    ],
+    [
+     "Chloé",
+     "Je vais prendre un steak frites, s'il vous plaît.",
+     "I'll have steak and fries, please."
+    ],
+    [
+     "Julien",
+     "Très bien. Quelle cuisson pour le steak ?",
+     "Very good. How would you like your steak?"
+    ],
+    [
+     "Chloé",
+     "À point, s'il vous plaît. Et une carafe d'eau : je ne bois pas de vin ce soir.",
+     "Medium, please. And a jug of water: I'm not drinking wine tonight."
+    ],
+    [
+     "Nicolas",
+     "Moi, je prends un verre de vin rouge. J'adore le vin de Bourgogne !",
+     "I'll have a glass of red wine. I love Burgundy wine!"
+    ],
+    [
+     "Julien",
+     "Parfait. Un verre de bourgogne et une carafe d'eau : j'arrive tout de suite !",
+     "Perfect. A glass of Burgundy and a jug of water: I'll be right back!"
+    ]
+   ],
+   "vocab": [
+    [
+     "boire",
+     "to drink"
+    ],
+    [
+     "la carte",
+     "the menu"
+    ],
+    [
+     "le menu",
+     "the set menu"
+    ],
+    [
+     "l'entrée (f.)",
+     "the starter, the appetizer"
+    ],
+    [
+     "le plat",
+     "the main course; the dish"
+    ],
+    [
+     "le plat du jour",
+     "today's special"
+    ],
+    [
+     "le dessert",
+     "the dessert"
+    ],
+    [
+     "l'addition (f.)",
+     "the check"
+    ]
+   ]
+  }
+ },
+ "de": {
+  "lessons": 90,
+  "levels": [
+   {
+    "t": "Solid foundations",
+    "cecr": "A1 → A2",
+    "goal": "Talk about yourself and your daily life in the present, using the most common verbs, the first three cases, and well-built sentences.",
+    "units": [
+     {
+      "t": "Introducing yourself",
+      "goal": "Say who you are, where you're from, and what you do, and ask the same questions."
+     },
+     {
+      "t": "My everyday life",
+      "goal": "Count, tell the time and the days, and describe your day with the verb in the right place."
+     },
+     {
+      "t": "The verbs you use all the time",
+      "goal": "Strong verbs, the accusative, separable verbs, and modals: the heart of the German sentence."
+     },
+     {
+      "t": "In town: where, how much, how",
+      "goal": "Find your way around, shop, order at a restaurant, ask for directions."
+     },
+     {
+      "t": "The people around me",
+      "goal": "Talk about your family and your tastes, describe someone."
+     },
+     {
+      "t": "Going, planning, connecting",
+      "goal": "Say where you're going, talk about your plans, and connect your ideas."
+     }
+    ]
+   },
+   {
+    "t": "Telling stories and interacting",
+    "cecr": "A2",
+    "goal": "Tell what happened, explain why, travel on your own, describe and compare.",
+    "units": [
+     {
+      "t": "Telling what happened",
+      "goal": "Talk about your day, your weekend, your recent memories."
+     },
+     {
+      "t": "Explaining and telling stories",
+      "goal": "Say why, report what you think, and tell your memories."
+     },
+     {
+      "t": "Traveling",
+      "goal": "Get by on your own when traveling, from the train station to the hotel, and when things go wrong."
+     },
+     {
+      "t": "At home",
+      "goal": "Describe your home, your things, and your loved ones with correctly declined adjectives."
+     },
+     {
+      "t": "Plans and politeness",
+      "goal": "Talk about the future, suggest, advise, and respond tactfully."
+     },
+     {
+      "t": "Comparing and choosing",
+      "goal": "Compare, choose, buy."
+     }
+    ]
+   },
+   {
+    "t": "Real conversations",
+    "cecr": "B1",
+    "goal": "Give your opinion, work in German, imagine, and follow a conversation between Germans.",
+    "units": [
+     {
+      "t": "At work",
+      "goal": "Work in German: introduce yourself, write, make phone calls, take part in a meeting."
+     },
+     {
+      "t": "Building rich sentences",
+      "goal": "Connect, specify, and enrich your sentences."
+     },
+     {
+      "t": "Giving your opinion",
+      "goal": "Express opinions, certainty, doubt, and disagreement."
+     },
+     {
+      "t": "Culture and stories",
+      "goal": "Talk about a book or a film, read the press, understand idioms."
+     },
+     {
+      "t": "Imagining and regretting",
+      "goal": "Make hypotheses, express polite wishes, and voice regrets."
+     },
+     {
+      "t": "Reporting what people say",
+      "goal": "Report what others say and hold a real conversation."
+     }
+    ]
+   },
+   {
+    "t": "Speaking with ease",
+    "cecr": "B2",
+    "goal": "Argue, add nuance, understand the media, work without a safety net.",
+    "units": [
+     {
+      "t": "The verb, further",
+      "goal": "Handle modals of supposition, the double infinitive, and the future of supposition."
+     },
+     {
+      "t": "The media",
+      "goal": "Understand and discuss the news."
+     },
+     {
+      "t": "Work without a safety net",
+      "goal": "Present, negotiate, handle disagreement."
+     },
+     {
+      "t": "The living language",
+      "goal": "Master verb prefixes, spoken particles, and registers."
+     },
+     {
+      "t": "Storytelling and crossing borders",
+      "goal": "Write a story and recognize the German of Austria and Switzerland."
+     }
+    ]
+   },
+   {
+    "t": "Mastering the nuances",
+    "cecr": "C1",
+    "goal": "Express yourself precisely, with humor and naturally, in every context.",
+    "units": [
+     {
+      "t": "Nuance and finesse",
+      "goal": "Refine your written and spoken expression."
+     },
+     {
+      "t": "Literature and society",
+      "goal": "Read, debate, and speak naturally."
+     }
+    ]
+   }
+  ],
+  "sample": {
+   "title": "The accusative: einen Kaffee, bitte",
+   "dlg": [
+    [
+     "Herr Wolf",
+     "Guten Tag, Frau Schneider! Wir suchen eine Wohnung in Frankfurt. Wir haben zwei Kinder.",
+     "Good afternoon, Ms. Schneider! We're looking for an apartment in Frankfurt. We have two children."
+    ],
+    [
+     "Frau Schneider",
+     "Guten Tag, Herr Wolf! Die Wohnung hat drei Zimmer, eine Küche und ein Bad.",
+     "Good afternoon, Mr. Wolf! The apartment has three rooms, a kitchen, and a bathroom."
+    ],
+    [
+     "Herr Wolf",
+     "Gibt es einen Balkon?",
+     "Is there a balcony?"
+    ],
+    [
+     "Frau Schneider",
+     "Ja, es gibt einen Balkon, aber es gibt keinen Garten.",
+     "Yes, there's a balcony, but there's no yard."
+    ],
+    [
+     "Herr Wolf",
+     "Kein Problem. Und gibt es einen Keller?",
+     "No problem. And is there a basement?"
+    ],
+    [
+     "Frau Schneider",
+     "Ja, der Keller ist groß. Aber es gibt keinen Aufzug. Haben Sie einen Hund?",
+     "Yes, the basement is big. But there's no elevator. Do you have a dog?"
+    ],
+    [
+     "Herr Wolf",
+     "Nein, wir haben keinen Hund, aber wir haben eine Katze.",
+     "No, we don't have a dog, but we have a cat."
+    ],
+    [
+     "Frau Schneider",
+     "Eine Katze ist kein Problem. Die Wohnung kostet tausendzweihundert Euro.",
+     "A cat is no problem. The apartment costs twelve hundred euros."
+    ],
+    [
+     "Herr Wolf",
+     "Gut. Ich finde die Wohnung sehr schön. Wir nehmen sie!",
+     "Good. I think the apartment is very nice. We'll take it!"
+    ]
+   ],
+   "vocab": [
+    [
+     "haben (du hast, er hat)",
+     "to have"
+    ],
+    [
+     "der Bruder (pl. die Brüder)",
+     "brother"
+    ],
+    [
+     "die Schwester (pl. die Schwestern)",
+     "sister"
+    ],
+    [
+     "der Sohn (pl. die Söhne)",
+     "son"
+    ],
+    [
+     "die Tochter (pl. die Töchter)",
+     "daughter"
+    ],
+    [
+     "der Hund (pl. die Hunde)",
+     "dog"
+    ],
+    [
+     "die Küche (pl. die Küchen)",
+     "kitchen"
+    ],
+    [
+     "das Bad (pl. die Bäder)",
+     "bathroom"
+    ]
+   ]
+  }
+ },
+ "he": {
+  "lessons": 59,
+  "levels": [
+   {
+    "t": "The alef-bet",
+    "cecr": "A0",
+    "goal": "Read and write Hebrew with vowel marks, and say your first sentences.",
+    "units": [
+     {
+      "t": "First letters, first words",
+      "goal": "Understand reading direction and vowels, read your first words, and say hello."
+     },
+     {
+      "t": "All the letters",
+      "goal": "Know all 22 letters, their final forms, and the letters with two sounds."
+     },
+     {
+      "t": "Reading like an Israeli",
+      "goal": "Read without vowel marks using vowel letters, and pronounce sounds borrowed from other languages."
+     }
+    ]
+   },
+   {
+    "t": "First steps in Hebrew",
+    "cecr": "A1",
+    "goal": "Introduce yourself, talk about your daily life in the present, ask for directions, and order.",
+    "units": [
+     {
+      "t": "Introducing yourself",
+      "goal": "Say who you are, where you're from, and what you do, and ask the same questions."
+     },
+     {
+      "t": "The present tense",
+      "goal": "Say what you do, what you want, and what you like, in the present."
+     },
+     {
+      "t": "Everyday life",
+      "goal": "Talk about your family, your things, the time, and the days of the week."
+     },
+     {
+      "t": "Around town",
+      "goal": "Get around, ask for directions, and take public transportation."
+     }
+    ]
+   },
+   {
+    "t": "Telling stories",
+    "cecr": "A2",
+    "goal": "Tell what you did, and talk about your plans and about life in Israel.",
+    "units": [
+     {
+      "t": "The past tense",
+      "goal": "Talk about your day, your weekend, a trip."
+     },
+     {
+      "t": "Plans and the future",
+      "goal": "Talk about your plans and make plans with friends."
+     },
+     {
+      "t": "Living in Israel",
+      "goal": "Talk about holidays, make comparisons, and describe your daily life with more verbs."
+     }
+    ]
+   },
+   {
+    "t": "Expressing yourself with nuance",
+    "cecr": "B1",
+    "goal": "Give your opinion, talk about hypotheticals, and read an article without vowel marks.",
+    "units": [
+     {
+      "t": "Opinions and discussions",
+      "goal": "Make your case, add nuance, and talk about hypotheticals."
+     },
+     {
+      "t": "Everyday Hebrew",
+      "goal": "Understand spoken Hebrew and read an authentic text."
+     }
+    ]
+   }
+  ],
+  "sample": {
+   "title": "Shalom! Reading direction",
+   "dlg": [
+    [
+     "Noa",
+     "שָׁלוֹם! אֲנִי נֹעָה.",
+     "Hello! I'm Noa. [shalom! ani No'a.]"
+    ],
+    [
+     "Léo",
+     "שָׁלוֹם, נֹעָה! אֲנִי לֵאוֹ.",
+     "Hello, Noa! I'm Léo. [shalom, No'a! ani Léo.]"
+    ],
+    [
+     "Noa",
+     "מָה שְׁלוֹמְךָ?",
+     "How are you? [ma shlomkha?]"
+    ],
+    [
+     "Léo",
+     "טוֹב, תּוֹדָה! וּמָה שְׁלוֹמֵךְ?",
+     "Fine, thanks! And how are you? [tov, toda! u-ma shlomekh?]"
+    ],
+    [
+     "Noa",
+     "טוֹב מְאוֹד. שָׁלוֹם, לֵאוֹ!",
+     "Very good. Goodbye, Léo! [tov me'od. shalom, Léo!]"
+    ],
+    [
+     "Léo",
+     "שָׁלוֹם!",
+     "Goodbye! [shalom!]"
+    ]
+   ],
+   "vocab": [
+    [
+     "שָׁלוֹם",
+     "hello, goodbye, peace [shalom]"
+    ],
+    [
+     "מָה",
+     "what? [ma]"
+    ],
+    [
+     "לָמָּה",
+     "why? [lama]"
+    ],
+    [
+     "שָׁם",
+     "there [sham]"
+    ],
+    [
+     "אֲנִי",
+     "I, me [ani]"
+    ],
+    [
+     "מָה שְׁלוֹמְךָ?",
+     "how are you? (to a man) [ma shlomkha?]"
+    ],
+    [
+     "מָה שְׁלוֹמֵךְ?",
+     "how are you? (to a woman) [ma shlomekh?]"
+    ],
+    [
+     "טוֹב",
+     "good, well [tov]"
+    ]
+   ]
+  }
+ }
+}

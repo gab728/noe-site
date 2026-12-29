@@ -1,9 +1,11 @@
 // Site de NOE (application éditée par GBH) — noelang.app.
-//   node build.mjs   → index.html, aide.html, confidentialite.html, mentions-legales.html, 404.html, robots.txt, sitemap.xml, CNAME
-// Trois langues (français, anglais, espagnol) à la même adresse : le texte des trois est dans la page, le script masque les autres.
+//   node build.mjs   → index.html (anglais, marché américain), fr/, es/, learn-*/, aide.html, confidentialite.html, mentions-legales.html, 404.html, robots.txt, sitemap.xml, CNAME
+// Accueil : une adresse par langue (/, /fr/, /es/), reliées par hreflang. Pages /learn-*/ : en anglais, d'après courses-en.json (scripts/sync-courses.mjs).
+// Aide, confidentialité, mentions légales : trois langues à la même adresse (l'App Store y pointe), le script masque les autres.
+// Pas de formule gratuite (réglage FREE_PLAN de l'app coupé) : 7 jours d'essai, puis abonnement. Ne pas réécrire « gratuit chaque jour » sans vérifier.
 // Exigence d'Apple : le nom complet de la société éditrice (GBH) est visible sur chaque page (pied de page), aide et contact publics.
 // L'aide et la confidentialité viennent de l'app (app-legal.json, mis à jour par scripts/sync-app.mjs).
-import { readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, rmSync, mkdirSync } from "node:fs";
 
 const cfg = JSON.parse(readFileSync(new URL("./site.json", import.meta.url), "utf8"));
 const LEGAL = JSON.parse(readFileSync(new URL("./app-legal.json", import.meta.url), "utf8"));
@@ -11,6 +13,10 @@ const DOMAIN = (cfg.domain || "").trim();
 const EMAIL = DOMAIN ? `contact@${DOMAIN}` : cfg.fallbackEmail;
 const BASE = DOMAIN ? `https://${DOMAIN}/` : cfg.fallbackBase;
 const APP = "https://gab728.github.io/Italiano-passo-passo/";
+const APPLE_ID = "6837946015";
+const STORE = `https://apps.apple.com/app/id${APPLE_ID}`; // sans pays : Apple ouvre la boutique du visiteur
+const COURSES = JSON.parse(readFileSync(new URL("./courses-en.json", import.meta.url), "utf8"));
+const HOMES = { en: "/", fr: "/fr/", es: "/es/" };
 const PLANE = readFileSync(new URL("./assets/plane.svg", import.meta.url), "utf8").trim();
 const YEAR = new Date().getFullYear();
 const L3 = ["fr", "en", "es"];
@@ -23,7 +29,8 @@ const CO = {
 };
 
 // Texte dans les trois langues (l'espagnol reprend l'anglais s'il manque).
-const T = (fr, en, es = en, tag = "span") => `<${tag} data-l="fr">${fr}</${tag}><${tag} data-l="en">${en}</${tag}><${tag} data-l="es">${es}</${tag}>`;
+let ONE = null; // langue unique de la page en cours ; null = les trois dans la page
+const T = (fr, en, es = en, tag = "span") => ONE ? { fr, en, es }[ONE] : `<${tag} data-l="fr">${fr}</${tag}><${tag} data-l="en">${en}</${tag}><${tag} data-l="es">${es}</${tag}>`;
 const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
 const fixApp = (h) => h.replaceAll(LEGAL.CONTACT, EMAIL).replace(/confidentialite\.html#(en|es)/g, "confidentialite.html");
 const editor = {
@@ -32,55 +39,57 @@ const editor = {
   es: `NOE es una aplicación editada por <b>GBH</b>, sociedad por acciones simplificada francesa con un capital de 1.000 €, ${CO.street}, ${CO.city}, Francia — Registro Mercantil de París ${CO.siren}.`,
 };
 
-function page({ file, title, desc, body, home = false }) {
-  const url = BASE + (file === "index.html" ? "" : file);
+function page({ file, title, desc, body, lang = null, alts = null, ld = null, noindex = false }) {
+  const url = BASE + file.replace(/index\.html$/, "");
+  const sw = lang ? Object.keys(HOMES).map((l) => `<a href="${HOMES[l]}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")
+    : L3.map((l) => `<button type="button" data-set="${l}" lang="${l}">${l.toUpperCase()}</button>`).join("");
+  const h = lang ? HOMES[lang] : "/", hash = lang ? `#${lang}` : "";
   return `<!doctype html>
-<html lang="fr">
+<html lang="${lang || "en"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-<link rel="canonical" href="${url}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+${alts ? Object.entries(alts).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${BASE}${p.slice(1)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${BASE}">` : ""}
+<meta name="apple-itunes-app" content="app-id=${APPLE_ID}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NOE">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${BASE}assets/noe-256.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${BASE}assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EAF3FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1016" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/noe-64.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/noe-180.png">
-<link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-${home ? `<script type="application/ld+json">${JSON.stringify({
-    "@context": "https://schema.org", "@type": "MobileApplication", name: "NOE", url: BASE, applicationCategory: "EducationalApplication",
-    operatingSystem: "iOS, Android, Web", inLanguage: L3, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-    publisher: { "@type": "Organization", name: CO.name, legalName: CO.name, email: EMAIL, vatID: CO.vat,
-      address: { "@type": "PostalAddress", streetAddress: CO.street, postalCode: "75008", addressLocality: "Paris", addressCountry: "FR" } },
-  })}</script>` : ""}
+<link rel="icon" href="/assets/noe-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/noe-180.png">
+<link rel="preload" href="/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
 <script>
-/* Langue : #en ou #es dans l'adresse, sinon le dernier choix, sinon celle du navigateur (français par défaut). */
+${lang ? `document.documentElement.className = "js";${file === "index.html" ? ' (function () { var h = { "#fr": "/fr/", "#es": "/es/" }[location.hash]; if (h) location.replace(h); })();' : ""}` : `/* Langue : #fr, #en ou #es dans l'adresse, sinon le dernier choix, sinon celle du navigateur (anglais par défaut). */
 (function () { var d = document.documentElement, h = (location.hash.match(/^#(fr|en|es)$/) || [])[1], l = h || ""; try { l = l || localStorage.getItem("noe-lang") || ""; } catch (e) {}
-  if (!l) { var n = (navigator.language || "fr").slice(0, 2).toLowerCase(); l = n === "fr" || n === "es" ? n : "en"; } d.lang = l; d.className = "js"; })();
+  if (!l) { var n = (navigator.language || "en").slice(0, 2).toLowerCase(); l = n === "fr" || n === "es" ? n : "en"; } d.lang = l; d.className = "js"; })();`}
 </script>
 </head>
 <body>
 <a class="skip" href="#main">${T("Aller au contenu", "Skip to content", "Ir al contenido")}</a>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="./" aria-label="NOE"><img src="assets/noe-64.png" width="34" height="34" alt="">NOE</a>
+    <a class="logo" href="${h}" aria-label="NOE"><img src="/assets/noe-64.png" width="34" height="34" alt="">NOE</a>
     <nav class="nav" aria-label="Navigation">
-      <a class="opt" href="./#comment">${T("Comment ça marche", "How it works", "Cómo funciona")}</a>
-      <a class="opt" href="./#formules">${T("Formules", "Plans", "Planes")}</a>
-      <a class="opt" href="aide.html">${T("Aide", "Help", "Ayuda")}</a>
+      <a class="opt" href="${h}#how">${T("Comment ça marche", "How it works", "Cómo funciona")}</a>
+      <a class="opt" href="${h}#plans">${T("Formules", "Pricing", "Precios")}</a>
+      <a class="opt" href="/aide.html${hash}">${T("Aide", "Help", "Ayuda")}</a>
     </nav>
     <div class="langs-switch" role="group" aria-label="Langue · Language · Idioma">
-      ${L3.map((l) => `<button type="button" data-set="${l}" lang="${l}">${l.toUpperCase()}</button>`).join("")}
+      ${sw}
     </div>
-    <a class="btn primary sm try" href="${APP}">${T("Essayer", "Try it", "Probar")}</a>
+    <a class="btn primary sm try" href="${STORE}">${T("Télécharger", "Get the app", "Descargar")}</a>
   </div>
 </header>
 <main id="main">
@@ -88,14 +97,16 @@ ${body}
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><img src="assets/noe-64.png" width="40" height="40" alt=""><div><b>NOE</b><br>${T("Apprends une langue en parlant.", "Learn a language by speaking.", "Aprende un idioma hablando.")}</div></div>
+    <div class="foot-brand"><img src="/assets/noe-64.png" width="40" height="40" alt=""><div><b>NOE</b><br>${T("Apprends une langue en parlant.", "Learn a language by speaking.", "Aprende un idioma hablando.")}</div></div>
     <p class="editor">${T(editor.fr, editor.en, editor.es)}</p>
     <div class="foot-row">
       <div>© ${YEAR} GBH · ${mail}</div>
       <nav aria-label="Liens">
-        <a href="aide.html">${T("Aide et assistance", "Help and support", "Ayuda y soporte")}</a>
-        <a href="confidentialite.html">${T("Confidentialité", "Privacy", "Privacidad")}</a>
-        <a href="mentions-legales.html">${T("Mentions légales", "Legal notice", "Aviso legal")}</a>
+        ${lang === "en" ? LEARN.map((c) => `<a href="/${c.slug}/">Learn ${c.name}</a>`).join("\n        ") : ""}
+        <a href="${STORE}">App Store</a>
+        <a href="/aide.html${hash}">${T("Aide et assistance", "Help and support", "Ayuda y soporte")}</a>
+        <a href="/confidentialite.html${hash}">${T("Confidentialité", "Privacy", "Privacidad")}</a>
+        <a href="/mentions-legales.html${hash}">${T("Mentions légales", "Legal notice", "Aviso legal")}</a>
       </nav>
     </div>
   </div>
@@ -106,6 +117,8 @@ ${body}
   function mark() { for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-set") === d.lang ? "true" : "false"); }
   for (var i = 0; i < bs.length; i++) bs[i].onclick = function () { d.lang = this.getAttribute("data-set"); try { localStorage.setItem("noe-lang", d.lang); } catch (e) {} mark(); };
   mark();
+  /* Accueil anglais : propose la version dans la langue du navigateur, sans rediriger. */
+  var sg = document.querySelector("[data-suggest='" + (navigator.language || "").slice(0, 2).toLowerCase() + "']"); if (sg) sg.hidden = false;
   var top = document.getElementById("top"), on = function () { top.classList.toggle("scrolled", window.scrollY > 4); };
   window.addEventListener("scroll", on, { passive: true }); on();
   /* Apparition au défilement (le contenu reste visible sans JavaScript ou si l'observateur manque). */
@@ -120,7 +133,7 @@ ${body}
 `;
 }
 
-const shot = (i, alt, extra = "") => `<picture><source srcset="assets/noe-${i}.webp" type="image/webp"><img src="assets/noe-${i}.jpg" width="520" height="1130" decoding="async" alt="${alt}"${extra}></picture>`;
+const shot = (i, alt, extra = "") => `<picture><source srcset="/assets/noe-${ONE}-${i}.webp" type="image/webp"><img src="/assets/noe-${ONE}-${i}.jpg" width="520" height="1130" decoding="async" alt="${alt}"${extra}></picture>`;
 const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const I = {
   globe: icon('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/>'),
@@ -134,12 +147,14 @@ const I = {
   spark: icon('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>'),
 };
 
-const langs = [["🇮🇹", "Italien", "Italian", "Italiano"], ["🇪🇸", "Espagnol", "Spanish", "Español"], ["🇬🇧", "Anglais", "English", "Inglés"], ["🇫🇷", "Français", "French", "Francés"], ["🇮🇱", "Hébreu", "Hebrew", "Hebreo"]];
+// Langues proposées selon la langue du visiteur ; code → [drapeau, fr, en, es]
+const LANGS = { it: ["🇮🇹", "Italien", "Italian", "Italiano"], es: ["🇪🇸", "Espagnol", "Spanish", "Español"], en: ["🇬🇧", "Anglais", "English", "Inglés"], fr: ["🇫🇷", "Français", "French", "Francés"], de: ["🇩🇪", "Allemand", "German", "Alemán"], he: ["🇮🇱", "Hébreu", "Hebrew", "Hebreo"] };
+const ORDER = { en: ["es", "fr", "it", "de", "he"], fr: ["it", "en", "es", "de", "he"], es: ["en", "it", "fr", "de", "he"] };
 const hellos = [["Ciao!", "it"], ["¡Hola!", "es"], ["Hello!", "en"], ["Bonjour !", "fr"], ["שָׁלוֹם", "he"]];
 
 const steps = [
   [I.globe, "Choisis ta langue", "Pick your language", "Elige tu idioma",
-    "Italien, espagnol, anglais, français ou hébreu, du tout début jusqu'au niveau intermédiaire.", "Italian, Spanish, English, French or Hebrew, from the very beginning to intermediate level.", "Italiano, español, inglés, francés o hebreo, desde cero hasta nivel intermedio."],
+    "Italien, anglais, espagnol, allemand ou hébreu, en partant de zéro.", "Spanish, French, Italian, German or Hebrew, starting from zero.", "Inglés, italiano, francés, alemán o hebreo, empezando desde cero."],
   [I.book, "Une leçon courte par jour", "One short lesson a day", "Una lección corta al día",
     "Quelques minutes : les mots dits par Lino, une explication claire, des exercices corrigés tout de suite.", "A few minutes: words spoken by Lino, a clear explanation, exercises corrected instantly.", "Unos minutos: palabras dichas por Lino, una explicación clara, ejercicios corregidos al instante."],
   [I.mic, "Parle à voix haute", "Speak out loud", "Habla en voz alta",
@@ -151,88 +166,105 @@ const features = [
     "Vocabulaire dit par Lino, phrases à trous, traductions : chaque réponse est corrigée à la seconde, avec un indice si tu bloques.",
     "Vocabulary spoken by Lino, fill-in-the-blanks, translations: every answer is corrected in a second, with a hint if you get stuck.",
     "Vocabulario dicho por Lino, frases para completar, traducciones: cada respuesta se corrige al momento, con una pista si te atascas."],
-  [1, "De vraies conversations, à voix haute", "Real conversations, out loud", "Conversaciones reales, en voz alta",
-    "Commander un café à Rome, réserver une chambre à Madrid, parler de ta journée : tu parles, le personnage te répond avec une voix naturelle.",
-    "Order a coffee in Rome, book a room in Madrid, talk about your day: you speak, the character answers with a natural voice.",
-    "Pedir un café en Roma, reservar una habitación en Madrid, hablar de tu día: tú hablas y el personaje responde con una voz natural."],
+  [1, "Des conversations à voix haute", "Speak out loud from day one", "Conversaciones en voz alta",
+    "Commander un café à Rome, réserver une chambre à Madrid, parler de ta journée : tu parles, un personnage animé par l'IA te répond à voix haute et te corrige en douceur.",
+    "Order a coffee in Rome, book a room in Madrid, talk about your day: you speak, and an AI character answers out loud and gently corrects you.",
+    "Pedir un café en Roma, reservar una habitación en Madrid, hablar de tu día: tú hablas y un personaje con IA te responde en voz alta y te corrige con suavidad."],
   [3, "Un parcours qui avance avec toi", "A path that moves with you", "Un recorrido que avanza contigo",
-    "Chaque jour, ton billet pour la leçon suivante. Le parcours va du débutant à l'intermédiaire (B1) et revient sur les mots que tu oublies.",
-    "Every day, your ticket to the next lesson. The path goes from beginner to intermediate (B1) and brings back the words you forget.",
-    "Cada día, tu billete para la siguiente lección. El recorrido va de principiante a intermedio (B1) y repasa las palabras que olvidas."],
-  [4, "Une série qui donne envie de revenir", "A streak that keeps you coming back", "Una racha que da ganas de volver",
-    "Objectif du jour, série de jours d'affilée, petites fêtes quand tu réussis : l'habitude s'installe sans effort.",
-    "Daily goal, day streak, little celebrations when you succeed: the habit builds itself.",
-    "Objetivo del día, racha de días seguidos, pequeñas celebraciones cuando aciertas: el hábito se crea sin esfuerzo."],
+    "Chaque jour, ton billet pour la leçon suivante. Le parcours va des bases au niveau C1 (B1 pour l'hébreu) et revient sur les mots que tu oublies.",
+    "Every day, your ticket to the next lesson. The course runs from the basics to C1, an advanced level (B1 for Hebrew), and brings back the words you forget.",
+    "Cada día, tu billete para la siguiente lección. El recorrido va desde lo básico hasta el C1 (B1 en hebreo) y repasa las palabras que olvidas."],
+  [4, "Des situations de la vraie vie", "Real-life situations", "Situaciones de la vida real",
+    "Prends un café avec Marco à Rome, apprends une recette avec Nonna Rosa : chaque personnage a son caractère et une mission pour toi.",
+    "Get a coffee from Marco in Rome or learn a recipe with Nonna Rosa: every character has a personality and a mission for you.",
+    "Tómate un café con Marco en Roma o aprende una receta con la nonna Rosa: cada personaje tiene su carácter y una misión para ti."],
 ];
 
 const extras = [
-  [I.car, "Mode voiture", "Car mode", "Modo coche", "Révise à voix haute pendant tes trajets, sans toucher l'écran.", "Practise out loud on the road, without touching the screen.", "Repasa en voz alta durante tus trayectos, sin tocar la pantalla."],
-  [I.news, "L'actualité à ton niveau", "News at your level", "Noticias a tu nivel", "Des articles du jour réécrits pour ton niveau, à lire et à commenter.", "Today's articles rewritten for your level, to read and discuss.", "Artículos del día reescritos para tu nivel, para leer y comentar."],
+  [I.car, "Mode voiture", "Car mode", "Modo coche", "Révise à voix haute pendant tes trajets, sans toucher l'écran.", "Practice out loud on the road, without touching the screen.", "Repasa en voz alta durante tus trayectos, sin tocar la pantalla."],
+  [I.globe, "Toutes les langues incluses", "Every language included", "Todos los idiomas incluidos", "Un seul abonnement pour toutes les langues : passe de l'une à l'autre quand tu veux.", "One subscription covers every language, so you can switch whenever you like.", "Una sola suscripción para todos los idiomas: cambia cuando quieras."],
   [I.note, "Carnet de mots", "Word notebook", "Cuaderno de palabras", "Les mots que tu ne connais pas sont gardés, toujours sous la main.", "Words you don't know are saved, always at hand.", "Las palabras que no conoces se guardan, siempre a mano."],
   [I.spark, "Révisions sur mesure", "Tailored reviews", "Repasos a medida", "Des exercices faits pour toi, sur tes erreurs, et tes traductions corrigées.", "Exercises made for you, on your mistakes, and your translations corrected.", "Ejercicios hechos para ti, sobre tus errores, y tus traducciones corregidas."],
-  [I.bell, "Rappels sympas", "Friendly reminders", "Recordatorios simpáticos", "Un petit mot à l'heure que tu choisis, et rien dès que tu t'es entraîné.", "A short nudge at the time you choose, and nothing once you've practised.", "Un mensajito a la hora que elijas, y nada si ya has practicado."],
+  [I.bell, "Rappels sympas", "Friendly reminders", "Recordatorios simpáticos", "Un petit mot à l'heure que tu choisis, et rien dès que tu t'es entraîné.", "A short nudge at the time you choose, and nothing once you've practiced.", "Un mensajito a la hora que elijas, y nada si ya has practicado."],
   [I.wifi, "Partout, même hors ligne", "Everywhere, even offline", "En todas partes, incluso sin conexión", "Ta progression suit ton compte sur tous tes appareils et se synchronise au retour du réseau.", "Your progress follows your account on every device and syncs when you're back online.", "Tu progreso te sigue en todos tus dispositivos y se sincroniza al volver la conexión."],
 ];
 
+// Prix : ceux de l'App Store (États-Unis pour l'anglais, zone euro pour le français et l'espagnol).
+const PRICE = { en: { p: ["$8.99", "$79.99"], e: ["$17.99", "$129.99"] }, fr: { p: ["9,99 €", "89,99 €"], e: ["19,99 €", "149,99 €"] }, es: { p: ["9,99 €", "89,99 €"], e: ["19,99 €", "149,99 €"] } };
 const plans = [
-  ["Gratuit", "Free", "Gratis", "Chaque jour, sans carte bancaire", "Every day, no credit card", "Cada día, sin tarjeta",
-    [["Une leçon par jour", "One lesson a day", "Una lección al día"], ["3 minutes de conversation par jour", "3 minutes of conversation a day", "3 minutos de conversación al día"], ["Un article d'actualité par semaine", "One news article a week", "Un artículo de actualidad por semana"], ["Carnet de mots, série et rappels", "Word notebook, streak and reminders", "Cuaderno, racha y recordatorios"]]],
-  ["Premium", "Premium", "Premium", "Pour progresser tous les jours", "To improve every day", "Para progresar cada día",
-    [["Toutes les leçons, sans limite", "All lessons, unlimited", "Todas las lecciones, sin límite"], ["20 minutes de conversation par jour", "20 minutes of conversation a day", "20 minutos de conversación al día"], ["Voix naturelles des personnages", "Natural character voices", "Voces naturales de los personajes"], ["Mode voiture, mains libres", "Hands-free car mode", "Modo coche, manos libres"], ["L'actualité et les révisions chaque jour", "News and reviews every day", "Noticias y repasos cada día"], ["Toutes les langues incluses", "All languages included", "Todos los idiomas incluidos"]], true],
-  ["Expert", "Expert", "Experto", "Pour parler longtemps, chaque jour", "To speak at length, every day", "Para hablar mucho, cada día",
-    [["Tout Premium", "Everything in Premium", "Todo Premium"], ["60 minutes de conversation par jour", "60 minutes of conversation a day", "60 minutos de conversación al día"], ["Plus de minutes en voix naturelles", "More minutes with natural voices", "Más minutos con voces naturales"]]],
+  ["Premium", "p", "Pour progresser tous les jours", "To improve every day", "Para progresar cada día",
+    [["Toutes les leçons, sans limite", "All lessons, unlimited", "Todas las lecciones, sin límite"], ["20 minutes de conversation par jour", "20 minutes of conversation a day", "20 minutos de conversación al día"], ["Mode voiture, mains libres", "Hands-free car mode", "Modo coche, manos libres"], ["Toutes les langues incluses", "All languages included", "Todos los idiomas incluidos"]], true],
+  ["Expert", "e", "Pour parler longtemps, chaque jour", "To speak at length, every day", "Para hablar mucho, cada día",
+    [["Tout Premium", "Everything in Premium", "Todo Premium"], ["60 minutes de conversation par jour", "60 minutes of conversation a day", "60 minutos de conversación al día"], ["Les voix les plus naturelles, plus longtemps", "The most natural voices, for longer", "Las voces más naturales, durante más tiempo"]]],
 ];
 
 const faq = [
-  ["NOE est-il vraiment gratuit ?", "Is NOE really free?", "¿NOE es realmente gratis?",
-    "Oui. La formule gratuite donne chaque jour une leçon et quelques minutes de conversation, sans carte bancaire et sans limite de durée. Premium et Expert sont là pour aller plus vite.",
-    "Yes. The free plan gives you a lesson and a few minutes of conversation every day, with no credit card and no time limit. Premium and Expert are there to go faster.",
-    "Sí. El plan gratuito te da cada día una lección y unos minutos de conversación, sin tarjeta y sin límite de tiempo. Premium y Experto están para avanzar más rápido."],
+  ["NOE est-il gratuit ?", "Is NOE free?", "¿NOE es gratis?",
+    "Tu essaies tout gratuitement pendant 7 jours, puis l'abonnement commence à 9,99 € par mois. Tu peux annuler avant la fin de l'essai et ne rien payer.",
+    "You can try everything free for 7 days. After that, plans start at $8.99 a month in the US. Cancel before the trial ends and you pay nothing.",
+    "Puedes probarlo todo gratis durante 7 días. Después, la suscripción empieza en 9,99 € al mes (8,99 $ en Estados Unidos). Si cancelas antes de que termine la prueba, no pagas nada."],
   ["À partir de quel niveau ?", "What level do I need?", "¿Desde qué nivel?",
-    "Aucun : on peut commencer de zéro (l'hébreu commence même par l'alphabet). Le parcours monte ensuite jusqu'au niveau intermédiaire (B1).",
-    "None: you can start from scratch (Hebrew even starts with the alphabet). The path then goes up to intermediate level (B1).",
-    "Ninguno: puedes empezar desde cero (el hebreo empieza incluso por el alfabeto). Después el recorrido sube hasta el nivel intermedio (B1)."],
+    "Aucun : on peut commencer de zéro. L'italien, l'anglais, l'espagnol et l'allemand vont jusqu'au niveau C1 ; l'hébreu commence par l'alphabet et va jusqu'au B1.",
+    "None: you can start from scratch. Spanish, French, Italian and German go up to C1, an advanced level. Hebrew starts with the alphabet and goes up to B1, an intermediate level.",
+    "Ninguno: puedes empezar desde cero. El inglés, el italiano, el francés y el alemán llegan hasta el C1; el hebreo empieza por el alfabeto y llega hasta el B1."],
+  ["Avec qui vais-je parler ?", "Who will I be talking to?", "¿Con quién voy a hablar?",
+    "Avec des personnages animés par l'IA, pas avec de vraies personnes. Personne ne te juge : tu peux te tromper, recommencer et prendre ton temps.",
+    "AI characters, not real people. Nobody is judging you, so you can make mistakes, start over and take your time.",
+    "Con personajes de IA, no con personas reales. Nadie te juzga: puedes equivocarte, volver a empezar y tomarte tu tiempo."],
   ["Faut-il parler à voix haute ?", "Do I have to speak out loud?", "¿Hay que hablar en voz alta?",
     "C'est conseillé, c'est ce qui fait progresser le plus vite. Mais tu peux aussi écrire tes réponses, par exemple dans les transports.",
-    "It's recommended, it's what makes you improve fastest. But you can also type your answers, on public transport for example.",
+    "It's recommended, it's what makes you improve fastest. But you can also type your answers, on the bus or train for example.",
     "Es lo recomendable, es lo que más te hace progresar. Pero también puedes escribir tus respuestas, por ejemplo en el transporte."],
   ["Sur quels appareils ?", "On which devices?", "¿En qué dispositivos?",
-    "Sur le web dès maintenant, et bientôt sur iPhone et Android. Ta progression suit ton compte sur tous tes appareils.",
-    "On the web now, and soon on iPhone and Android. Your progress follows your account on all your devices.",
-    "En la web ya, y pronto en iPhone y Android. Tu progreso te sigue en todos tus dispositivos."],
+    "Sur iPhone, depuis l'App Store (iOS 15 ou plus récent), et sur le web depuis n'importe quel navigateur. L'allemand est déjà sur le web et arrive sur iPhone. Ta progression suit ton compte sur tous tes appareils.",
+    "On iPhone, from the App Store (iOS 15 or later), and on the web in any browser. German is already on the web and is coming to iPhone. Your progress follows your account on all your devices.",
+    "En iPhone, desde el App Store (iOS 15 o posterior), y en la web desde cualquier navegador. El alemán ya está en la web y llegará pronto al iPhone. Tu progreso te sigue en todos tus dispositivos."],
   ["Comment résilier un abonnement ?", "How do I cancel a subscription?", "¿Cómo cancelo una suscripción?",
-    "À tout moment, depuis ton profil dans l'app, ou depuis les réglages d'abonnement de l'App Store ou de Google Play si tu t'es abonné là. Tu gardes l'accès jusqu'à la fin de la période payée.",
-    "Anytime, from your profile in the app, or from the App Store or Google Play subscription settings if you subscribed there. You keep access until the end of the paid period.",
-    "Cuando quieras, desde tu perfil en la app, o desde los ajustes de suscripción de App Store o Google Play si te suscribiste allí. Conservas el acceso hasta el final del periodo pagado."],
+    "À tout moment, depuis ton profil dans l'app, ou depuis les réglages d'abonnement de l'App Store si tu t'es abonné sur iPhone. Tu gardes l'accès jusqu'à la fin de la période payée.",
+    "Anytime, from your profile in the app, or from your App Store subscription settings if you subscribed on iPhone. You keep access until the end of the paid period.",
+    "Cuando quieras, desde tu perfil en la app, o desde los ajustes de suscripción del App Store si te suscribiste en el iPhone. Conservas el acceso hasta el final del periodo pagado."],
   ["Que faites-vous de mes données ?", "What do you do with my data?", "¿Qué hacéis con mis datos?",
     "Uniquement faire fonctionner tes cours : pas de publicité, pas de revente. Tu peux supprimer ton compte et toutes tes données depuis l'app, en un geste.",
     "Only run your lessons: no ads, no reselling. You can delete your account and all your data from the app in one tap.",
     "Solo hacer funcionar tus clases: sin publicidad ni reventa. Puedes borrar tu cuenta y todos tus datos desde la app, en un gesto."],
 ];
 
-const home = page({
-  file: "index.html", home: true,
-  title: "NOE — Apprends une langue en parlant",
-  desc: "NOE : des leçons courtes corrigées tout de suite et de vraies conversations à voix haute. Italien, espagnol, anglais, français et hébreu. Gratuit chaque jour. Application éditée par GBH.",
-  body: `
+const HOME = {
+  en: ["NOE: Learn Languages by Speaking | iPhone App", "Learn Spanish, French, Italian, German or Hebrew by speaking. Short lessons, instant feedback and AI characters who talk back. Try NOE free for 7 days."],
+  fr: ["NOE : apprendre une langue en parlant | App iPhone", "Apprends l'italien, l'anglais, l'espagnol, l'allemand ou l'hébreu en parlant : leçons courtes, corrections immédiates, personnages qui te répondent. 7 jours gratuits."],
+  es: ["NOE: aprende idiomas hablando | App para iPhone", "Aprende inglés, italiano, francés, alemán o hebreo hablando: lecciones cortas, corrección al instante y personajes que te responden. 7 días gratis."],
+};
+const appLd = (l) => ({
+  "@context": "https://schema.org", "@type": "MobileApplication", "@id": BASE + "#app", name: "NOE", alternateName: ["NOE: Learn Languages", "NOE Langues"], url: BASE + HOMES[l].slice(1), description: HOME[l][1],
+  applicationCategory: "EducationalApplication", operatingSystem: "iOS 15.0 or later", downloadUrl: STORE, installUrl: STORE, sameAs: [STORE, "https://www.tiktok.com/@noe.langues"], inLanguage: l,
+  offers: plans.map(([n, k]) => ({ "@type": "Offer", name: `${n} (monthly)`, price: PRICE[l][k][0].replace(/[^0-9.,]/g, "").replace(",", "."), priceCurrency: l === "en" ? "USD" : "EUR", url: STORE })),
+  publisher: { "@type": "Organization", name: CO.name, legalName: CO.name, email: EMAIL, vatID: CO.vat, address: { "@type": "PostalAddress", streetAddress: CO.street, postalCode: "75008", addressLocality: "Paris", addressCountry: "FR" } },
+});
+const storeBtn = (cls = "btn primary") => `<a class="${cls}" href="${STORE}">${T("Télécharger sur l'App Store", "Download on the App Store", "Descargar en el App Store")}</a>`;
+const webBtn = () => `<a class="btn" href="${APP}">${T("Ouvrir sur le web", "Open on the web", "Abrir en la web")}</a>`;
+
+const homePage = (l) => { ONE = l; const out = page({
+  file: HOMES[l].slice(1) + "index.html", lang: l, alts: HOMES, title: HOME[l][0], desc: HOME[l][1], ld: appLd(l),
+  body: `${l === "en" ? `
+<p class="suggest" data-suggest="fr" lang="fr" hidden><a href="/fr/">Voir NOE en français →</a></p><p class="suggest" data-suggest="es" lang="es" hidden><a href="/es/">Ver NOE en español →</a></p>` : ""}
 <section class="hero" aria-labelledby="h1">
   <div class="sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i></div>
   <div class="wrap">
     <div class="hero-text">
-      <div class="badge rise" style="--d:0s">${T("Bientôt sur l'App Store et Google Play", "Coming soon to the App Store and Google Play", "Pronto en App Store y Google Play")}</div>
+      <div class="badge rise" style="--d:0s">${T("Disponible sur l'App Store", "Now on the App Store", "Ya en el App Store")}</div>
       <h1 id="h1" class="rise" style="--d:.08s">${T('Apprends une langue <span class="hl">en parlant</span>.', 'Learn a language <span class="hl">by speaking</span>.', 'Aprende un idioma <span class="hl">hablando</span>.')}</h1>
-      <p class="lead rise" style="--d:.16s">${T("Dix minutes par jour : une leçon courte, corrigée tout de suite, et de vraies conversations à voix haute avec des personnages. Lino t'accompagne à chaque étape.",
-    "Ten minutes a day: a short lesson, corrected instantly, and real spoken conversations with characters. Lino is with you every step of the way.",
-    "Diez minutos al día: una lección corta, corregida al instante, y conversaciones reales en voz alta con personajes. Lino te acompaña en cada paso.")}</p>
+      <p class="lead rise" style="--d:.16s">${T("Dix minutes par jour : une leçon courte, corrigée tout de suite, puis une conversation à voix haute avec un personnage animé par l'IA. Italien, anglais, espagnol, allemand ou hébreu.",
+    "Ten minutes a day: a short lesson, corrected instantly, then a spoken conversation with an AI character who talks back. Spanish, French, Italian, German or Hebrew.",
+    "Diez minutos al día: una lección corta, corregida al instante, y una conversación en voz alta con un personaje de IA que te responde. Inglés, italiano, francés, alemán o hebreo.")}</p>
       <div class="cta rise" style="--d:.24s">
-        <a class="btn primary" href="${APP}">${T("Essayer gratuitement", "Try it for free", "Probar gratis")}</a>
-        <a class="btn" href="#comment">${T("Comment ça marche", "How it works", "Cómo funciona")}</a>
+        ${storeBtn()}
+        ${webBtn()}
       </div>
-      <p class="small muted rise" style="--d:.32s">${T("Gratuit chaque jour, sans carte bancaire. Sur le web dès maintenant.", "Free every day, no credit card. On the web right now.", "Gratis cada día, sin tarjeta. Ya disponible en la web.")}</p>
+      <p class="small muted rise" style="--d:.32s">${T("7 jours gratuits, puis dès 9,99 € par mois. Annulable à tout moment.", "Free for 7 days, then from $8.99 a month. Cancel anytime.", "7 días gratis, después desde 9,99 € al mes. Cancela cuando quieras.")}</p>
     </div>
     <div class="hero-art">
       <div class="plane-wrap"><div class="plane">${PLANE}</div></div>
-      <div class="phone">${shot(5, "NOE : italien, espagnol, anglais, français et hébreu", ' fetchpriority="high"')}</div>
+      <div class="phone">${shot(1, T("Conversation à voix haute en italien avec Marco, barista à Rome, dans NOE", "Speaking Italian out loud with Marco, a barista in Rome, in the NOE app", "Conversación en voz alta en italiano con Marco, camarero en Roma, en NOE"), ' fetchpriority="high"')}</div>
       ${hellos.map(([w, l], i) => `<span class="hello h${i + 1}" lang="${l}" aria-hidden="true">${w}</span>`).join("")}
     </div>
   </div>
@@ -240,13 +272,13 @@ const home = page({
 
 <section class="langs" aria-label="Langues">
   <div class="wrap" data-r>
-    <p class="eyebrow">${T("Cinq langues à apprendre", "Five languages to learn", "Cinco idiomas para aprender")}</p>
-    <ul>${langs.map(([f, fr, en, es], i) => `<li style="--i:${i}"><span aria-hidden="true">${f}</span>${T(fr, en, es)}</li>`).join("")}</ul>
-    <p class="muted small">${T("L'application parle français, anglais et espagnol.", "The app speaks French, English and Spanish.", "La app está en francés, inglés y español.")}</p>
+    <p class="eyebrow">${T("Cinq langues à apprendre depuis le français", "Five languages to learn", "Cinco idiomas para aprender")}</p>
+    <ul>${ORDER[l].map((c, i) => { const [f, fr, en, es] = LANGS[c], w = `<span aria-hidden="true">${f}</span>${T(fr, en, es)}`, p = LEARN.find((x) => x.code === c); return `<li style="--i:${i}">${l === "en" ? `<a href="/${p.slug}/">${w}</a>` : w}</li>`; }).join("")}</ul>
+    <p class="muted small">${T("L'allemand est sur le web, et arrive bientôt sur iPhone.", "German is on the web now and coming to iPhone soon.", "El alemán ya está en la web y llegará pronto al iPhone.")}</p>
   </div>
 </section>
 
-<section id="comment" aria-labelledby="h-how">
+<section id="how" aria-labelledby="h-how">
   <div class="wrap">
     <div class="section-head" data-r>
       <p class="eyebrow">${T("Comment ça marche", "How it works", "Cómo funciona")}</p>
@@ -262,11 +294,11 @@ const home = page({
   <div class="wrap">
     <div class="section-head" data-r>
       <p class="eyebrow">${T("L'app", "The app", "La app")}</p>
-      <h2 id="h-feat">${T("Tout pour oser parler", "Everything you need to dare to speak", "Todo para atreverte a hablar")}</h2>
+      <h2 id="h-feat">${T("Tout pour oser parler", "Everything you need to start speaking", "Todo para atreverte a hablar")}</h2>
     </div>
     <div class="features">
       ${features.map(([i, a, b, c, da, db, dc], k) => `<article class="feature${k % 2 ? " rev" : ""}" data-r>
-        <div class="feature-shot">${shot(i, `NOE : ${a}`, ' loading="lazy"')}</div>
+        <div class="feature-shot">${shot(i, `NOE: ${T(a, b, c)}`, ' loading="lazy"')}</div>
         <div class="feature-text"><span class="num">0${k + 1}</span><h3>${T(a, b, c)}</h3><p>${T(da, db, dc)}</p></div>
       </article>`).join("\n      ")}
     </div>
@@ -276,22 +308,23 @@ const home = page({
   </div>
 </section>
 
-<section class="plans-wrap" id="formules" aria-labelledby="h-plans">
+<section class="plans-wrap" id="plans" aria-labelledby="h-plans">
   <div class="wrap">
     <div class="section-head" data-r>
       <p class="eyebrow">${T("Formules", "Plans", "Planes")}</p>
-      <h2 id="h-plans">${T("Commence gratuitement, va plus loin quand tu veux", "Start for free, go further whenever you like", "Empieza gratis y llega más lejos cuando quieras")}</h2>
+      <h2 id="h-plans">${T("7 jours gratuits, puis tu choisis", "Free for 7 days, then pick your plan", "7 días gratis, después eliges")}</h2>
     </div>
     <div class="plans">
-      ${plans.map(([a, b, c, sa, sb, sc, items, star], i) => `<article class="plan${star ? " star" : ""}" data-r style="--d:${i * 0.1}s">
-        ${star ? `<span class="plan-tag">${T("Le plus choisi", "Most popular", "El más elegido")}</span>` : ""}
-        <h3>${T(a, b, c)}</h3><p class="muted">${T(sa, sb, sc)}</p>
+      ${plans.map(([n, k, sa, sb, sc, items, star], i) => `<article class="plan${star ? " star" : ""}" data-r style="--d:${i * 0.1}s">
+        ${star ? `<span class="plan-tag">${T("Pour bien commencer", "Best place to start", "Para empezar")}</span>` : ""}
+        <h3>${n}</h3><p class="muted">${T(sa, sb, sc)}</p>
+        <p class="price"><b>${PRICE[l][k][0]}</b> ${T("par mois", "a month", "al mes")}<br><span class="muted">${T("ou", "or", "o")} ${PRICE[l][k][1]} ${T("par an", "a year", "al año")}</span></p>
         <ul class="ticks">${items.map(([x, y, z]) => `<li>${T(x, y, z)}</li>`).join("")}</ul>
       </article>`).join("\n      ")}
     </div>
-    <p class="muted small" data-r>${T("Abonnements mensuels ou annuels, avec essai gratuit, sans engagement : résiliables à tout moment depuis l'app, l'App Store ou Google Play. Les prix sont affichés dans l'app.",
-    "Monthly or yearly subscriptions with a free trial and no commitment: cancel anytime from the app, the App Store or Google Play. Prices are shown in the app.",
-    "Suscripciones mensuales o anuales con prueba gratuita y sin permanencia: cancela cuando quieras desde la app, App Store o Google Play. Los precios se muestran en la app.")}</p>
+    <p class="muted small" data-r>${T("Chaque formule commence par 7 jours gratuits. L'abonnement se renouvelle ensuite automatiquement, sauf si tu l'annules au moins 24 heures avant la fin de la période. Prix de l'App Store en zone euro, variables selon le pays.",
+    "Every plan starts with a 7-day free trial, then renews automatically unless you cancel at least 24 hours before the end of the period. US App Store prices; they vary by country.",
+    "Cada plan empieza con 7 días gratis. Después se renueva automáticamente, salvo que lo canceles al menos 24 horas antes del final del periodo. Precios del App Store en la zona euro (en Estados Unidos, desde 8,99 $ al mes); varían según el país.")}</p>
   </div>
 </section>
 
@@ -304,7 +337,7 @@ const home = page({
     <div class="faq">
       ${faq.map(([a, b, c, da, db, dc]) => `<details data-r><summary>${T(a, b, c)}</summary><p>${T(da, db, dc)}</p></details>`).join("\n      ")}
     </div>
-    <p class="faq-more" data-r>${T(`D'autres questions ? <a href="aide.html">Toute l'aide</a> ou ${mail}.`, `More questions? <a href="aide.html">Full help</a> or ${mail}.`, `¿Más preguntas? <a href="aide.html">Toda la ayuda</a> o ${mail}.`)}</p>
+    <p class="faq-more" data-r>${T(`D'autres questions ? <a href="/aide.html#fr">Toute l'aide</a> ou ${mail}.`, `More questions? <a href="/aide.html#en">Full help</a> or ${mail}.`, `¿Más preguntas? <a href="/aide.html#es">Toda la ayuda</a> o ${mail}.`)}</p>
   </div>
 </section>
 
@@ -313,19 +346,63 @@ const home = page({
     <div class="band-plane" aria-hidden="true">${PLANE.replace(/role="img"[^>]*aria-label="[^"]*"/, 'aria-hidden="true"')}</div>
     <h2 id="h-band">${T("Prêt à parler ?", "Ready to speak?", "¿Listo para hablar?")}</h2>
     <p>${T("Ta première leçon prend cinq minutes. Lino t'attend.", "Your first lesson takes five minutes. Lino is waiting.", "Tu primera lección dura cinco minutos. Lino te espera.")}</p>
-    <div class="cta center"><a class="btn sun" href="${APP}">${T("Commencer gratuitement", "Start for free", "Empezar gratis")}</a></div>
+    <div class="cta center">${storeBtn("btn sun")}</div>
     <p class="band-contact">${T("Une question, un partenariat, la presse : ", "Questions, partnerships, press: ", "Preguntas, colaboraciones, prensa: ")}${mail}</p>
   </div>
 </section>
 `,
-});
+}); ONE = null; return out; };
+
+// Pages par langue, en anglais (marché américain) : programme réel et extrait de leçon.
+const LEARN = [
+  { code: "es", slug: "learn-spanish", name: "Spanish", top: "C1", title: "Learn Spanish by Speaking: App With AI Conversations | NOE", lead: "Learn Spanish by saying it: ordering, asking, telling stories, out loud and from day one.",
+    q: ["Do you teach Spanish from Spain or Latin America?", "NOE teaches the Spanish spoken in Spain, including vosotros. Lessons point out Latin American usage, such as ustedes and local vocabulary, when it helps. If you only want Latin American Spanish, know that it isn't the main variety here."] },
+  { code: "fr", slug: "learn-french", name: "French", top: "C1", title: "Learn French by Speaking: App With AI Conversations | NOE", lead: "French sounds nothing like it's spelled. NOE has you hear it and say it from the very first unit.",
+    q: ["Which French do you teach?", "Standard, everyday French from France, the way people speak in Paris or Lyon today. The course is written for English speakers, so it explains what works differently from English."] },
+  { code: "it", slug: "learn-italian", name: "Italian", top: "C1", title: "Learn Italian by Speaking: App With AI Conversations | NOE", lead: "Order a coffee in Rome, find your platform, chat with Nonna Rosa: learn Italian by using it.",
+    q: ["Can I learn enough Italian for a trip?", "The first units cover greetings, ordering, prices and finding your way. Travel gets its own unit at A2, with tickets, timetables and hotels. Start a few weeks before you leave and practice the café scene out loud."] },
+  { code: "de", slug: "learn-german", name: "German", top: "C1", title: "Learn German by Speaking: App With AI Conversations | NOE", lead: "Cases and word order make sense when you use them. Learn German in short steps, then say it out loud.", web: true,
+    q: ["Is German available on iPhone?", "Not yet. The full German course is on the web today and is coming to the iPhone app in an update. Your progress follows your account."] },
+  { code: "he", slug: "learn-hebrew", name: "Hebrew", top: "B1", title: "Learn Hebrew: Alphabet, Reading and Speaking App | NOE", lead: "Start with the alef-bet, read your first words, then speak modern Israeli Hebrew.",
+    q: ["Do I need to know the Hebrew alphabet first?", "No. The course starts with the 22 letters and the vowel marks, a few at a time, with words you can use right away. It then teaches you to read without vowels, the way Hebrew is written in Israel. This is modern Hebrew, not biblical Hebrew."] },
+];
+const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const learnPage = (c) => { ONE = "en"; const C = COURSES[c.code], S = C.sample, rtl = c.code === "he" ? ' dir="rtl"' : "";
+  const desc = `${c.code === "he" ? "Learn modern Hebrew from the alphabet up" : `Learn ${c.name} by speaking`}: ${C.lessons} short lessons from zero to ${c.top}, and AI characters who talk back. ${c.web ? "See the full course and a sample lesson." : "Free for 7 days on iPhone."}`;
+  const cta = c.web ? `<a class="btn primary" href="${APP}">Open NOE on the web</a><a class="btn" href="${STORE}">See the iPhone app</a>` : storeBtn() + webBtn();
+  const line = ([who, t, en]) => { const m = en.match(/^(.*?)\s*\[(.+)\]$/); return `<div class="line"><b>${esc(who)}</b><p class="say" lang="${c.code}"${rtl}>${esc(t)}</p>${m ? `<p class="translit">${esc(m[2])}</p>` : ""}<p class="muted">${esc(m ? m[1] : en)}</p></div>`; };
+  const out = page({ file: `${c.slug}/index.html`, lang: "en", title: c.title, desc,
+    ld: { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "NOE", item: BASE }, { "@type": "ListItem", position: 2, name: `Learn ${c.name}`, item: `${BASE}${c.slug}/` }] },
+    body: `<article class="doc learn"><div class="wrap">
+<p class="eyebrow"><a href="/">NOE</a> · ${LANGS[c.code][0]} ${c.name}</p>
+<h1>Learn ${c.name} by speaking</h1>
+<p class="lead">${c.lead} ${C.lessons} short lessons take you from zero to ${c.top}, ${c.top === "C1" ? "an advanced level" : "an intermediate level"}.</p>
+<div class="cta">${cta}</div>
+<p class="small muted">Free for 7 days, then from $8.99 a month in the US. Cancel anytime.</p>
+<h2>Try a real lesson: ${esc(S.title)}</h2>
+<p>This dialogue comes straight from the app. Read each line out loud${c.code === "he" ? "; the pronunciation is in italics" : ""}.</p>
+<div class="dialogue">${S.dlg.map(line).join("")}</div>
+<h3>Words from this lesson</h3>
+<dl class="facts">${S.vocab.map(([w, m]) => { const x = m.match(/^(.*?)\s*\[(.+)\]$/); return `<div><dt lang="${c.code}"${rtl ? ' dir="auto"' : ""}>${esc(w)}</dt><dd>${esc(x ? `${x[1]} (${x[2]})` : m)}</dd></div>`; }).join("")}</dl>
+<p>In the app, you hear the lines, do exercises that explain your mistakes, then play a scene like this one with an AI character.</p>
+<h2>What the ${c.name} course covers</h2>
+${C.levels.map((v) => `<section class="level"><h3><span class="lv">${v.cecr}</span> ${esc(v.t)}</h3><p>${esc(v.goal)}</p><ul>${v.units.map((u) => `<li><b>${esc(u.t)}</b>: ${esc(u.goal.charAt(0).toLowerCase() + u.goal.slice(1))}</li>`).join("")}</ul></section>`).join("\n")}
+<h2>Questions</h2>
+<h3>${c.q[0]}</h3><p>${c.q[1]}</p>
+<h3>Who do I talk to?</h3><p>AI characters, not real people. You speak or type, they answer out loud and gently correct you. Premium includes up to 20 minutes of conversation a day, Expert up to 60.</p>
+<h3>How long does a lesson take?</h3><p>Plan about ten minutes for a short daily session, or 20 to 30 minutes to move faster through the course.</p>
+<div class="cta">${cta}</div>
+<h2>Learn another language</h2>
+<p class="more">${LEARN.filter((x) => x !== c).map((x) => `<a href="/${x.slug}/">${LANGS[x.code][0]} ${x.name}</a>`).join("")}</p>
+</div></article>` });
+  ONE = null; return out; };
 
 // Pages de texte en trois langues : un bloc par langue, le script affiche celle choisie.
 const docPage = (file, title, desc, blocks) => page({ file, title, desc, body: `<article class="doc"><div class="wrap">\n${L3.map((l) => `<div data-l="${l}" lang="${l}">${blocks[l]}</div>`).join("\n")}\n</div></article>` });
 const sections = (secs) => secs.map(([h, html]) => `<h2>${h}</h2>\n${fixApp(html)}`).join("\n");
 const LAST = { fr: "Dernière mise à jour", en: "Last updated", es: "Última actualización" };
 
-const help = docPage("aide.html", "Aide et assistance — NOE", "Aide de NOE : connexion, micro, voix, rappels, abonnement, progression, suppression du compte. Contact : " + EMAIL, Object.fromEntries(L3.map((l) => {
+const help = docPage("aide.html", "Help and support — NOE", "NOE help: sign-in, microphone, voices, reminders, subscription, progress and account deletion. Contact: " + EMAIL, Object.fromEntries(L3.map((l) => {
   const H = LEGAL.HELP[l];
   const contactBox = { fr: ["Nous écrire", "Réponse sous deux jours ouvrés."], en: ["Email us", "We reply within two business days."], es: ["Escríbenos", "Respondemos en dos días laborables."] }[l];
   return [l, `<p class="eyebrow">${{ fr: "Assistance", en: "Support", es: "Soporte" }[l]}</p><h1>${H.title}</h1><p class="lead">${fixApp(H.intro)}</p>
@@ -338,7 +415,7 @@ const SITE_PRIV = {
   en: ["This website (noelang.app)", "This website sets no cookies and uses no analytics. The host (GitHub Pages) receives your device's IP address to serve the pages and may keep it briefly in its logs for security. Fonts are hosted on this site. Your language choice stays in your browser."],
   es: ["Este sitio (noelang.app)", "Este sitio no usa cookies ni herramientas de medición de audiencia. El alojamiento (GitHub Pages) recibe la dirección IP de tu dispositivo para mostrar las páginas y puede guardarla brevemente en sus registros, por seguridad. Las fuentes se alojan en este sitio. Tu elección de idioma se queda en tu navegador."],
 };
-const privacy = docPage("confidentialite.html", "Politique de confidentialité — NOE", "Politique de confidentialité de NOE : données utilisées, finalités, prestataires, durées, droits et suppression du compte.", Object.fromEntries(L3.map((l) => {
+const privacy = docPage("confidentialite.html", "Privacy policy — NOE", "NOE privacy policy: data used, purposes, providers, retention, your rights and account deletion.", Object.fromEntries(L3.map((l) => {
   const P = LEGAL.PRIVACY[l];
   return [l, `<p class="eyebrow">${LAST[l]} : ${LEGAL.UPDATED[l]}</p><h1>${P.title}</h1><p class="lead">${fixApp(P.intro)}</p>
 ${sections(P.sections)}
@@ -362,21 +439,23 @@ const LG = {
   es: { t: "Aviso legal", ed: "Editor", host: "Alojamiento", hostTxt: "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos.", ip: "Propiedad intelectual",
     ipTxt: "El nombre NOE, la mascota Lino, los textos, las lecciones y los elementos visuales pertenecen a GBH. Queda prohibida cualquier reproducción sin autorización escrita. La fuente Nunito se usa bajo la licencia SIL Open Font License." },
 };
-const legal = docPage("mentions-legales.html", "Mentions légales — NOE", "Mentions légales de NOE, application éditée par GBH (SAS, RCS Paris 934 041 229).", Object.fromEntries(L3.map((l) => [l,
+const legal = docPage("mentions-legales.html", "Legal notice — NOE", "Legal notice for NOE, an app published by GBH (SAS, Paris trade register 934 041 229).", Object.fromEntries(L3.map((l) => [l,
   `<p class="eyebrow">NOE · GBH</p><h1>${LG[l].t}</h1><p class="lead">${editor[l]}</p><h2>${LG[l].ed}</h2>${factRows(l)}<h2>${LG[l].host}</h2><p>${LG[l].hostTxt}</p><h2>${LG[l].ip}</h2><p>${LG[l].ipTxt}</p>`])));
 
 const notFound = page({
-  file: "404.html", title: "Page introuvable — NOE", desc: "Cette page n'existe pas.",
-  body: `<article class="doc center-doc"><div class="wrap"><div class="lost" aria-hidden="true">${PLANE.replace(/role="img"[^>]*aria-label="[^"]*"/, 'aria-hidden="true"')}</div><h1>${T("Lino s'est perdu", "Lino got lost", "Lino se ha perdido")}</h1><p>${T("Cette page n'existe pas ou a été déplacée.", "This page doesn't exist or has moved.", "Esta página no existe o se ha movido.")}</p><p><a class="btn primary" href="./">${T("Retour à l'accueil", "Back to home", "Volver al inicio")}</a></p></div></article>`,
-}).replace(/href="\.\//g, `href="${BASE}`).replace(/(href|src)="(style\.css|assets\/[^"]+|fonts\/[^"]+|aide\.html|mentions-legales\.html|confidentialite\.html)"/g, `$1="${BASE}$2"`);
+  file: "404.html", title: "Page not found — NOE", desc: "This page doesn't exist.", noindex: true,
+  body: `<article class="doc center-doc"><div class="wrap"><div class="lost" aria-hidden="true">${PLANE.replace(/role="img"[^>]*aria-label="[^"]*"/, 'aria-hidden="true"')}</div><h1>${T("Lino s'est perdu", "Lino got lost", "Lino se ha perdido")}</h1><p>${T("Cette page n'existe pas ou a été déplacée.", "This page doesn't exist or has moved.", "Esta página no existe o se ha movido.")}</p><p><a class="btn primary" href="/">${T("Retour à l'accueil", "Back to home", "Volver al inicio")}</a></p></div></article>`,
+});
 
-writeFileSync("index.html", home);
+const put = (dir, html) => { if (dir) mkdirSync(dir, { recursive: true }); writeFileSync(`${dir ? dir + "/" : ""}index.html`, html); };
+put("", homePage("en")); put("fr", homePage("fr")); put("es", homePage("es"));
+for (const c of LEARN) put(c.slug, learnPage(c));
 writeFileSync("aide.html", help);
 writeFileSync("confidentialite.html", privacy);
 writeFileSync("mentions-legales.html", legal);
 writeFileSync("404.html", notFound);
 writeFileSync("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
-writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "aide.html", "confidentialite.html", "mentions-legales.html"].map((p) => `  <url><loc>${BASE}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "fr/", "es/", ...LEARN.map((c) => c.slug + "/"), "aide.html", "confidentialite.html", "mentions-legales.html"].map((p) => `  <url><loc>${BASE}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 if (DOMAIN) writeFileSync("CNAME", DOMAIN + "\n"); else if (existsSync("CNAME")) rmSync("CNAME");
 writeFileSync(".nojekyll", "");
 console.log(`Site construit pour ${BASE} (contact : ${EMAIL})`);

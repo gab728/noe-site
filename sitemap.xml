@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://noelang.app/</loc></url>
+  <url><loc>https://noelang.app/fr/</loc></url>
+  <url><loc>https://noelang.app/es/</loc></url>
+  <url><loc>https://noelang.app/learn-spanish/</loc></url>
+  <url><loc>https://noelang.app/learn-french/</loc></url>
+  <url><loc>https://noelang.app/learn-italian/</loc></url>
+  <url><loc>https://noelang.app/learn-german/</loc></url>
+  <url><loc>https://noelang.app/learn-hebrew/</loc></url>
   <url><loc>https://noelang.app/aide.html</loc></url>
   <url><loc>https://noelang.app/confidentialite.html</loc></url>
   <url><loc>https://noelang.app/mentions-legales.html</loc></url>
