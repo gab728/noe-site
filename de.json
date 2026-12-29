@@ -15,7 +15,6 @@
  "Learn a language <span class=\"hl\">by speaking</span>.": "Sprachen lernen <span class=\"hl\">durch Sprechen</span>.",
  "Ten minutes a day: a short lesson, corrected instantly, then a spoken conversation with an AI character who talks back. Spanish, French, Italian, German or Hebrew.": "Zehn Minuten am Tag: eine kurze Lektion mit sofortiger Korrektur, dann ein Gespräch mit einer KI-Figur, die dir mit eigener Stimme antwortet. Englisch, Spanisch, Italienisch, Französisch oder Hebräisch.",
  "Download on the App Store": "Im App Store laden",
- "Open on the web": "Im Web öffnen",
  "Free for 7 days, then from $8.99 a month. Cancel anytime.": "7 Tage gratis, danach ab 9,99 € pro Monat. Jederzeit kündbar.",
  "Speaking Italian out loud with Marco, a barista in Rome, in the NOE app": "Gespräch auf Italienisch mit Marco, Barista in Rom, in der NOE-App",
  "Five languages to learn": "Fünf Sprachen zur Auswahl",
@@ -75,7 +74,6 @@
  "Do I have to speak out loud?": "Muss ich wirklich sprechen?",
  "It's recommended, it's what makes you improve fastest. But you can also type your answers, on the bus or train for example.": "Wir empfehlen es, denn so machst du schneller Fortschritte. Du kannst deine Antworten aber auch tippen, zum Beispiel in Bus und Bahn.",
  "On which devices?": "Auf welchen Geräten läuft NOE?",
- "On iPhone, from the App Store (iOS 15 or later), and on the web in any browser. Your progress follows your account on all your devices.": "Auf dem iPhone über den App Store (ab iOS 15) und im Web in jedem aktuellen Browser. Dein Fortschritt ist mit deinem Konto auf allen Geräten verfügbar.",
  "How do I cancel a subscription?": "Wie kündige ich mein Abo?",
  "Anytime, from your profile in the app, or from your App Store subscription settings if you subscribed on iPhone. You keep access until the end of the paid period.": "Jederzeit in deinem Profil in der App oder in den Abo-Einstellungen des App Store, wenn du dein Abo auf dem iPhone abgeschlossen hast. Du behältst den Zugang bis zum Ende des bezahlten Zeitraums.",
  "What do you do with my data?": "Was passiert mit meinen Daten?",
@@ -87,5 +85,6 @@
  "Up to 20 minutes of conversation a day": "Bis zu 20 Minuten Gespräch pro Tag",
  "Up to 60 minutes of conversation a day": "Bis zu 60 Minuten Gespräch pro Tag",
  "Pick your plan, the first 7 days are free": "Wähle dein Abo, die ersten 7 Tage sind gratis",
- "You can try NOE free for 7 days. After that, your plan continues from $8.99 a month in the US. Cancel at least 24 hours before the trial ends and you pay nothing.": "Du kannst NOE 7 Tage lang kostenlos testen. Danach läuft dein Abo kostenpflichtig weiter, ab 9,99 € pro Monat. Wenn du mindestens 24 Stunden vor Ende der Testphase kündigst, zahlst du nichts."
+ "You can try NOE free for 7 days. After that, your plan continues from $8.99 a month in the US. Cancel at least 24 hours before the trial ends and you pay nothing.": "Du kannst NOE 7 Tage lang kostenlos testen. Danach läuft dein Abo kostenpflichtig weiter, ab 9,99 € pro Monat. Wenn du mindestens 24 Stunden vor Ende der Testphase kündigst, zahlst du nichts.",
+ "On iPhone, from the App Store (iOS 15 or later). Your progress is tied to your account, so it's still there if you change iPhones.": "Auf dem iPhone über den App Store (ab iOS 15). Dein Fortschritt ist mit deinem Konto verknüpft und bleibt erhalten, wenn du das iPhone wechselst."
 }

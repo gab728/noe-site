@@ -19,7 +19,6 @@ for (const x of LEGAL.PRIVACY.de.sections) x[0] = { "Wozu": "Wozu wir die Daten 
 const DOMAIN = (cfg.domain || "").trim();
 const EMAIL = DOMAIN ? `contact@${DOMAIN}` : cfg.fallbackEmail;
 const BASE = DOMAIN ? `https://${DOMAIN}/` : cfg.fallbackBase;
-const APP = "https://gab728.github.io/Italiano-passo-passo/";
 const APPLE_ID = "6837946015";
 const STORE = `https://apps.apple.com/app/id${APPLE_ID}`; // sans pays : Apple ouvre la boutique du visiteur
 const COURSES = JSON.parse(readFileSync(new URL("./courses-en.json", import.meta.url), "utf8"));
@@ -227,9 +226,9 @@ const faq = [
     "It's recommended, it's what makes you improve fastest. But you can also type your answers, on the bus or train for example.",
     "Es lo recomendable, es lo que más te hace progresar. Pero también puedes escribir tus respuestas, por ejemplo en el transporte."],
   ["Sur quels appareils ?", "On which devices?", "¿En qué dispositivos?",
-    "Sur iPhone, depuis l'App Store (iOS 15 ou plus récent), et sur le web depuis n'importe quel navigateur. Ta progression suit ton compte sur tous tes appareils.",
-    "On iPhone, from the App Store (iOS 15 or later), and on the web in any browser. Your progress follows your account on all your devices.",
-    "En iPhone, desde el App Store (iOS 15 o posterior), y en la web desde cualquier navegador. Tu progreso te sigue en todos tus dispositivos."],
+    "Sur iPhone, depuis l'App Store (iOS 15 ou plus récent). Ta progression est liée à ton compte : tu la retrouves si tu changes d'iPhone.",
+    "On iPhone, from the App Store (iOS 15 or later). Your progress is tied to your account, so it's still there if you change iPhones.",
+    "En iPhone, desde el App Store (iOS 15 o posterior). Tu progreso está vinculado a tu cuenta: lo recuperas si cambias de iPhone."],
   ["Comment résilier un abonnement ?", "How do I cancel a subscription?", "¿Cómo cancelo una suscripción?",
     "À tout moment, depuis ton profil dans l'app, ou depuis les réglages d'abonnement de l'App Store si tu t'es abonné sur iPhone. Tu gardes l'accès jusqu'à la fin de la période payée.",
     "Anytime, from your profile in the app, or from your App Store subscription settings if you subscribed on iPhone. You keep access until the end of the paid period.",
@@ -253,7 +252,6 @@ const appLd = (l) => ({
   publisher: { "@type": "Organization", name: CO.name, legalName: CO.name, email: EMAIL, vatID: CO.vat, address: { "@type": "PostalAddress", streetAddress: CO.street, postalCode: "75008", addressLocality: "Paris", addressCountry: "FR" } },
 });
 const storeBtn = (cls = "btn primary") => `<a class="${cls}" href="${STORE}">${T("Télécharger sur l'App Store", "Download on the App Store", "Descargar en el App Store")}</a>`;
-const webBtn = () => `<a class="btn" href="${APP}">${T("Ouvrir sur le web", "Open on the web", "Abrir en la web")}</a>`;
 
 const homePage = (l) => { ONE = l; const out = page({
   file: HOMES[l].slice(1) + "index.html", lang: l, alts: HOMES, title: HOME[l][0], desc: HOME[l][1], ld: appLd(l),
@@ -270,7 +268,6 @@ const homePage = (l) => { ONE = l; const out = page({
     "Diez minutos al día: una lección corta, corregida al instante, y una conversación en voz alta con un personaje de IA que te responde. Inglés, italiano, francés, alemán o hebreo.")}</p>
       <div class="cta rise" style="--d:.24s">
         ${storeBtn()}
-        ${webBtn()}
       </div>
       <p class="small muted rise" style="--d:.32s">${T("7 jours gratuits, puis dès 9,99 € par mois. Annulable à tout moment.", "Free for 7 days, then from $8.99 a month. Cancel anytime.", "7 días gratis, después desde 9,99 € al mes. Cancela cuando quieras.")}</p>
     </div>
@@ -380,7 +377,7 @@ const LEARN = [
 const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const learnPage = (c) => { ONE = "en"; const C = COURSES[c.code], S = C.sample, rtl = c.code === "he" ? ' dir="rtl"' : "";
   const desc = `${c.code === "he" ? "Learn modern Hebrew from the alphabet up" : `Learn ${c.name} by speaking`}: ${C.lessons} short lessons from zero to ${c.top}, and AI characters who talk back. Free for 7 days.`;
-  const cta = storeBtn() + webBtn();
+  const cta = storeBtn();
   const line = ([who, t, en]) => { const m = en.match(/^(.*?)\s*\[(.+)\]$/); return `<div class="line"><b>${esc(who)}</b><p class="say" lang="${c.code}"${rtl}>${esc(t)}</p>${m ? `<p class="translit">${esc(m[2])}</p>` : ""}<p class="muted">${esc(m ? m[1] : en)}</p></div>`; };
   const out = page({ file: `${c.slug}/index.html`, lang: "en", title: c.title, desc,
     ld: { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "NOE", item: BASE }, { "@type": "ListItem", position: 2, name: `Learn ${c.name}`, item: `${BASE}${c.slug}/` }] },
