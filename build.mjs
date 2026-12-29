@@ -353,7 +353,7 @@ const homePage = (l) => { ONE = l; const out = page({
   </div>
 </section>
 
-${l === "en" ? `<section aria-labelledby="h-guides"><div class="wrap"><div class="section-head" data-r><p class="eyebrow">Free guides</p><h2 id="h-guides">Start speaking before you download</h2></div><div class="gcards">${["order-coffee-in-italian", "hebrew-alphabet", "ser-vs-estar", "order-food-in-french", "der-die-das", "practice-speaking-a-language-alone"].map((x) => guideCard(GUIDES.find((g) => g.slug === x))).join("")}</div><p class="faq-more"><a href="/guides/">See all guides</a></p></div></section>
+${l === "en" ? `<section aria-labelledby="h-guides"><div class="wrap"><div class="section-head" data-r><p class="eyebrow">Free guides</p><h2 id="h-guides">Start speaking before you download</h2></div><div class="gcards">${["order-food-in-spanish", "por-vs-para", "spain-vs-latin-america-spanish", "french-pronunciation", "order-food-in-french", "french-false-friends", "order-coffee-in-italian", "hebrew-alphabet", "practice-speaking-a-language-alone"].map((x) => guideCard(GUIDES.find((g) => g.slug === x))).join("")}</div><p class="faq-more"><a href="/guides/">See all guides</a></p></div></section>
 
 ` : ""}<section class="band" id="contact" aria-labelledby="h-band">
   <div class="wrap" data-r>
@@ -457,10 +457,10 @@ ${g.quiz.map(([q, os, ok, why]) => `<div class="quiz-q"><p><b>${q}</b></p><div c
 <div class="gcards">${g.related.map((x) => guideCard(GUIDES.find((y) => y.slug === x))).join("")}</div>
 </div></article>${GUIDE_JS}` });
   ONE = null; return out; };
-const guidesIndex = () => { ONE = "en"; const out = page({ file: "guides/index.html", lang: "en", title: "Free Language Guides: Speak From the First Day | NOE", desc: "Short, practical guides to Hebrew, Italian, Spanish, French and German: real dialogues to read out loud, common mistakes and quick exercises.",
+const guidesIndex = () => { ONE = "en"; const out = page({ file: "guides/index.html", lang: "en", title: "Free Language Guides: Speak From the First Day | NOE", desc: "Short, practical guides to Spanish, French, Italian, Hebrew and German: real dialogues to read out loud, common mistakes and quick exercises.",
   ld: { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", name: "Free language guides", url: BASE + "guides/", publisher: org }, crumbs(["Guides", "guides/"])] },
   body: `<article class="doc learn"><div class="wrap"><p class="eyebrow"><a href="/">NOE</a></p><h1>Free language guides</h1><p class="lead">Each guide answers one question, gives you a dialogue to say out loud and points out the mistake English speakers usually make. You don't need the app to use them.</p>
-${[...LEARN.filter((c) => GUIDES.some((g) => g.code === c.code)).sort((a, b) => GUIDES.filter((g) => g.code === b.code).length - GUIDES.filter((g) => g.code === a.code).length).map((c) => [`${LANGS[c.code][0]} ${c.name}`, GUIDES.filter((g) => g.code === c.code), c]), ["🗣️ Any language", GUIDES.filter((g) => !g.code)]].map(([t, gs, c]) => `<h2>${t}</h2><div class="gcards">${gs.map(guideCard).join("")}</div>${c ? `<p class="small"><a href="/${c.slug}/">See the full ${c.name} course</a></p>` : ""}`).join("\n")}
+${[...LEARN.filter((c) => GUIDES.some((g) => g.code === c.code)).map((c) => [`${LANGS[c.code][0]} ${c.name}`, GUIDES.filter((g) => g.code === c.code), c]), ["🗣️ Any language", GUIDES.filter((g) => !g.code)]].map(([t, gs, c]) => `<h2>${t}</h2><div class="gcards">${gs.map(guideCard).join("")}</div>${c ? `<p class="small"><a href="/${c.slug}/">See the full ${c.name} course</a></p>` : ""}`).join("\n")}
 </div></article>` }); ONE = null; return out; };
 const aboutPage = () => { ONE = "en"; const out = page({ file: "about/index.html", lang: "en", title: "About NOE: The App for Learning Languages by Speaking", desc: "What NOE is, which languages and levels it covers, what it costs, how the lessons are made and who publishes it.",
   ld: { "@context": "https://schema.org", "@graph": [{ "@type": "AboutPage", url: BASE + "about/", name: "About NOE", mainEntity: org }, crumbs(["About NOE", "about/"])] },

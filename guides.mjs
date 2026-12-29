@@ -1,11 +1,13 @@
 // Guides en anglais (marché américain), tirés des leçons de NOE. Un guide = une question d'apprenant.
 // lesson : leçon de l'app dont viennent dialogue et vocabulaire (guides-lessons.json, scripts/sync-courses.mjs).
 // quiz : [question, [choix], bonne réponse (index), explication]. Textes relus ; ne pas multiplier les pages pour couvrir des variantes de recherche.
+import { ES_FR } from "./guides-es-fr.mjs";
 const he = (t, tr) => `<span lang="he" dir="rtl" class="he">${t}</span>${tr ? ` <i>(${tr})</i>` : ""}`;
 const it = (t) => `<em lang="it">${t}</em>`, es = (t) => `<em lang="es">${t}</em>`, fr = (t) => `<em lang="fr">${t}</em>`, de = (t) => `<em lang="de">${t}</em>`;
 const table = (head, rows) => `<div class="tbl"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 
 export const GUIDES = [
+...ES_FR,
 { slug: "hebrew-alphabet", code: "he", lesson: "he-u02-l6", h1: "The Hebrew alphabet: 22 letters and how they sound",
   title: "Hebrew Alphabet: 22 Letters, Sounds and Look-Alikes | NOE", desc: "All 22 Hebrew letters with their sounds, the five final forms, the look-alikes that trip up beginners, and a short dialogue to read out loud.",
   answer: `Hebrew has 22 letters, all consonants, read from right to left. Five of them change shape at the end of a word, and three change sound when they carry a dot. In modern Israeli Hebrew that leaves fewer sounds to learn than letters, because several letters sound the same.`,
@@ -197,7 +199,7 @@ ${table(["Adjective", "With ser", "With estar"], [["aburrido", "Es aburrido: he'
 <p>${es("¿Cómo estás?")} asks how you're doing. ${es("¿Cómo eres?")} asks what you're like. Answer the first with ${es("Estoy bien")}, never "soy bien."</p>`,
   slip: `"Permanent or temporary" is a popular rule, and it breaks quickly. Madrid has been in Spain for a while, yet it's ${es("está")}. Ask what, where or how instead. And watch out for ${es("soy aburrido")}: you've just called yourself boring.`,
   quiz: [["¿Dónde ___ el museo?", ["es", "está", "son"], 1, "Where something is: estar."], ["Lucía ___ profesora.", ["es", "está", "estás"], 0, "A job is what she is: ser."], ["The movie is boring and I'm bored.", ["La película es aburrida y estoy aburrido", "La película está aburrida y soy aburrido", "La película es aburrida y soy aburrido"], 0, "The movie is boring (ser); you feel bored now (estar)."]],
-  related: ["mi-piace-vs-mi-piacciono", "der-die-das", "practice-speaking-a-language-alone"] },
+  related: ["me-gusta-vs-me-gustan", "por-vs-para", "preterite-vs-imperfect"] },
 
 { slug: "order-food-in-french", code: "fr", lesson: "fr-u04-l3", h1: "How to order food in French",
   title: "How to Order Food in French: Café to Check | NOE", desc: "Je voudrais, pour moi, l'addition: order in a French café or restaurant, choose how your steak is cooked and avoid the menu and entrée traps.",
@@ -215,7 +217,7 @@ ${table(["French", "What to expect"], [["bleu", "very rare, almost raw"], ["saig
 <p>Service is already included in the prices. ${fr("Un pourboire")} is a small extra for good service, not a percentage you owe.</p>`,
   slip: `Don't call the waiter ${fr("garçon")}. It sounds rude today. Say ${fr("Monsieur")}, ${fr("Madame")} or ${fr("S'il vous plaît")}.`,
   quiz: [["You want to see all the dishes. You ask for:", ["le menu", "la carte", "l'addition"], 1, "Le menu is the set meal."], ["In France, l'entrée is:", ["the main course", "the starter", "the door charge"], 1, "The main course is le plat."], ["Je ne bois pas ___ bière.", ["de", "de la", "la"], 0, "After pas, the partitive becomes de."]],
-  related: ["order-coffee-in-italian", "ser-vs-estar", "practice-speaking-a-language-alone"] },
+  related: ["du-de-la-des", "french-pronunciation", "french-hotel-phrases"] },
 
 { slug: "der-die-das", code: "de", lesson: "de-u01-l4", h1: "Der, die or das? Clues that tell you the gender",
   title: "Der, Die, Das: Word Endings That Give It Away | NOE", desc: "German has three words for \"the.\" Learn which endings point to der, die or das, the exceptions to know, and how the choice changes \"it.\"",
@@ -241,7 +243,7 @@ ${table(["Noun", "Pronoun", "Example"], [["der Tisch", "er", "Er ist neu."], ["d
   body: `<h2>The ten-minute routine</h2>
 <ol><li><b>Two minutes: say it.</b> Read the dialogue out loud, both parts. Don't whisper. Your mouth needs the practice more than your eyes do.</li><li><b>Three minutes: act it.</b> Cover one part. Read the other person's line, then answer without looking.</li><li><b>Three minutes: change it.</b> Swap the details. Order something else, give your own name, go to another city.</li><li><b>Two minutes: record it.</b> Do one full round and listen back. Note one thing to fix tomorrow, only one.</li></ol>
 <h2>A week you can copy</h2>
-${table(["Day", "Scene", "Start with"], [["Monday, Tuesday", "Order a drink", `<a href="/guides/order-coffee-in-italian/">Italian</a>, <a href="/guides/hebrew-cafe-phrases/">Hebrew</a> or <a href="/guides/order-food-in-french/">French</a>`], ["Wednesday, Thursday", "Say what you like", `<a href="/guides/mi-piace-vs-mi-piacciono/">Italian</a>`], ["Friday, Saturday", "Say who, where and how you are", `<a href="/guides/ser-vs-estar/">Spanish</a>`], ["Sunday", "Replay the week without notes", "Your own recordings"]])}
+${table(["Day", "Scene", "Start with"], [["Monday, Tuesday", "Order a drink", `<a href="/guides/order-food-in-spanish/">Spanish</a>, <a href="/guides/order-food-in-french/">French</a>, <a href="/guides/order-coffee-in-italian/">Italian</a> or <a href="/guides/hebrew-cafe-phrases/">Hebrew</a>`], ["Wednesday, Thursday", "Say what you like", `<a href="/guides/me-gusta-vs-me-gustan/">Spanish</a> or <a href="/guides/mi-piace-vs-mi-piacciono/">Italian</a>`], ["Friday, Saturday", "Say who, where and how you are", `<a href="/guides/ser-vs-estar/">Spanish</a>`], ["Sunday", "Replay the week without notes", "Your own recordings"]])}
 <h2>When you get stuck</h2>
 <p>Say it with the words you have. If you don't know "corkscrew," say "the thing that opens the wine." That skill, going around a missing word, is what keeps real conversations alive.</p>
 <h2>What practicing alone can't do</h2>
@@ -249,5 +251,5 @@ ${table(["Day", "Scene", "Start with"], [["Monday, Tuesday", "Order a drink", `<
 <h2>How NOE fits in</h2>
 <p>NOE, our iPhone app, follows the same path: a short lesson, then the scene played out loud with an AI character who answers and corrects you. The dialogues in our <a href="/guides/">free guides</a> come from those lessons, and you can use them without the app.</p>`,
   slip: `Most people wait until they feel ready to speak. Reverse it: say ten words out loud on the first day. You'll make mistakes with those ten words at any level, so you may as well start with the easy ones.`,
-  related: ["order-coffee-in-italian", "ser-vs-estar", "hebrew-cafe-phrases"] },
+  related: ["order-food-in-spanish", "order-food-in-french", "order-coffee-in-italian"] },
 ];

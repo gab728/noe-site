@@ -1,4 +1,1764 @@
 {
+ "es-u04-l4": {
+  "dlg": [
+   [
+    "Diego",
+    "Buenas tardes. ¿Qué quieren tomar?",
+    "Good afternoon. What would you like?"
+   ],
+   [
+    "Laura",
+    "Buenas tardes. ¿Qué nos recomienda?",
+    "Good afternoon. What do you recommend?"
+   ],
+   [
+    "Diego",
+    "El menú del día está muy bien: hoy tenemos gazpacho y merluza.",
+    "The set menu is very good: today we have gazpacho and hake."
+   ],
+   [
+    "Laura",
+    "Pues para mí, de primero, el gazpacho, y de segundo, la merluza.",
+    "Then for me, the gazpacho to start, and the hake for the main course."
+   ],
+   [
+    "Álvaro",
+    "Yo, de primero, ensalada, y de segundo, el pollo.",
+    "I'll have a salad to start, and the chicken for the main course."
+   ],
+   [
+    "Diego",
+    "Muy bien. ¿Y para beber?",
+    "Very good. And to drink?"
+   ],
+   [
+    "Álvaro",
+    "Una botella de agua y dos cañas, por favor.",
+    "A bottle of water and two draft beers, please."
+   ],
+   [
+    "Diego",
+    "¿Y de postre? Tenemos flan y fruta.",
+    "And for dessert? We have flan and fruit."
+   ],
+   [
+    "Laura",
+    "Dos flanes. Y después, la cuenta, por favor.",
+    "Two flans. And then the check, please."
+   ]
+  ],
+  "vocab": [
+   [
+    "la carta",
+    "the menu (list of dishes)"
+   ],
+   [
+    "el menú del día",
+    "the set menu of the day"
+   ],
+   [
+    "de primero",
+    "as a starter, for the first course"
+   ],
+   [
+    "de segundo",
+    "for the main course"
+   ],
+   [
+    "el postre",
+    "dessert"
+   ],
+   [
+    "la bebida",
+    "the drink"
+   ],
+   [
+    "la ración",
+    "the portion (to share)"
+   ],
+   [
+    "la tapa",
+    "the tapa"
+   ],
+   [
+    "la caña",
+    "the small draft beer"
+   ],
+   [
+    "el agua con gas / sin gas",
+    "sparkling / still water"
+   ],
+   [
+    "la cuenta",
+    "the check, the bill"
+   ],
+   [
+    "la propina",
+    "the tip"
+   ],
+   [
+    "el camarero / la camarera",
+    "the waiter / the waitress"
+   ],
+   [
+    "recomendar (ie)",
+    "to recommend"
+   ],
+   [
+    "traer",
+    "to bring"
+   ],
+   [
+    "la merluza",
+    "hake"
+   ],
+   [
+    "el pollo",
+    "chicken"
+   ],
+   [
+    "la ensalada",
+    "salad"
+   ],
+   [
+    "el flan",
+    "flan, caramel custard"
+   ]
+  ]
+ },
+ "es-u05-l3": {
+  "dlg": [
+   [
+    "Álvaro",
+    "Laura, el sábado voy a la playa de la Malagueta. ¿Vienes?",
+    "Laura, I'm going to La Malagueta beach on Saturday. Want to come?"
+   ],
+   [
+    "Laura",
+    "Mmm, no me gusta mucho la playa. Prefiero la montaña.",
+    "Hmm, I don't really like the beach. I prefer the mountains."
+   ],
+   [
+    "Álvaro",
+    "¿En serio? A mí me encanta el mar. ¿Y te gusta el pescado?",
+    "Seriously? I love the sea. And do you like fish?"
+   ],
+   [
+    "Laura",
+    "¡Sí, me encanta! Sobre todo los espetos de sardinas.",
+    "Yes, I love it! Especially grilled sardine skewers."
+   ],
+   [
+    "Álvaro",
+    "A mí también. Hay un chiringuito muy bueno en la playa.",
+    "Me too. There's a really good beach bar on the beach."
+   ],
+   [
+    "Laura",
+    "Vale, voy contigo… ¡pero solo por los espetos!",
+    "OK, I'll come with you… but only for the sardines!"
+   ],
+   [
+    "Álvaro",
+    "¿Y a tu hermano le gusta el pescado?",
+    "And does your brother like fish?"
+   ],
+   [
+    "Laura",
+    "No, a él no le gusta nada. Prefiere la carne.",
+    "No, he doesn't like it at all. He prefers meat."
+   ],
+   [
+    "Álvaro",
+    "Pues a mi hermana tampoco. ¡Son perfectos el uno para el otro!",
+    "Well, neither does my sister. They're perfect for each other!"
+   ]
+  ],
+  "vocab": [
+   [
+    "gustar",
+    "to be pleasing (me gusta: I like)"
+   ],
+   [
+    "encantar",
+    "to delight (me encanta: I love)"
+   ],
+   [
+    "interesar",
+    "to interest"
+   ],
+   [
+    "doler (me duele)",
+    "to hurt (my … hurts)"
+   ],
+   [
+    "la cabeza",
+    "the head"
+   ],
+   [
+    "la música",
+    "music"
+   ],
+   [
+    "el cine",
+    "the movies, the cinema"
+   ],
+   [
+    "la película",
+    "the movie, the film"
+   ],
+   [
+    "el fútbol",
+    "soccer, football"
+   ],
+   [
+    "bailar",
+    "to dance"
+   ],
+   [
+    "cantar",
+    "to sing"
+   ],
+   [
+    "viajar",
+    "to travel"
+   ],
+   [
+    "la playa",
+    "the beach"
+   ],
+   [
+    "la montaña",
+    "the mountains"
+   ],
+   [
+    "el pescado",
+    "fish (as food)"
+   ],
+   [
+    "las verduras",
+    "vegetables"
+   ],
+   [
+    "también",
+    "also, too"
+   ],
+   [
+    "tampoco",
+    "neither, not… either"
+   ]
+  ]
+ },
+ "es-u14-l3": {
+  "dlg": [
+   [
+    "Sergio",
+    "Buenos días, ¿qué desea?",
+    "Good morning, what can I do for you?"
+   ],
+   [
+    "Marta",
+    "Hola, quería un billete para Valencia para mañana por la mañana.",
+    "Hi, I'd like a ticket to Valencia for tomorrow morning."
+   ],
+   [
+    "Sergio",
+    "Hay un tren a las nueve que pasa por Tarragona. Son treinta euros.",
+    "There's a train at nine that goes through Tarragona. That's thirty euros."
+   ],
+   [
+    "Marta",
+    "Perfecto. Es para una reunión de trabajo: tengo que estar allí a la una.",
+    "Perfect. It's for a work meeting: I have to be there at one."
+   ],
+   [
+    "Sergio",
+    "Entonces este tren es ideal para usted. ¿Paga con tarjeta?",
+    "Then this train is ideal for you. Are you paying by card?"
+   ],
+   [
+    "Marta",
+    "Sí. Y otra cosa: si hace falta, ¿puedo cambiar el billete por otro más tarde?",
+    "Yes. And one more thing: if necessary, can I exchange the ticket for a later one?"
+   ],
+   [
+    "Sergio",
+    "Sí, se puede cambiar por teléfono o en la web hasta una hora antes.",
+    "Yes, you can change it by phone or on the website up to an hour before."
+   ],
+   [
+    "Marta",
+    "Genial. Muchas gracias por la información.",
+    "Great. Thanks a lot for the information."
+   ],
+   [
+    "Sergio",
+    "De nada. Aquí tiene su billete. ¡Buen viaje!",
+    "You're welcome. Here's your ticket. Have a good trip!"
+   ]
+  ],
+  "vocab": [
+   [
+    "para mí",
+    "for me, in my opinion"
+   ],
+   [
+    "¿para qué?",
+    "what for?"
+   ],
+   [
+    "gracias por",
+    "thanks for"
+   ],
+   [
+    "por la mañana",
+    "in the morning"
+   ],
+   [
+    "por teléfono",
+    "on the phone, by phone"
+   ],
+   [
+    "por correo",
+    "by email, by mail"
+   ],
+   [
+    "por eso",
+    "that's why"
+   ],
+   [
+    "por fin",
+    "finally, at last"
+   ],
+   [
+    "por supuesto",
+    "of course"
+   ],
+   [
+    "por aquí",
+    "around here, this way"
+   ],
+   [
+    "pasar por",
+    "to go through, to stop by"
+   ],
+   [
+    "salir para",
+    "to leave for"
+   ],
+   [
+    "el regalo",
+    "the present, the gift"
+   ],
+   [
+    "el billete",
+    "the ticket"
+   ],
+   [
+    "el turno",
+    "the shift (at work)"
+   ],
+   [
+    "la lluvia",
+    "the rain"
+   ],
+   [
+    "cerrado por vacaciones",
+    "closed for vacation"
+   ],
+   [
+    "la taquilla",
+    "the ticket office, the box office"
+   ]
+  ]
+ },
+ "es-u08-l2": {
+  "dlg": [
+   [
+    "Javier",
+    "Elena, ¡estás empapada! ¿Qué te ha pasado?",
+    "Elena, you're soaked! What happened to you?"
+   ],
+   [
+    "Elena",
+    "Volvía del trabajo a pie cuando empezó a llover. ¡Y no tenía paraguas!",
+    "I was walking home from work when it started to rain. And I didn't have an umbrella!"
+   ],
+   [
+    "Javier",
+    "¡Qué mala suerte! ¿Y por qué no cogiste el metro?",
+    "What bad luck! And why didn't you take the subway?"
+   ],
+   [
+    "Elena",
+    "Quería cogerlo, pero había mucha gente en la estación y no pude entrar.",
+    "I wanted to, but there were lots of people at the station and I couldn't get in."
+   ],
+   [
+    "Javier",
+    "¿Y entonces?",
+    "And then?"
+   ],
+   [
+    "Elena",
+    "Entonces entré en una cafetería para esperar. Y allí conocí a una chica muy simpática.",
+    "Then I went into a café to wait. And there I met a really nice girl."
+   ],
+   [
+    "Javier",
+    "¿En serio? ¿Y quién era?",
+    "Really? And who was she?"
+   ],
+   [
+    "Elena",
+    "Se llamaba Nerea, era de Bilbao y estaba esperando a su hermana. Hablamos una hora.",
+    "Her name was Nerea, she was from Bilbao and she was waiting for her sister. We talked for an hour."
+   ],
+   [
+    "Javier",
+    "Pues al final fue un buen día.",
+    "Well, in the end it was a good day."
+   ]
+  ],
+  "vocab": [
+   [
+    "llover",
+    "to rain"
+   ],
+   [
+    "nevar",
+    "to snow"
+   ],
+   [
+    "el paraguas",
+    "the umbrella"
+   ],
+   [
+    "mojado / mojada",
+    "wet (m. / f.)"
+   ],
+   [
+    "sonar",
+    "to ring"
+   ],
+   [
+    "el teléfono",
+    "the phone"
+   ],
+   [
+    "el ruido",
+    "the noise"
+   ],
+   [
+    "la luz",
+    "the light, the electricity"
+   ],
+   [
+    "irse la luz",
+    "to have a power outage (the power goes out)"
+   ],
+   [
+    "la gente",
+    "people"
+   ],
+   [
+    "vacío / vacía",
+    "empty (m. / f.)"
+   ],
+   [
+    "lleno / llena",
+    "full (m. / f.)"
+   ],
+   [
+    "conocer a alguien",
+    "to meet someone (for the first time)"
+   ],
+   [
+    "saber",
+    "to know; (indefinido) to find out"
+   ],
+   [
+    "la noticia",
+    "piece of news"
+   ],
+   [
+    "entrar",
+    "to go in, to enter"
+   ],
+   [
+    "esperar",
+    "to wait"
+   ],
+   [
+    "la cafetería",
+    "the café, the coffee shop"
+   ],
+   [
+    "empapado / empapada",
+    "soaked, drenched (m. / f.)"
+   ]
+  ]
+ },
+ "es-u06-l4": {
+  "dlg": [
+   [
+    "Javier",
+    "¡Hola, Marta! ¿Qué tal?",
+    "Hi, Marta! How's it going?"
+   ],
+   [
+    "Marta",
+    "Bien, pero estoy un poco constipada.",
+    "Good, but I have a bit of a cold."
+   ],
+   [
+    "Javier",
+    "¡Qué pena! ¿Quieres un vaso de agua?",
+    "Oh, what a shame! Do you want a glass of water?"
+   ],
+   [
+    "Marta",
+    "No, gracias, no pasa nada. ¡Y tengo una noticia: mi hermana Elena está embarazada!",
+    "No, thanks, it's fine. And I have some news: my sister Elena is pregnant!"
+   ],
+   [
+    "Javier",
+    "¡Qué guay! ¿Y su tienda de ropa? ¿Sigue teniendo mucho éxito?",
+    "So cool! And her clothing store? Is it still doing really well?"
+   ],
+   [
+    "Marta",
+    "Sí, mucho. ¡Y ahora vende también ropa de bebé!",
+    "Yes, really well. And now she sells baby clothes too!"
+   ],
+   [
+    "Javier",
+    "¡Perfecto! Mmm… las croquetas están exquisitas. ¡Qué ricas!",
+    "Perfect! Mmm… the croquettes are delicious. So tasty!"
+   ],
+   [
+    "Marta",
+    "¡Ojo, están muy calientes!",
+    "Careful, they're very hot!"
+   ],
+   [
+    "Javier",
+    "Vale, vale… Venga, pedimos otra ración. ¡Me encanta este bar de La Latina!",
+    "OK, OK… Come on, let's order another portion. I love this bar in La Latina!"
+   ]
+  ],
+  "vocab": [
+   [
+    "embarazada",
+    "pregnant"
+   ],
+   [
+    "constipado / constipada",
+    "having a cold, congested (m. / f.)"
+   ],
+   [
+    "exquisito / exquisita",
+    "delicious (m. / f.)"
+   ],
+   [
+    "la salida",
+    "the exit"
+   ],
+   [
+    "el éxito",
+    "success"
+   ],
+   [
+    "largo / larga",
+    "long (m. / f.)"
+   ],
+   [
+    "ancho / ancha",
+    "wide"
+   ],
+   [
+    "contestar",
+    "to answer"
+   ],
+   [
+    "la carpeta",
+    "the folder, the binder"
+   ],
+   [
+    "el vaso",
+    "the glass (for drinking)"
+   ],
+   [
+    "la ropa",
+    "clothes"
+   ],
+   [
+    "molestar",
+    "to bother, to disturb"
+   ],
+   [
+    "quitar",
+    "to take off, to remove"
+   ],
+   [
+    "vale",
+    "OK, all right"
+   ],
+   [
+    "venga",
+    "come on!; OK then"
+   ],
+   [
+    "¡qué pena!",
+    "what a shame!"
+   ],
+   [
+    "no pasa nada",
+    "no worries, it's fine"
+   ],
+   [
+    "¡ojo!",
+    "watch out!"
+   ]
+  ]
+ },
+ "es-u22-l3": {
+  "dlg": [
+   [
+    "Lucía",
+    "¡Bienvenido a Madrid, Martín! ¿Qué tal tus primeros días en la oficina?",
+    "Welcome to Madrid, Martín! How are your first days at the office going?"
+   ],
+   [
+    "Martín",
+    "Muy bien, gracias, aunque todavía me cuesta. Ayer pedí un jugo en el bar y el camarero me miró raro.",
+    "Very well, thanks, although it's still hard. Yesterday I ordered a «jugo» at the bar and the waiter gave me a funny look."
+   ],
+   [
+    "Lucía",
+    "Es que aquí decimos zumo. Ya verás, en un mes hablas como un madrileño.",
+    "That's because here we say «zumo». You'll see, in a month you'll talk like a true Madrileño."
+   ],
+   [
+    "Martín",
+    "Lo dudo. Esta mañana un compañero me dijo que cogiera el metro y me quedé de piedra: en Argentina esa palabra no se usa así.",
+    "I doubt it. This morning a coworker told me to «coger» the subway and I was stunned: in Argentina, that word isn't used that way."
+   ],
+   [
+    "Lucía",
+    "¡Ya me imagino! Oye, y en Argentina no decís «vosotros», ¿verdad?",
+    "I can imagine! Hey, and in Argentina you don't say «vosotros», right?"
+   ],
+   [
+    "Martín",
+    "No, decimos «ustedes» para todo. Y en vez de «tú tienes», decimos «vos tenés». ¿Me entendés?",
+    "No, we say «ustedes» for everything. And instead of «tú tienes», we say «vos tenés». Do you understand me?"
+   ],
+   [
+    "Lucía",
+    "Perfectamente. Me encanta cómo suena, y también esa «sh» cuando dices «yo me llamo».",
+    "Perfectly. I love how it sounds, and also that «sh» when you say «yo me llamo»."
+   ],
+   [
+    "Martín",
+    "Bueno, ustedes… perdón, ¡vosotros también tenéis lo vuestro! La «z» de «cerveza» todavía me cuesta.",
+    "Well, «ustedes»… sorry, «vosotros» have your quirks too! The «z» in «cerveza» is still hard for me."
+   ],
+   [
+    "Lucía",
+    "Pues esta tarde practicamos con una caña. Invito yo, que eres nuevo.",
+    "Then this afternoon we'll practice over a beer. My treat, since you're new."
+   ]
+  ],
+  "vocab": [
+   [
+    "la variante",
+    "the variant"
+   ],
+   [
+    "el acento",
+    "the accent"
+   ],
+   [
+    "el voseo",
+    "voseo (using vos for “you”)"
+   ],
+   [
+    "el seseo",
+    "seseo (pronouncing z and c like s)"
+   ],
+   [
+    "pronunciar",
+    "to pronounce"
+   ],
+   [
+    "el hablante / la hablante",
+    "the speaker"
+   ],
+   [
+    "el coche / el carro",
+    "the car (Spain / Latin America)"
+   ],
+   [
+    "el ordenador / la computadora",
+    "the computer (Spain / Latin America)"
+   ],
+   [
+    "el móvil / el celular",
+    "the cell phone (Spain / Latin America)"
+   ],
+   [
+    "conducir / manejar",
+    "to drive (Spain / Latin America)"
+   ],
+   [
+    "el zumo / el jugo",
+    "juice (Spain / Latin America)"
+   ],
+   [
+    "la patata / la papa",
+    "the potato (Spain / Latin America)"
+   ],
+   [
+    "el piso / el departamento",
+    "the apartment (Spain / Latin America)"
+   ],
+   [
+    "las gafas / los lentes",
+    "glasses (Spain / Latin America)"
+   ],
+   [
+    "el billete / el boleto",
+    "the ticket (Spain / Latin America)"
+   ],
+   [
+    "aparcar / estacionar",
+    "to park (Spain / Latin America)"
+   ],
+   [
+    "¡vale! / ¡dale!",
+    "okay! (Spain / Argentina)"
+   ],
+   [
+    "ahorita",
+    "right now, in a little while (Mexico)"
+   ]
+  ]
+ },
+ "es-u04-l5": {
+  "dlg": [
+   [
+    "Javier",
+    "Perdone, señora. ¿Para ir a la catedral?",
+    "Excuse me, ma'am. How do I get to the cathedral?"
+   ],
+   [
+    "Carmen",
+    "¿A la catedral? Está muy cerca. Usted sigue esta calle todo recto hasta la plaza.",
+    "The cathedral? It's very close. You go straight along this street as far as the square."
+   ],
+   [
+    "Javier",
+    "¿Hasta la plaza de Zocodover?",
+    "As far as Plaza de Zocodover?"
+   ],
+   [
+    "Carmen",
+    "Sí. Cruza la plaza y toma la segunda calle a la derecha.",
+    "Yes. You cross the square and take the second street on the right."
+   ],
+   [
+    "Javier",
+    "La segunda a la derecha… ¿Y después?",
+    "The second on the right… And then?"
+   ],
+   [
+    "Carmen",
+    "Después gira a la izquierda en la esquina de la farmacia y llega a la catedral.",
+    "Then you turn left at the corner by the pharmacy and you come to the cathedral."
+   ],
+   [
+    "Javier",
+    "¿Cuántos minutos a pie?",
+    "How many minutes on foot?"
+   ],
+   [
+    "Carmen",
+    "Está a diez minutos. No tiene pérdida.",
+    "It's ten minutes away. You can't miss it."
+   ],
+   [
+    "Javier",
+    "¡Muchas gracias, señora!",
+    "Thank you so much, ma'am!"
+   ]
+  ],
+  "vocab": [
+   [
+    "perdone / perdona",
+    "excuse me (polite / informal)"
+   ],
+   [
+    "seguir (i)",
+    "to keep going, to follow"
+   ],
+   [
+    "girar",
+    "to turn"
+   ],
+   [
+    "cruzar",
+    "to cross"
+   ],
+   [
+    "tomar",
+    "to take"
+   ],
+   [
+    "llegar",
+    "to arrive, to get to"
+   ],
+   [
+    "la calle",
+    "the street"
+   ],
+   [
+    "la plaza",
+    "the square"
+   ],
+   [
+    "el semáforo",
+    "the traffic light"
+   ],
+   [
+    "la rotonda",
+    "the traffic circle, the roundabout"
+   ],
+   [
+    "el cruce",
+    "the intersection"
+   ],
+   [
+    "la esquina",
+    "the corner"
+   ],
+   [
+    "al final de",
+    "at the end of"
+   ],
+   [
+    "la catedral",
+    "the cathedral"
+   ],
+   [
+    "el ayuntamiento",
+    "city hall, the town hall"
+   ],
+   [
+    "la oficina de turismo",
+    "the tourist office"
+   ],
+   [
+    "primero / primera",
+    "first"
+   ],
+   [
+    "segundo / segunda",
+    "second"
+   ],
+   [
+    "tercero / tercera",
+    "third"
+   ],
+   [
+    "hasta",
+    "until, as far as"
+   ]
+  ]
+ },
+ "fr-u01-l3": {
+  "dlg": [
+   [
+    "Nicolas",
+    "Bonjour, madame ! Vous êtes madame Bonnet ?",
+    "Hello, madam! Are you Mrs. Bonnet?"
+   ],
+   [
+    "Camille",
+    "Oui, bonjour ! J'ai une chambre ici, à l'hôtel.",
+    "Yes, hello! I have a room here, at the hotel."
+   ],
+   [
+    "Nicolas",
+    "Bienvenue à Lille ! Vous êtes anglaise ?",
+    "Welcome to Lille! Are you English?"
+   ],
+   [
+    "Camille",
+    "Non, je suis canadienne, mais j'habite à Londres.",
+    "No, I'm Canadian, but I live in London."
+   ],
+   [
+    "Nicolas",
+    "Vous parlez bien français ! Vous aimez la France ?",
+    "You speak French well! Do you like France?"
+   ],
+   [
+    "Camille",
+    "Oui, j'aime le pain, le vin… et les rues de Lille !",
+    "Yes, I love the bread, the wine… and the streets of Lille!"
+   ],
+   [
+    "Nicolas",
+    "Voilà la clé. Vous êtes avec les enfants ?",
+    "Here's the key. Are you with the children?"
+   ],
+   [
+    "Camille",
+    "Non, les enfants arrivent demain avec Thomas.",
+    "No, the children arrive tomorrow with Thomas."
+   ],
+   [
+    "Nicolas",
+    "Très bien. Bon séjour, madame !",
+    "Very good. Enjoy your stay, madam!"
+   ]
+  ],
+  "vocab": [
+   [
+    "bonjour",
+    "hello, good morning"
+   ],
+   [
+    "la France",
+    "France"
+   ],
+   [
+    "l'enfant (m. / f.)",
+    "the child"
+   ],
+   [
+    "le vin",
+    "wine"
+   ],
+   [
+    "le pain",
+    "bread"
+   ],
+   [
+    "bon / bonne",
+    "good"
+   ],
+   [
+    "tout",
+    "all, everything"
+   ],
+   [
+    "la rue",
+    "the street"
+   ],
+   [
+    "la roue",
+    "the wheel"
+   ],
+   [
+    "dessus",
+    "on top"
+   ],
+   [
+    "dessous",
+    "underneath"
+   ],
+   [
+    "l'été (m.)",
+    "summer"
+   ],
+   [
+    "la mère",
+    "the mother"
+   ],
+   [
+    "petit / petite",
+    "small, little"
+   ],
+   [
+    "beaucoup",
+    "a lot"
+   ],
+   [
+    "avec",
+    "with"
+   ],
+   [
+    "l'hôtel (m.)",
+    "the hotel"
+   ],
+   [
+    "le héros",
+    "the hero"
+   ],
+   [
+    "neuf",
+    "nine"
+   ]
+  ]
+ },
+ "fr-u01-l5": {
+  "dlg": [
+   [
+    "Nicolas",
+    "Voilà le quartier ! Il y a une boulangerie, une pharmacie et un marché.",
+    "Here's the neighborhood! There's a bakery, a pharmacy and a market."
+   ],
+   [
+    "Chloé",
+    "C'est super ! Et il y a une banque ?",
+    "That's great! And is there a bank?"
+   ],
+   [
+    "Nicolas",
+    "Non, il n'y a pas de banque, mais il y a une poste.",
+    "No, there's no bank, but there's a post office."
+   ],
+   [
+    "Chloé",
+    "Et le café, là ? Il est sympa ?",
+    "And the café over there? Is it nice?"
+   ],
+   [
+    "Nicolas",
+    "Oui ! Et voilà Karim, c'est un ami. Il est serveur dans le café.",
+    "Yes! And there's Karim, he's a friend. He's a waiter in the café."
+   ],
+   [
+    "Chloé",
+    "Et la femme avec Karim, c'est qui ?",
+    "And the woman with Karim, who is she?"
+   ],
+   [
+    "Nicolas",
+    "C'est Inès. Elle est infirmière à l'hôpital de la Timone.",
+    "That's Inès. She's a nurse at the Timone hospital."
+   ],
+   [
+    "Chloé",
+    "Marseille, c'est beau ! J'aime le quartier.",
+    "Marseille is beautiful! I like the neighborhood."
+   ]
+  ],
+  "vocab": [
+   [
+    "c'est / ce sont",
+    "it is, this is / these are"
+   ],
+   [
+    "il y a",
+    "there is, there are"
+   ],
+   [
+    "il n'y a pas de",
+    "there is no, there are no"
+   ],
+   [
+    "le professeur / la professeure",
+    "the teacher"
+   ],
+   [
+    "l'infirmier / l'infirmière",
+    "the nurse"
+   ],
+   [
+    "le serveur / la serveuse",
+    "the waiter / the waitress"
+   ],
+   [
+    "l'ingénieur / l'ingénieure",
+    "the engineer"
+   ],
+   [
+    "le médecin",
+    "the doctor"
+   ],
+   [
+    "le collègue / la collègue",
+    "the colleague"
+   ],
+   [
+    "la boulangerie",
+    "the bakery"
+   ],
+   [
+    "la pharmacie",
+    "the pharmacy"
+   ],
+   [
+    "la banque",
+    "the bank"
+   ],
+   [
+    "la poste",
+    "the post office"
+   ],
+   [
+    "le marché",
+    "the market"
+   ],
+   [
+    "le musée",
+    "the museum"
+   ],
+   [
+    "le parc",
+    "the park"
+   ],
+   [
+    "l'hôpital (m.)",
+    "the hospital"
+   ],
+   [
+    "beau / belle",
+    "beautiful"
+   ],
+   [
+    "difficile",
+    "difficult"
+   ],
+   [
+    "le quartier",
+    "the neighborhood"
+   ]
+  ]
+ },
+ "fr-u04-l2": {
+  "dlg": [
+   [
+    "Nathalie",
+    "Bonjour Monsieur ! Vous désirez ?",
+    "Hello, sir! What would you like?"
+   ],
+   [
+    "Hugo",
+    "Bonjour ! Je voudrais un kilo de tomates et des fraises, s'il vous plaît.",
+    "Hello! I'd like a kilo of tomatoes and some strawberries, please."
+   ],
+   [
+    "Nathalie",
+    "Voilà. Les fraises sont très bonnes aujourd'hui. Et avec ça ?",
+    "Here you are. The strawberries are very good today. Anything else?"
+   ],
+   [
+    "Hugo",
+    "Vous avez de la salade ?",
+    "Do you have any lettuce?"
+   ],
+   [
+    "Nathalie",
+    "Ah non, désolée, je n'ai pas de salade ce matin. Mais j'ai des carottes et des courgettes.",
+    "Oh no, sorry, I don't have any lettuce this morning. But I have carrots and zucchini."
+   ],
+   [
+    "Hugo",
+    "Alors, cinq cents grammes de carottes et un peu de persil.",
+    "Then five hundred grams of carrots and a little parsley."
+   ],
+   [
+    "Nathalie",
+    "Très bien. Ce sera tout ?",
+    "Very good. Will that be all?"
+   ],
+   [
+    "Hugo",
+    "Oui, c'est tout, merci. Ça fait combien ?",
+    "Yes, that's all, thanks. How much is it?"
+   ],
+   [
+    "Nathalie",
+    "Ça fait neuf euros soixante, s'il vous plaît.",
+    "That comes to nine euros sixty, please."
+   ]
+  ],
+  "vocab": [
+   [
+    "le pain",
+    "bread"
+   ],
+   [
+    "la confiture",
+    "jam"
+   ],
+   [
+    "l'eau (f.)",
+    "water"
+   ],
+   [
+    "le lait",
+    "milk"
+   ],
+   [
+    "le beurre",
+    "butter"
+   ],
+   [
+    "le fromage",
+    "cheese"
+   ],
+   [
+    "l'œuf (m.)",
+    "the egg"
+   ],
+   [
+    "la tomate",
+    "the tomato"
+   ],
+   [
+    "la pomme",
+    "the apple"
+   ],
+   [
+    "la fraise",
+    "the strawberry"
+   ],
+   [
+    "la salade",
+    "lettuce; salad"
+   ],
+   [
+    "la boulangerie",
+    "the bakery"
+   ],
+   [
+    "la fromagerie",
+    "the cheese shop"
+   ],
+   [
+    "un kilo de",
+    "a kilo of"
+   ],
+   [
+    "une bouteille de",
+    "a bottle of"
+   ],
+   [
+    "un paquet de",
+    "a packet of"
+   ],
+   [
+    "une douzaine de",
+    "a dozen"
+   ],
+   [
+    "un peu de",
+    "a little"
+   ],
+   [
+    "assez de",
+    "enough"
+   ],
+   [
+    "trop de",
+    "too much, too many"
+   ]
+  ]
+ },
+ "fr-u07-l2": {
+  "dlg": [
+   [
+    "Nicolas",
+    "Salut Inès ! Tu es partie ce week-end ?",
+    "Hi Inès! Did you go away this weekend?"
+   ],
+   [
+    "Inès",
+    "Oui, je suis allée à Saint-Malo avec ma cousine. On est parties samedi matin.",
+    "Yes, I went to Saint-Malo with my cousin. We left on Saturday morning."
+   ],
+   [
+    "Nicolas",
+    "Vous êtes allées comment, en train ?",
+    "How did you get there, by train?"
+   ],
+   [
+    "Inès",
+    "Non, en voiture. On est arrivées à dix heures et on est restées deux jours.",
+    "No, by car. We arrived at ten and stayed two days."
+   ],
+   [
+    "Nicolas",
+    "Et il a fait beau ?",
+    "And was the weather nice?"
+   ],
+   [
+    "Inès",
+    "Samedi, oui ! Mais dimanche, il a fait froid et ma cousine est tombée malade.",
+    "On Saturday, yes! But on Sunday it was cold and my cousin got sick."
+   ],
+   [
+    "Nicolas",
+    "Oh là là ! Vous êtes rentrées quand ?",
+    "Oh dear! When did you come back?"
+   ],
+   [
+    "Inès",
+    "On est rentrées dimanche soir. Et toi, tu es sorti ?",
+    "We came back on Sunday evening. And you, did you go out?"
+   ],
+   [
+    "Nicolas",
+    "Non, je suis resté chez moi. J'ai dormi et j'ai regardé des séries !",
+    "No, I stayed home. I slept and watched TV series!"
+   ]
+  ],
+  "vocab": [
+   [
+    "aller",
+    "to go"
+   ],
+   [
+    "venir",
+    "to come"
+   ],
+   [
+    "arriver",
+    "to arrive"
+   ],
+   [
+    "partir",
+    "to leave"
+   ],
+   [
+    "entrer",
+    "to go in, to come in"
+   ],
+   [
+    "sortir",
+    "to go out"
+   ],
+   [
+    "monter",
+    "to go up"
+   ],
+   [
+    "descendre",
+    "to go down"
+   ],
+   [
+    "rester",
+    "to stay"
+   ],
+   [
+    "tomber",
+    "to fall"
+   ],
+   [
+    "naître",
+    "to be born"
+   ],
+   [
+    "mourir",
+    "to die"
+   ],
+   [
+    "rentrer",
+    "to come back home, to go back home"
+   ],
+   [
+    "revenir",
+    "to come back"
+   ],
+   [
+    "devenir",
+    "to become"
+   ],
+   [
+    "tomber malade",
+    "to fall ill"
+   ],
+   [
+    "la vieille ville",
+    "the old town"
+   ],
+   [
+    "la valise",
+    "the suitcase"
+   ]
+  ]
+ },
+ "fr-u08-l2": {
+  "dlg": [
+   [
+    "Manon",
+    "Karim ! Tu n'es pas venu à la fête hier soir ! Qu'est-ce qui s'est passé ?",
+    "Karim! You didn't come to the party last night! What happened?"
+   ],
+   [
+    "Karim",
+    "Je suis désolé ! Je devais venir, mais j'ai eu un problème.",
+    "I'm sorry! I was supposed to come, but I had a problem."
+   ],
+   [
+    "Manon",
+    "Quel problème ?",
+    "What problem?"
+   ],
+   [
+    "Karim",
+    "Je rentrais du travail en voiture et il pleuvait beaucoup. Tout à coup, la voiture est tombée en panne.",
+    "I was driving home from work and it was raining hard. Suddenly, the car broke down."
+   ],
+   [
+    "Manon",
+    "Oh là là ! Et tu étais où ?",
+    "Oh no! And where were you?"
+   ],
+   [
+    "Karim",
+    "Sur une petite route près de Villeurbanne. Il faisait nuit et mon téléphone n'avait plus de batterie !",
+    "On a small road near Villeurbanne. It was dark and my phone battery was dead!"
+   ],
+   [
+    "Manon",
+    "Oh non ! Et après ?",
+    "Oh no! And then?"
+   ],
+   [
+    "Karim",
+    "J'ai attendu une heure. Puis un monsieur s'est arrêté et il m'a aidé.",
+    "I waited an hour. Then a man stopped and helped me."
+   ],
+   [
+    "Manon",
+    "Ouf ! Et tu es rentré à quelle heure ?",
+    "Phew! And what time did you get home?"
+   ]
+  ],
+  "vocab": [
+   [
+    "tout à coup",
+    "suddenly, all of a sudden"
+   ],
+   [
+    "soudain",
+    "suddenly"
+   ],
+   [
+    "pendant que",
+    "while"
+   ],
+   [
+    "un jour",
+    "one day"
+   ],
+   [
+    "une fois",
+    "once, one time"
+   ],
+   [
+    "ce jour-là",
+    "that day"
+   ],
+   [
+    "à cette époque",
+    "at the time, back then"
+   ],
+   [
+    "sonner",
+    "to ring"
+   ],
+   [
+    "le téléphone",
+    "the phone"
+   ],
+   [
+    "tomber en panne",
+    "to break down"
+   ],
+   [
+    "la batterie",
+    "the battery"
+   ],
+   [
+    "le bruit",
+    "the noise"
+   ],
+   [
+    "entendre",
+    "to hear"
+   ],
+   [
+    "rencontrer",
+    "to meet"
+   ],
+   [
+    "la vérité",
+    "the truth"
+   ],
+   [
+    "Qu'est-ce qui s'est passé ?",
+    "What happened?"
+   ],
+   [
+    "pique-niquer",
+    "to have a picnic"
+   ],
+   [
+    "être désolé / désolée",
+    "to be sorry"
+   ]
+  ]
+ },
+ "fr-u06-l4": {
+  "dlg": [
+   [
+    "Chloé",
+    "Salut Hugo ! Tu travailles toujours à la bibliothèque ?",
+    "Hi Hugo! Are you still working at the library?"
+   ],
+   [
+    "Hugo",
+    "Non, actuellement je travaille dans une librairie, rue Sainte-Catherine.",
+    "No, at the moment I work in a bookshop, on rue Sainte-Catherine."
+   ],
+   [
+    "Chloé",
+    "Super ! Je cherche un livre pour mon père. Tu as une idée ?",
+    "Great! I'm looking for a book for my dad. Any ideas?"
+   ],
+   [
+    "Hugo",
+    "Ça dépend : il aime l'histoire ou la cuisine ?",
+    "It depends: does he like history or cooking?"
+   ],
+   [
+    "Chloé",
+    "La cuisine ! Ah, et je n'ai pas de monnaie pour le parking…",
+    "Cooking! Oh, and I don't have any change for the parking…"
+   ],
+   [
+    "Hugo",
+    "Pas de souci, j'ai de la monnaie. Tu viens à la librairie à quatre heures ?",
+    "No problem, I have some change. Are you coming to the bookshop at four?"
+   ],
+   [
+    "Chloé",
+    "Ça marche ! Je reste en ville toute la journée.",
+    "Sounds good! I'm staying in town all day."
+   ],
+   [
+    "Hugo",
+    "Parfait. À tout à l'heure, alors !",
+    "Perfect. See you later, then!"
+   ]
+  ],
+  "vocab": [
+   [
+    "actuellement",
+    "currently, at the moment"
+   ],
+   [
+    "en fait",
+    "actually, in fact"
+   ],
+   [
+    "la librairie",
+    "the bookshop"
+   ],
+   [
+    "la bibliothèque",
+    "the library"
+   ],
+   [
+    "assister à",
+    "to attend"
+   ],
+   [
+    "la réunion",
+    "the meeting"
+   ],
+   [
+    "rester",
+    "to stay"
+   ],
+   [
+    "sensible",
+    "sensitive"
+   ],
+   [
+    "raisonnable",
+    "sensible, reasonable"
+   ],
+   [
+    "éventuellement",
+    "possibly, if need be"
+   ],
+   [
+    "la location",
+    "the rental"
+   ],
+   [
+    "la monnaie",
+    "change (coins)"
+   ],
+   [
+    "la veste",
+    "the jacket"
+   ],
+   [
+    "le car",
+    "the coach, the intercity bus"
+   ],
+   [
+    "la journée",
+    "the day (the whole day)"
+   ],
+   [
+    "d'accord",
+    "OK, all right"
+   ],
+   [
+    "pas de souci",
+    "no problem"
+   ],
+   [
+    "ce n'est pas grave",
+    "it's no big deal, don't worry"
+   ],
+   [
+    "à tout à l'heure",
+    "see you later (today)"
+   ],
+   [
+    "la bise",
+    "the kiss on the cheek (greeting)"
+   ]
+  ]
+ },
+ "fr-u09-l2": {
+  "dlg": [
+   [
+    "Nicolas",
+    "Bonsoir, madame. Bienvenue à l'hôtel des Quais !",
+    "Good evening, ma'am. Welcome to the Hôtel des Quais!"
+   ],
+   [
+    "Sarah",
+    "Bonsoir. J'ai réservé une chambre double au nom de Lambert, pour deux nuits.",
+    "Good evening. I booked a double room under the name Lambert, for two nights."
+   ],
+   [
+    "Nicolas",
+    "Oui, je vois. Avez-vous fait bon voyage ?",
+    "Yes, I see it. Did you have a good trip?"
+   ],
+   [
+    "Sarah",
+    "Oui, excellent, merci. Le petit-déjeuner est-il compris ?",
+    "Yes, excellent, thank you. Is breakfast included?"
+   ],
+   [
+    "Nicolas",
+    "Oui, il est compris. Il commence à sept heures, au rez-de-chaussée.",
+    "Yes, it's included. It starts at seven, on the first floor."
+   ],
+   [
+    "Sarah",
+    "Parfait. Et y a-t-il le wifi dans la chambre ?",
+    "Perfect. And is there wifi in the room?"
+   ],
+   [
+    "Nicolas",
+    "Bien sûr. Voici votre clé : chambre 32, au troisième étage. Le code du wifi est sur la porte.",
+    "Of course. Here's your key: room 32, on the fourth floor. The wifi password is on the door."
+   ],
+   [
+    "Sarah",
+    "Merci. Où se trouve l'ascenseur ?",
+    "Thank you. Where is the elevator?"
+   ],
+   [
+    "Nicolas",
+    "Juste derrière vous, à gauche. Bonne soirée, madame !",
+    "Right behind you, on the left. Have a good evening, ma'am!"
+   ]
+  ],
+  "vocab": [
+   [
+    "réserver",
+    "to book, to reserve"
+   ],
+   [
+    "la réservation",
+    "the booking, the reservation"
+   ],
+   [
+    "la chambre simple",
+    "the single room"
+   ],
+   [
+    "la chambre double",
+    "the double room"
+   ],
+   [
+    "la nuit",
+    "the night"
+   ],
+   [
+    "la clé",
+    "the key"
+   ],
+   [
+    "la réception",
+    "the front desk, reception"
+   ],
+   [
+    "l'ascenseur (m.)",
+    "the elevator"
+   ],
+   [
+    "le rez-de-chaussée",
+    "the first floor (US), the ground floor"
+   ],
+   [
+    "le premier étage",
+    "the second floor (US)"
+   ],
+   [
+    "l'étage (m.)",
+    "the floor, the story"
+   ],
+   [
+    "le petit-déjeuner",
+    "breakfast"
+   ],
+   [
+    "compris / comprise",
+    "included"
+   ],
+   [
+    "la salle de bains",
+    "the bathroom"
+   ],
+   [
+    "la serviette",
+    "the towel"
+   ],
+   [
+    "le client / la cliente",
+    "the guest, the customer"
+   ],
+   [
+    "au nom de",
+    "under the name of"
+   ],
+   [
+    "libre",
+    "free, available"
+   ],
+   [
+    "complet / complète",
+    "full, no vacancy"
+   ]
+  ]
+ },
  "he-u02-l6": {
   "dlg": [
    [

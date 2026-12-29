@@ -282,3 +282,5 @@ html.js .feature[data-r].in .feature-shot { transform: none; }
   .hello { opacity: 1; }
   html.js [data-r], html.js .langs [data-r] li, html.js .feature[data-r] .feature-shot { opacity: 1; transform: none; }
 }
+
+@media (max-width:480px){.tbl th,.tbl td{padding-left:10px;padding-right:8px;font-size:15px;overflow-wrap:break-word}}
