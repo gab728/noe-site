@@ -9,6 +9,13 @@ import { readFileSync, writeFileSync, existsSync, rmSync, mkdirSync } from "node
 
 const cfg = JSON.parse(readFileSync(new URL("./site.json", import.meta.url), "utf8"));
 const LEGAL = JSON.parse(readFileSync(new URL("./app-legal.json", import.meta.url), "utf8"));
+// Corrections de l'allemand repris de l'app (relecture du 29/12/2026), réappliquées après chaque synchronisation.
+for (const [a, b] of JSON.parse(readFileSync(new URL("./legal-de-fixes.json", import.meta.url), "utf8"))) {
+  const src = JSON.stringify([LEGAL.HELP.de, LEGAL.PRIVACY.de]), q = (x) => JSON.stringify(x).slice(1, -1);
+  if (!src.includes(q(a))) { console.warn("Correction allemande sans effet (texte changé dans l'app ?) :", a); continue; }
+  [LEGAL.HELP.de, LEGAL.PRIVACY.de] = JSON.parse(src.replaceAll(q(a), q(b)));
+}
+for (const x of LEGAL.PRIVACY.de.sections) x[0] = { "Wozu": "Wozu wir die Daten verwenden", "Mit wem": "An wen wir Daten weitergeben", "Wie lange": "Wie lange wir die Daten speichern" }[x[0]] ?? x[0];
 const DOMAIN = (cfg.domain || "").trim();
 const EMAIL = DOMAIN ? `contact@${DOMAIN}` : cfg.fallbackEmail;
 const BASE = DOMAIN ? `https://${DOMAIN}/` : cfg.fallbackBase;
@@ -40,7 +47,7 @@ const editor = {
   fr: `NOE est une application éditée par <b>GBH</b>, société par actions simplifiée au capital de 1 000 €, ${CO.street}, ${CO.city}, France — RCS Paris ${CO.siren}.`,
   en: `NOE is an app published by <b>GBH</b>, a French simplified joint-stock company (SAS) with a share capital of €1,000, ${CO.street}, ${CO.city}, France — Paris trade register ${CO.siren}.`,
   es: `NOE es una aplicación editada por <b>GBH</b>, sociedad por acciones simplificada francesa con un capital de 1.000 €, ${CO.street}, ${CO.city}, Francia — Registro Mercantil de París ${CO.siren}.`,
-  de: `NOE ist eine App von <b>GBH</b>, einer vereinfachten Aktiengesellschaft französischen Rechts (SAS) mit einem Kapital von 1.000 €, ${CO.street}, ${CO.city}, Frankreich — Handelsregister Paris ${CO.siren}.`,
+  de: `NOE ist eine App von <b>GBH</b>, einer vereinfachten Aktiengesellschaft französischen Rechts (SAS) mit einem Gesellschaftskapital von 1.000 €, ${CO.street}, ${CO.city}, Frankreich – Handelsregister Paris, Nr. ${CO.siren}.`,
 };
 
 function page({ file, title, desc, body, lang = null, alts = null, ld = null, noindex = false }) {
@@ -90,7 +97,7 @@ ${lang ? `document.documentElement.className = "js";${file === "index.html" ? ' 
       <a class="opt" href="${h}#plans">${T("Formules", "Pricing", "Precios")}</a>
       <a class="opt" href="/aide.html${hash}">${T("Aide", "Help", "Ayuda")}</a>
     </nav>
-    <div class="langs-switch" role="group" aria-label="Langue · Language · Idioma">
+    <div class="langs-switch" role="group" aria-label="${{ fr: "Langue du site", en: "Site language", es: "Idioma del sitio", de: "Sprache der Website" }[lang] || "Language"}">
       ${sw}
     </div>
     <a class="btn primary sm try" href="${STORE}">${T("Télécharger", "Get the app", "Descargar")}</a>
@@ -105,7 +112,7 @@ ${body}
     <p class="editor">${ONE ? editor[ONE] : L3.map((l) => `<span data-l="${l}">${editor[l]}</span>`).join("")}</p>
     <div class="foot-row">
       <div>© ${YEAR} GBH · ${mail}</div>
-      <nav aria-label="Liens">
+      <nav aria-label="${{ fr: "Liens", es: "Enlaces" }[lang] || "Links"}">
         ${lang === "en" ? LEARN.map((c) => `<a href="/${c.slug}/">Learn ${c.name}</a>`).join("\n        ") : ""}
         <a href="${STORE}">App Store</a>
         <a href="/aide.html${hash}">${T("Aide et assistance", "Help and support", "Ayuda y soporte")}</a>
@@ -134,7 +141,7 @@ ${body}
 </script>
 </body>
 </html>
-`;
+`.replace(/(\d) €/g, "$1\u00a0€");
 }
 
 const shot = (i, alt, extra = "") => `<picture><source srcset="/assets/noe-${ONE}-${i}.webp" type="image/webp"><img src="/assets/noe-${ONE}-${i}.jpg" width="520" height="1130" decoding="async" alt="${alt}"${extra}></picture>`;
@@ -197,16 +204,16 @@ const extras = [
 const PRICE = { en: { p: ["$8.99", "$79.99"], e: ["$17.99", "$129.99"] }, fr: { p: ["9,99 €", "89,99 €"], e: ["19,99 €", "149,99 €"] }, es: { p: ["9,99 €", "89,99 €"], e: ["19,99 €", "149,99 €"] }, de: { p: ["9,99 €", "89,99 €"], e: ["19,99 €", "149,99 €"] } };
 const plans = [
   ["Premium", "p", "Pour progresser tous les jours", "To improve every day", "Para progresar cada día",
-    [["Toutes les leçons, sans limite", "All lessons, unlimited", "Todas las lecciones, sin límite"], ["20 minutes de conversation par jour", "20 minutes of conversation a day", "20 minutos de conversación al día"], ["Mode voiture, mains libres", "Hands-free car mode", "Modo coche, manos libres"], ["Toutes les langues incluses", "All languages included", "Todos los idiomas incluidos"]], true],
+    [["Toutes les leçons, sans limite", "All lessons, unlimited", "Todas las lecciones, sin límite"], ["Jusqu'à 20 minutes de conversation par jour", "Up to 20 minutes of conversation a day", "Hasta 20 minutos de conversación al día"], ["Mode voiture, mains libres", "Hands-free car mode", "Modo coche, manos libres"], ["Toutes les langues incluses", "All languages included", "Todos los idiomas incluidos"]], true],
   ["Expert", "e", "Pour parler longtemps, chaque jour", "To speak at length, every day", "Para hablar mucho, cada día",
-    [["Tout Premium", "Everything in Premium", "Todo Premium"], ["60 minutes de conversation par jour", "60 minutes of conversation a day", "60 minutos de conversación al día"], ["Les voix les plus naturelles, plus longtemps", "The most natural voices, for longer", "Las voces más naturales, durante más tiempo"]]],
+    [["Tout Premium", "Everything in Premium", "Todo Premium"], ["Jusqu'à 60 minutes de conversation par jour", "Up to 60 minutes of conversation a day", "Hasta 60 minutos de conversación al día"], ["Les voix les plus naturelles, plus longtemps", "The most natural voices, for longer", "Las voces más naturales, durante más tiempo"]]],
 ];
 
 const faq = [
   ["NOE est-il gratuit ?", "Is NOE free?", "¿NOE es gratis?",
-    "Tu essaies tout gratuitement pendant 7 jours, puis l'abonnement commence à 9,99 € par mois. Tu peux annuler avant la fin de l'essai et ne rien payer.",
-    "You can try everything free for 7 days. After that, plans start at $8.99 a month in the US. Cancel before the trial ends and you pay nothing.",
-    "Puedes probarlo todo gratis durante 7 días. Después, la suscripción empieza en 9,99 € al mes (8,99 $ en Estados Unidos). Si cancelas antes de que termine la prueba, no pagas nada."],
+    "Tu essaies NOE gratuitement pendant 7 jours, puis l'abonnement continue à partir de 9,99 € par mois. Si tu annules au moins 24 heures avant la fin de l'essai, tu ne paies rien.",
+    "You can try NOE free for 7 days. After that, your plan continues from $8.99 a month in the US. Cancel at least 24 hours before the trial ends and you pay nothing.",
+    "Puedes probar NOE gratis durante 7 días. Después, la suscripción continúa desde 9,99 € al mes (8,99 $ en Estados Unidos). Si cancelas al menos 24 horas antes de que termine la prueba, no pagas nada."],
   ["À partir de quel niveau ?", "What level do I need?", "¿Desde qué nivel?",
     "Aucun : on peut commencer de zéro. L'italien, l'anglais, l'espagnol et l'allemand vont jusqu'au niveau C1 ; l'hébreu commence par l'alphabet et va jusqu'au B1.",
     "None: you can start from scratch. Spanish, French, Italian and German go up to C1, an advanced level. Hebrew starts with the alphabet and goes up to B1, an intermediate level.",
@@ -238,9 +245,9 @@ const HOME = {
   fr: ["NOE : apprendre une langue en parlant | App iPhone", "Apprends l'italien, l'anglais, l'espagnol, l'allemand ou l'hébreu en parlant : leçons courtes, corrections immédiates, personnages qui te répondent. 7 jours gratuits."],
   es: ["NOE: aprende idiomas hablando | App para iPhone", "Aprende inglés, italiano, francés, alemán o hebreo hablando: lecciones cortas, corrección al instante y personajes que te responden. 7 días gratis."],
 };
-HOME.de = ["NOE: Sprachen lernen durch Sprechen | iPhone-App", "Lerne Englisch, Spanisch, Italienisch, Französisch oder Hebräisch durch Sprechen: kurze Lektionen, sofortige Korrektur, KI-Figuren, die antworten. 7 Tage gratis."];
+HOME.de = ["Sprachen lernen durch Sprechen: App mit KI-Gesprächen | NOE", "Englisch, Spanisch, Italienisch, Französisch oder Hebräisch sprechen lernen: kurze Lektionen, sofortige Korrektur und KI-Gespräche. 7 Tage kostenlos testen."];
 const appLd = (l) => ({
-  "@context": "https://schema.org", "@type": "MobileApplication", "@id": BASE + "#app", name: "NOE", alternateName: ["NOE: Learn Languages", "NOE Langues"], url: BASE + HOMES[l].slice(1), description: HOME[l][1],
+  "@context": "https://schema.org", "@type": "MobileApplication", "@id": BASE + "#app", name: "NOE", alternateName: ["NOE: Learn Languages", "NOE Langues", "NOE: Sprachen lernen"], url: BASE + HOMES[l].slice(1), description: HOME[l][1],
   applicationCategory: "EducationalApplication", operatingSystem: "iOS 15.0 or later", downloadUrl: STORE, installUrl: STORE, sameAs: [STORE, "https://www.tiktok.com/@noe.langues"], inLanguage: l,
   offers: plans.map(([n, k]) => ({ "@type": "Offer", name: `${n} (monthly)`, price: PRICE[l][k][0].replace(/[^0-9.,]/g, "").replace(",", "."), priceCurrency: l === "en" ? "USD" : "EUR", url: STORE })),
   publisher: { "@type": "Organization", name: CO.name, legalName: CO.name, email: EMAIL, vatID: CO.vat, address: { "@type": "PostalAddress", streetAddress: CO.street, postalCode: "75008", addressLocality: "Paris", addressCountry: "FR" } },
@@ -268,14 +275,14 @@ const homePage = (l) => { ONE = l; const out = page({
       <p class="small muted rise" style="--d:.32s">${T("7 jours gratuits, puis dès 9,99 € par mois. Annulable à tout moment.", "Free for 7 days, then from $8.99 a month. Cancel anytime.", "7 días gratis, después desde 9,99 € al mes. Cancela cuando quieras.")}</p>
     </div>
     <div class="hero-art">
-      <div class="plane-wrap"><div class="plane">${PLANE}</div></div>
+      <div class="plane-wrap"><div class="plane">${PLANE.replace(/aria-label="[^"]*"/, `aria-label="${{ fr: "Lino, la mascotte de NOE, dans son avion", en: "Lino, the NOE mascot, in his plane", es: "Lino, la mascota de NOE, en su avión", de: "Lino, das Maskottchen von NOE, in seinem Flugzeug" }[l]}"`)}</div></div>
       <div class="phone">${shot(1, T("Conversation à voix haute en italien avec Marco, barista à Rome, dans NOE", "Speaking Italian out loud with Marco, a barista in Rome, in the NOE app", "Conversación en voz alta en italiano con Marco, camarero en Roma, en NOE"), ' fetchpriority="high"')}</div>
       ${hellos.map(([w, l], i) => `<span class="hello h${i + 1}" lang="${l}" aria-hidden="true">${w}</span>`).join("")}
     </div>
   </div>
 </section>
 
-<section class="langs" aria-label="Langues">
+<section class="langs" aria-label="${{ fr: "Langues", en: "Languages", es: "Idiomas", de: "Sprachen" }[l]}">
   <div class="wrap" data-r>
     <p class="eyebrow">${T("Cinq langues à apprendre depuis le français", "Five languages to learn", "Cinco idiomas para aprender")}</p>
     <ul>${ORDER[l].map((c, i) => { const [f, fr, en, es] = LANGS[c], w = `<span aria-hidden="true">${f}</span>${T(fr, en, es)}`, p = LEARN.find((x) => x.code === c); return `<li style="--i:${i}">${l === "en" ? `<a href="/${p.slug}/">${w}</a>` : w}</li>`; }).join("")}</ul>
@@ -316,7 +323,7 @@ const homePage = (l) => { ONE = l; const out = page({
   <div class="wrap">
     <div class="section-head" data-r>
       <p class="eyebrow">${T("Formules", "Plans", "Planes")}</p>
-      <h2 id="h-plans">${T("7 jours gratuits, puis tu choisis", "Free for 7 days, then pick your plan", "7 días gratis, después eliges")}</h2>
+      <h2 id="h-plans">${T("Choisis ta formule, les 7 premiers jours sont gratuits", "Pick your plan, the first 7 days are free", "Elige tu plan, los 7 primeros días son gratis")}</h2>
     </div>
     <div class="plans">
       ${plans.map(([n, k, sa, sb, sc, items, star], i) => `<article class="plan${star ? " star" : ""}" data-r style="--d:${i * 0.1}s">
@@ -408,7 +415,7 @@ const LAST = { fr: "Dernière mise à jour", en: "Last updated", es: "Última ac
 
 const help = docPage("aide.html", "Help and support — NOE", "NOE help: sign-in, microphone, voices, reminders, subscription, progress and account deletion. Contact: " + EMAIL, Object.fromEntries(L3.map((l) => {
   const H = LEGAL.HELP[l];
-  const contactBox = { fr: ["Nous écrire", "Réponse sous deux jours ouvrés."], en: ["Email us", "We reply within two business days."], es: ["Escríbenos", "Respondemos en dos días laborables."], de: ["Schreib uns", "Wir antworten innerhalb von zwei Werktagen."] }[l];
+  const contactBox = { fr: ["Nous écrire", "Réponse sous deux jours ouvrés."], en: ["Email us", "We reply within two business days."], es: ["Escríbenos", "Respondemos en dos días laborables."], de: ["Schreib uns", "Wir antworten innerhalb von zwei Arbeitstagen."] }[l];
   return [l, `<p class="eyebrow">${{ fr: "Assistance", en: "Support", es: "Soporte", de: "Support" }[l]}</p><h1>${H.title}</h1><p class="lead">${fixApp(H.intro)}</p>
 <div class="help-contact"><div><b>${contactBox[0]}</b><br><span class="big">${mail}</span><br><span class="muted">${contactBox[1]}</span></div></div>
 ${sections(H.sections)}`];
@@ -422,7 +429,7 @@ const SITE_PRIV = {
 };
 const privacy = docPage("confidentialite.html", "Privacy policy — NOE", "NOE privacy policy: data used, purposes, providers, retention, your rights and account deletion.", Object.fromEntries(L3.map((l) => {
   const P = LEGAL.PRIVACY[l];
-  return [l, `<p class="eyebrow">${LAST[l]} : ${LEGAL.UPDATED[l]}</p><h1>${P.title}</h1><p class="lead">${fixApp(P.intro)}</p>
+  return [l, `<p class="eyebrow">${LAST[l]}${l === "fr" ? " :" : ":"} ${LEGAL.UPDATED[l]}</p><h1>${P.title}</h1><p class="lead">${fixApp(P.intro)}</p>
 ${sections(P.sections)}
 <h2>${SITE_PRIV[l][0]}</h2><p>${SITE_PRIV[l][1]}</p>`];
 })));
@@ -431,11 +438,11 @@ const factRows = (l) => {
   const k = { fr: ["Dénomination", "Forme", "Capital social", "Siège social", "Immatriculation", "N° de TVA", "Directeur de la publication", "président"],
     en: ["Legal name", "Legal form", "Share capital", "Registered office", "Registration", "VAT number", "Publication director", "President"],
     es: ["Denominación", "Forma jurídica", "Capital social", "Domicilio social", "Registro", "N.º de IVA", "Director de la publicación", "presidente"],
-    de: ["Firma", "Rechtsform", "Stammkapital", "Sitz", "Registereintrag", "USt-IdNr.", "Verantwortlich für den Inhalt", "Präsident"] }[l];
+    de: ["Firma", "Rechtsform", "Gesellschaftskapital", "Sitz", "Registereintrag", "USt-IdNr.", "Vertreten durch und verantwortlich für den Inhalt", "Präsident"] }[l];
   return `<dl class="facts">
   <div><dt>${k[0]}</dt><dd>${CO.name}</dd></div><div><dt>${k[1]}</dt><dd>${CO.form[l]}</dd></div><div><dt>${k[2]}</dt><dd>${CO.capital[l]}</dd></div>
   <div><dt>${k[3]}</dt><dd>${CO.street}, ${CO.city}, ${{ es: "Francia", de: "Frankreich" }[l] || "France"}</dd></div><div><dt>${k[4]}</dt><dd>${CO.rcs} · SIRET ${CO.siret}</dd></div>
-  <div><dt>${k[5]}</dt><dd>${CO.vat}</dd></div><div><dt>${k[6]}</dt><dd>${CO.president}, ${k[7]}</dd></div><div><dt>Contact</dt><dd>${mail}</dd></div></dl>`;
+  <div><dt>${k[5]}</dt><dd>${CO.vat}</dd></div><div><dt>${k[6]}</dt><dd>${CO.president}, ${k[7]}</dd></div><div><dt>${{ es: "Contacto", de: "Kontakt" }[l] || "Contact"}</dt><dd>${mail}</dd></div></dl>`;
 };
 const LG = {
   fr: { t: "Mentions légales", ed: "Éditeur", host: "Hébergement", hostTxt: "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.", ip: "Propriété intellectuelle",
@@ -445,7 +452,7 @@ const LG = {
   es: { t: "Aviso legal", ed: "Editor", host: "Alojamiento", hostTxt: "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos.", ip: "Propiedad intelectual",
     ipTxt: "El nombre NOE, la mascota Lino, los textos, las lecciones y los elementos visuales pertenecen a GBH. Queda prohibida cualquier reproducción sin autorización escrita. La fuente Nunito se usa bajo la licencia SIL Open Font License." },
   de: { t: "Impressum", ed: "Anbieter", host: "Hosting", hostTxt: "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.", ip: "Geistiges Eigentum",
-    ipTxt: "Der Name NOE, das Maskottchen Lino, die Texte, Lektionen und Bilder gehören GBH. Jede Vervielfältigung ohne schriftliche Genehmigung ist untersagt. Die Schrift Nunito wird unter der SIL Open Font License verwendet." },
+    ipTxt: "Die Rechte am Namen NOE, am Maskottchen Lino sowie an Texten, Lektionen und Bildern liegen bei GBH. Jede Vervielfältigung ohne schriftliche Genehmigung ist untersagt. Die Schrift Nunito wird unter der SIL Open Font License verwendet." },
 };
 const legal = docPage("mentions-legales.html", "Legal notice — NOE", "Legal notice for NOE, an app published by GBH (SAS, Paris trade register 934 041 229).", Object.fromEntries(L3.map((l) => [l,
   `<p class="eyebrow">NOE · GBH</p><h1>${LG[l].t}</h1><p class="lead">${editor[l]}</p><h2>${LG[l].ed}</h2>${factRows(l)}<h2>${LG[l].host}</h2><p>${LG[l].hostTxt}</p><h2>${LG[l].ip}</h2><p>${LG[l].ipTxt}</p>`])));
