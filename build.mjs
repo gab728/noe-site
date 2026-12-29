@@ -216,9 +216,9 @@ const faq = [
     "It's recommended, it's what makes you improve fastest. But you can also type your answers, on the bus or train for example.",
     "Es lo recomendable, es lo que más te hace progresar. Pero también puedes escribir tus respuestas, por ejemplo en el transporte."],
   ["Sur quels appareils ?", "On which devices?", "¿En qué dispositivos?",
-    "Sur iPhone, depuis l'App Store (iOS 15 ou plus récent), et sur le web depuis n'importe quel navigateur. L'allemand est déjà sur le web et arrive sur iPhone. Ta progression suit ton compte sur tous tes appareils.",
-    "On iPhone, from the App Store (iOS 15 or later), and on the web in any browser. German is already on the web and is coming to iPhone. Your progress follows your account on all your devices.",
-    "En iPhone, desde el App Store (iOS 15 o posterior), y en la web desde cualquier navegador. El alemán ya está en la web y llegará pronto al iPhone. Tu progreso te sigue en todos tus dispositivos."],
+    "Sur iPhone, depuis l'App Store (iOS 15 ou plus récent), et sur le web depuis n'importe quel navigateur. Ta progression suit ton compte sur tous tes appareils.",
+    "On iPhone, from the App Store (iOS 15 or later), and on the web in any browser. Your progress follows your account on all your devices.",
+    "En iPhone, desde el App Store (iOS 15 o posterior), y en la web desde cualquier navegador. Tu progreso te sigue en todos tus dispositivos."],
   ["Comment résilier un abonnement ?", "How do I cancel a subscription?", "¿Cómo cancelo una suscripción?",
     "À tout moment, depuis ton profil dans l'app, ou depuis les réglages d'abonnement de l'App Store si tu t'es abonné sur iPhone. Tu gardes l'accès jusqu'à la fin de la période payée.",
     "Anytime, from your profile in the app, or from your App Store subscription settings if you subscribed on iPhone. You keep access until the end of the paid period.",
@@ -274,7 +274,6 @@ const homePage = (l) => { ONE = l; const out = page({
   <div class="wrap" data-r>
     <p class="eyebrow">${T("Cinq langues à apprendre depuis le français", "Five languages to learn", "Cinco idiomas para aprender")}</p>
     <ul>${ORDER[l].map((c, i) => { const [f, fr, en, es] = LANGS[c], w = `<span aria-hidden="true">${f}</span>${T(fr, en, es)}`, p = LEARN.find((x) => x.code === c); return `<li style="--i:${i}">${l === "en" ? `<a href="/${p.slug}/">${w}</a>` : w}</li>`; }).join("")}</ul>
-    <p class="muted small">${T("L'allemand est sur le web, et arrive bientôt sur iPhone.", "German is on the web now and coming to iPhone soon.", "El alemán ya está en la web y llegará pronto al iPhone.")}</p>
   </div>
 </section>
 
@@ -361,15 +360,15 @@ const LEARN = [
     q: ["Which French do you teach?", "Standard, everyday French from France, the way people speak in Paris or Lyon today. The course is written for English speakers, so it explains what works differently from English."] },
   { code: "it", slug: "learn-italian", name: "Italian", top: "C1", title: "Learn Italian by Speaking: App With AI Conversations | NOE", lead: "Order a coffee in Rome, find your platform, chat with Nonna Rosa: learn Italian by using it.",
     q: ["Can I learn enough Italian for a trip?", "The first units cover greetings, ordering, prices and finding your way. Travel gets its own unit at A2, with tickets, timetables and hotels. Start a few weeks before you leave and practice the café scene out loud."] },
-  { code: "de", slug: "learn-german", name: "German", top: "C1", title: "Learn German by Speaking: App With AI Conversations | NOE", lead: "Cases and word order make sense when you use them. Learn German in short steps, then say it out loud.", web: true,
-    q: ["Is German available on iPhone?", "Not yet. The full German course is on the web today and is coming to the iPhone app in an update. Your progress follows your account."] },
+  { code: "de", slug: "learn-german", name: "German", top: "C1", title: "Learn German by Speaking: App With AI Conversations | NOE", lead: "Cases and word order make sense when you use them. Learn German in short steps, then say it out loud.",
+    q: ["Is German grammar hard to learn this way?", "You meet it one step at a time. The first levels bring in genders, cases and word order through short dialogues, and corrections explain the rule instead of just giving the answer. The course teaches standard German as spoken in Germany."] },
   { code: "he", slug: "learn-hebrew", name: "Hebrew", top: "B1", title: "Learn Hebrew: Alphabet, Reading and Speaking App | NOE", lead: "Start with the alef-bet, read your first words, then speak modern Israeli Hebrew.",
     q: ["Do I need to know the Hebrew alphabet first?", "No. The course starts with the 22 letters and the vowel marks, a few at a time, with words you can use right away. It then teaches you to read without vowels, the way Hebrew is written in Israel. This is modern Hebrew, not biblical Hebrew."] },
 ];
 const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const learnPage = (c) => { ONE = "en"; const C = COURSES[c.code], S = C.sample, rtl = c.code === "he" ? ' dir="rtl"' : "";
-  const desc = `${c.code === "he" ? "Learn modern Hebrew from the alphabet up" : `Learn ${c.name} by speaking`}: ${C.lessons} short lessons from zero to ${c.top}, and AI characters who talk back. ${c.web ? "See the full course and a sample lesson." : "Free for 7 days on iPhone."}`;
-  const cta = c.web ? `<a class="btn primary" href="${APP}">Open NOE on the web</a><a class="btn" href="${STORE}">See the iPhone app</a>` : storeBtn() + webBtn();
+  const desc = `${c.code === "he" ? "Learn modern Hebrew from the alphabet up" : `Learn ${c.name} by speaking`}: ${C.lessons} short lessons from zero to ${c.top}, and AI characters who talk back. Free for 7 days.`;
+  const cta = storeBtn() + webBtn();
   const line = ([who, t, en]) => { const m = en.match(/^(.*?)\s*\[(.+)\]$/); return `<div class="line"><b>${esc(who)}</b><p class="say" lang="${c.code}"${rtl}>${esc(t)}</p>${m ? `<p class="translit">${esc(m[2])}</p>` : ""}<p class="muted">${esc(m ? m[1] : en)}</p></div>`; };
   const out = page({ file: `${c.slug}/index.html`, lang: "en", title: c.title, desc,
     ld: { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "NOE", item: BASE }, { "@type": "ListItem", position: 2, name: `Learn ${c.name}`, item: `${BASE}${c.slug}/` }] },
