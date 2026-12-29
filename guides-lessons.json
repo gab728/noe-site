@@ -1,0 +1,1393 @@
+{
+ "he-u02-l6": {
+  "dlg": [
+   [
+    "Tamar",
+    "שָׁלוֹם! אֲנִי תָּמָר.",
+    "Hello! I'm Tamar. [shalom! ani Tamar.]"
+   ],
+   [
+    "Itai",
+    "נָעִים מְאוֹד, תָּמָר. אֲנִי אִיתַי.",
+    "Nice to meet you, Tamar. I'm Itai. [na'im me'od, Tamar. ani Itai.]"
+   ],
+   [
+    "Tamar",
+    "יֵשׁ לְךָ אָח אוֹ אָחוֹת?",
+    "Do you have a brother or a sister? [yesh lekha akh o akhot?]"
+   ],
+   [
+    "Itai",
+    "יֵשׁ לִי אָחוֹת, נֹעָה. וְאַתְּ?",
+    "I have a sister, Noa. And you? [yesh li akhot, No'a. ve-at?]"
+   ],
+   [
+    "Tamar",
+    "אֵין לִי אָח, אֲבָל יֵשׁ לִי כֶּלֶב!",
+    "I don't have a brother, but I have a dog! [ein li akh, aval yesh li kelev!]"
+   ],
+   [
+    "Itai",
+    "כֶּלֶב גָּדוֹל?",
+    "A big dog? [kelev gadol?]"
+   ],
+   [
+    "Tamar",
+    "לֹא, הוּא קָטָן. הִנֵּה הוּא, בַּתְּמוּנָה.",
+    "No, he's small. Here he is, in the photo. [lo, hu katan. hine hu, ba-tmuna.]"
+   ],
+   [
+    "Itai",
+    "וַאי, הוּא יָפֶה מְאוֹד!",
+    "Oh, he's very beautiful! [vay, hu yafe me'od!]"
+   ]
+  ],
+  "vocab": [
+   [
+    "יֵשׁ / אֵין",
+    "there is / there isn't [yesh / ein]"
+   ],
+   [
+    "יֵשׁ לִי / אֵין לִי",
+    "I have / I don't have [yesh li / ein li]"
+   ],
+   [
+    "יֵשׁ לְךָ? / יֵשׁ לָךְ?",
+    "do you have? (to a man / to a woman) [yesh lekha? / yesh lakh?]"
+   ],
+   [
+    "אָח / אָחוֹת",
+    "brother / sister [akh / akhot]"
+   ],
+   [
+    "קָטָן / קְטַנָּה",
+    "small (m. / f.) [katan / ktana]"
+   ],
+   [
+    "גְּבִינָה",
+    "cheese [gvina]"
+   ],
+   [
+    "עוּגָה",
+    "cake [uga]"
+   ],
+   [
+    "תַּפּוּחַ",
+    "apple [tapuakh]"
+   ],
+   [
+    "צִפּוֹר",
+    "bird [tsipor]"
+   ],
+   [
+    "פִּיל",
+    "elephant [pil]"
+   ],
+   [
+    "חַלּוֹן",
+    "window [khalon]"
+   ],
+   [
+    "מַחְשֵׁב",
+    "computer [makhshev]"
+   ],
+   [
+    "בַּקְבּוּק",
+    "bottle [bakbuk]"
+   ],
+   [
+    "זְמַן",
+    "time (duration) [zman]"
+   ],
+   [
+    "אֵין בְּעָיָה",
+    "no problem [ein be'aya]"
+   ],
+   [
+    "אוֹ",
+    "or [o]"
+   ]
+  ]
+ },
+ "he-u03-l2": {
+  "dlg": [
+   [
+    "Shira",
+    "שָׁלוֹם! זֶה הַתַּפְרִיט.",
+    "Hello! Here's the menu. [shalom! ze ha-tafrit.]"
+   ],
+   [
+    "Léo",
+    "תּוֹדָה. אֲנִי לוֹמֵד עִבְרִית, אֲנִי קוֹרֵא לְאַט.",
+    "Thanks. I'm learning Hebrew, I read slowly. [toda. ani lomed ivrit, ani kore le'at.]"
+   ],
+   [
+    "Shira",
+    "סַבָּבָה! לְאַט לְאַט.",
+    "No worries! Take your time. [sababa! le'at le'at.]"
+   ],
+   [
+    "Léo",
+    "קָפֶה… פִּתָּה… וּמָה זֶה? מִיץ?",
+    "Coffee… pita… and this, what is it? Juice? [kafe... pita... u-ma ze? mits?]"
+   ],
+   [
+    "Shira",
+    "כֵּן, מִיץ! אַתָּה קוֹרֵא מְצֻיָּן.",
+    "Yes, juice! You read very well. [ken, mits! ata kore metsuyan.]"
+   ],
+   [
+    "Léo",
+    "תּוֹדָה! אֲנִי אוֹכֵל פִּתָּה וְשׁוֹתֶה מִיץ.",
+    "Thanks! I'll eat a pita and drink a juice. [toda! ani okhel pita ve-shote mits.]"
+   ],
+   [
+    "Shira",
+    "וְקָפֶה?",
+    "And a coffee? [ve-kafe?]"
+   ],
+   [
+    "Léo",
+    "לֹא, תּוֹדָה. רַק מִיץ.",
+    "No, thanks. Just a juice. [lo, toda. rak mits.]"
+   ]
+  ],
+  "vocab": [
+   [
+    "כּוֹתֵב / כּוֹתֶבֶת",
+    "write(s) (m. / f.) [kotev / kotevet]"
+   ],
+   [
+    "קוֹרֵא / קוֹרֵאת",
+    "read(s) (m. / f.) [kore / koret]"
+   ],
+   [
+    "לוֹמֵד / לוֹמֶדֶת",
+    "learn(s), study, studies (m. / f.) [lomed / lomedet]"
+   ],
+   [
+    "עוֹבֵד / עוֹבֶדֶת",
+    "work(s) (m. / f.) [oved / ovedet]"
+   ],
+   [
+    "אוֹכֵל / אוֹכֶלֶת",
+    "eat(s) (m. / f.) [okhel / okhelet]"
+   ],
+   [
+    "שׁוֹתֶה / שׁוֹתָה",
+    "drink(s) (m. / f.) [shote / shota]"
+   ],
+   [
+    "הוֹלֵךְ / הוֹלֶכֶת",
+    "go(es), walk(s) (m. / f.) [holekh / holekhet]"
+   ],
+   [
+    "עִבְרִית",
+    "Hebrew (the language) [ivrit]"
+   ],
+   [
+    "צָרְפָתִית",
+    "French (the language) [tsarfatit]"
+   ],
+   [
+    "מִכְתָּב",
+    "letter (mail) [mikhtav]"
+   ],
+   [
+    "שֶׁלֶט",
+    "sign [shelet]"
+   ],
+   [
+    "תַּפְרִיט",
+    "menu [tafrit]"
+   ],
+   [
+    "מַיִם",
+    "water [mayim]"
+   ],
+   [
+    "הַיּוֹם",
+    "today [ha-yom]"
+   ],
+   [
+    "לְאַט",
+    "slowly [le'at]"
+   ],
+   [
+    "רַק",
+    "only [rak]"
+   ]
+  ]
+ },
+ "he-u06-l3": {
+  "dlg": [
+   [
+    "Dana",
+    "שָׁלוֹם! מָה אַתָּה רוֹצֶה?",
+    "Hello! What would you like? [shalom! ma ata rotse?]"
+   ],
+   [
+    "Itai",
+    "אֲנִי רוֹצֶה קָפֶה הָפוּךְ, בְּבַקָּשָׁה. וְיֵשׁ עוּגָה?",
+    "I'd like a latte, please. And is there any cake? [ani rotse kafe hafukh, bevakasha. ve-yesh uga?]"
+   ],
+   [
+    "Dana",
+    "כֵּן, יֵשׁ עוּגָה טוֹבָה מְאוֹד.",
+    "Yes, there's a very good cake. [ken, yesh uga tova me'od.]"
+   ],
+   [
+    "Itai",
+    "יוֹפִי. וְאֶפְשָׁר גַּם כּוֹס מַיִם?",
+    "Great. And can I also have a glass of water? [yofi. ve-efshar gam kos mayim?]"
+   ],
+   [
+    "Dana",
+    "בֶּטַח. עוֹד מַשֶּׁהוּ?",
+    "Sure. Anything else? [betakh. od mashehu?]"
+   ],
+   [
+    "Itai",
+    "לֹא, תּוֹדָה, זֶה הַכֹּל. כַּמָּה זֶה עוֹלֶה?",
+    "No thanks, that's all. How much is it? [lo, toda, ze ha-kol. kama ze ole?]"
+   ],
+   [
+    "Dana",
+    "קָפֶה וְעוּגָה: אַרְבָּעִים שֶׁקֶל.",
+    "A coffee and a cake: forty shekels. [kafe ve-uga: arba'im shekel.]"
+   ],
+   [
+    "Itai",
+    "בְּבַקָּשָׁה. תּוֹדָה רַבָּה!",
+    "Here you go. Thanks a lot! [bevakasha. toda raba!]"
+   ]
+  ],
+  "vocab": [
+   [
+    "אֶפְשָׁר…?",
+    "is it possible…? can I have…? [efshar…?]"
+   ],
+   [
+    "כַּמָּה זֶה עוֹלֶה?",
+    "how much is it? [kama ze ole?]"
+   ],
+   [
+    "שֶׁקֶל / שְׁקָלִים",
+    "shekel / shekels [shekel / shkalim]"
+   ],
+   [
+    "קָפֶה הָפוּךְ",
+    "latte, milky coffee [kafe hafukh]"
+   ],
+   [
+    "תֵּה",
+    "tea [te]"
+   ],
+   [
+    "עוּגָה",
+    "cake (f.) [uga]"
+   ],
+   [
+    "כּוֹס מַיִם",
+    "glass of water [kos mayim]"
+   ],
+   [
+    "עוֹד מַשֶּׁהוּ?",
+    "anything else? [od mashehu?]"
+   ],
+   [
+    "זֶה הַכֹּל",
+    "that's all [ze ha-kol]"
+   ],
+   [
+    "שׁוּק",
+    "market [shuk]"
+   ],
+   [
+    "עַגְבָנִיָּה / עַגְבָנִיּוֹת",
+    "tomato / tomatoes [agvaniya / agvaniyot]"
+   ],
+   [
+    "מְלָפְפוֹן",
+    "cucumber [melafefon]"
+   ],
+   [
+    "תַּפּוּחַ",
+    "apple (m.) [tapuakh]"
+   ],
+   [
+    "יָקָר / יְקָרָה",
+    "expensive (m. / f.) [yakar / yekara]"
+   ],
+   [
+    "עֶשְׂרִים",
+    "twenty [esrim]"
+   ],
+   [
+    "מֵאָה",
+    "one hundred [me'a]"
+   ]
+  ]
+ },
+ "he-u12-l1": {
+  "dlg": [
+   [
+    "Itai",
+    "נֹעָה! מָה נִשְׁמָע?",
+    "Noa! What's new? [No'a! ma nishma?]"
+   ],
+   [
+    "Noa",
+    "הַכֹּל בְּסֵדֶר. מָה קוֹרֶה?",
+    "Everything's fine. What's up? [ha-kol be-seder. ma kore?]"
+   ],
+   [
+    "Itai",
+    "הַיּוֹם בָּעֶרֶב אֲנַחְנוּ הוֹלְכִים לַיָּם עִם רוֹן. אַתְּ בָּאָה?",
+    "Tonight we're going to the beach with Ron. Are you coming? [ha-yom ba-erev anakhnu holkhim la-yam im Ron. at ba'a?]"
+   ],
+   [
+    "Noa",
+    "סַבָּבָּה, בְּכֵּיף! מָתַי?",
+    "Sure, I'd love to! When? [sababa, be-kef! matai?]"
+   ],
+   [
+    "Itai",
+    "בְּשֵׁשׁ. תַּכְלֶס, יֵשׁ לִי מָקוֹם בָּאוֹטוֹ.",
+    "At six. Bottom line, I have room in the car. [be-shesh. takhles, yesh li makom ba-oto.]"
+   ],
+   [
+    "Noa",
+    "אַחְלָה! אֲנִי מְבִיאָה אֲבַטִּיחַ.",
+    "Great! I'll bring a watermelon. [akhla! ani mevi'a avatiakh.]"
+   ],
+   [
+    "Itai",
+    "חֲבָל עַל הַזְּמַן! יַאלְלָה, נִתְרָאֶה בְּשֵׁשׁ.",
+    "Awesome! Come on, see you at six! [khaval al ha-zman! yalla, nitra'e be-shesh.]"
+   ]
+  ],
+  "vocab": [
+   [
+    "סַבָּבָּה",
+    "okay, cool (informal) [sababa]"
+   ],
+   [
+    "יַאלְלָה",
+    "come on!, let's go! (informal) [yalla]"
+   ],
+   [
+    "אַחְלָה",
+    "great, excellent (informal, before the noun) [akhla]"
+   ],
+   [
+    "בְּסֵדֶר",
+    "okay, all right (everyday) [be-seder]"
+   ],
+   [
+    "תַּכְלֶס",
+    "bottom line, for real (informal) [takhles]"
+   ],
+   [
+    "בְּכֵּיף",
+    "my pleasure, gladly [be-kef]"
+   ],
+   [
+    "אֵין בְּעָיָה",
+    "no problem [ein be'aya]"
+   ],
+   [
+    "מָה נִשְׁמָע?",
+    "what's new?, how are you? [ma nishma?]"
+   ],
+   [
+    "מָה קוֹרֶה?",
+    "what's up?, what's going on? [ma kore?]"
+   ],
+   [
+    "אֵין מַצָּב",
+    "no way!, no chance! [ein matsav]"
+   ],
+   [
+    "יֵשׁ מַצָּב",
+    "could be, maybe [yesh matsav]"
+   ],
+   [
+    "מַגְנִיב / מַגְנִיבָה",
+    "cool, awesome (m. / f.) [magniv / magniva]"
+   ],
+   [
+    "חֲבָל עַל הַזְּמַן",
+    "awesome, amazing (lit. a pity about the time) [khaval al ha-zman]"
+   ],
+   [
+    "כְּאִלּוּ",
+    "like, as if [ke'ilu]"
+   ],
+   [
+    "נוּ",
+    "well?, come on! (impatience) [nu]"
+   ],
+   [
+    "סְתָם",
+    "for no reason, just because; just kidding [stam]"
+   ]
+  ]
+ },
+ "it-u00-l3": {
+  "dlg": [
+   [
+    "Cameriere",
+    "Buongiorno! Prego?",
+    "Good morning! What can I get you?"
+   ],
+   [
+    "Léa",
+    "Buongiorno. Vorrei un cappuccino e un cornetto, per favore.",
+    "Good morning. I'd like a cappuccino and a croissant, please."
+   ],
+   [
+    "Cameriere",
+    "Ecco! Altro?",
+    "Here you go! Anything else?"
+   ],
+   [
+    "Léa",
+    "No, grazie. Quant'è?",
+    "No, thank you. How much is it?"
+   ],
+   [
+    "Cameriere",
+    "Tre euro.",
+    "Three euros."
+   ],
+   [
+    "Léa",
+    "Ecco. Grazie mille!",
+    "Here you go. Thank you very much!"
+   ],
+   [
+    "Cameriere",
+    "Grazie a Lei. Arrivederci!",
+    "Thank you, too. Goodbye!"
+   ]
+  ],
+  "vocab": [
+   [
+    "vorrei…",
+    "I'd like…"
+   ],
+   [
+    "un caffè",
+    "a coffee (an espresso)"
+   ],
+   [
+    "un cornetto",
+    "a croissant"
+   ],
+   [
+    "un panino",
+    "a sandwich"
+   ],
+   [
+    "una pizza",
+    "a pizza"
+   ],
+   [
+    "una birra",
+    "a beer"
+   ],
+   [
+    "una bottiglia d'acqua",
+    "a bottle of water"
+   ],
+   [
+    "il conto",
+    "the bill, the check"
+   ],
+   [
+    "quant'è?",
+    "how much is it?"
+   ],
+   [
+    "ecco",
+    "here you go, here it is"
+   ]
+  ]
+ },
+ "it-a2-ristorante": {
+  "dlg": [
+   [
+    "Cameriera",
+    "Buonasera! Avete prenotato?",
+    "Good evening! Do you have a reservation?"
+   ],
+   [
+    "Cliente",
+    "No. Avete un tavolo per due?",
+    "No. Do you have a table for two?"
+   ],
+   [
+    "Cameriera",
+    "Certo, prego. Ecco il menù. Da bere?",
+    "Of course, please come in. Here's the menu. Anything to drink?"
+   ],
+   [
+    "Cliente",
+    "Una bottiglia di acqua naturale e mezzo litro di vino della casa.",
+    "A bottle of still water and half a liter of house wine."
+   ],
+   [
+    "Cameriera",
+    "E da mangiare? Oggi il piatto del giorno è il risotto ai funghi.",
+    "And to eat? Today the dish of the day is mushroom risotto."
+   ],
+   [
+    "Cliente",
+    "Per me il risotto. Per lei, una bistecca ben cotta con delle patate al forno.",
+    "The risotto for me. For her, a well-done steak with some roast potatoes."
+   ],
+   [
+    "Cameriera",
+    "Perfetto. Vi porto subito il pane.",
+    "Perfect. I'll bring you the bread right away."
+   ],
+   [
+    "Cliente",
+    "Scusi, ci porta il conto, per favore? Paghiamo con la carta.",
+    "At the end of the meal: excuse me, could you bring us the check, please? We'll pay by card."
+   ]
+  ],
+  "vocab": [
+   [
+    "l'antipasto",
+    "the starter, appetizer"
+   ],
+   [
+    "il contorno",
+    "the side dish"
+   ],
+   [
+    "il dolce",
+    "dessert"
+   ],
+   [
+    "il coperto",
+    "the cover charge"
+   ],
+   [
+    "il menù",
+    "the menu"
+   ],
+   [
+    "il piatto del giorno",
+    "the dish of the day"
+   ],
+   [
+    "il vino della casa",
+    "the house wine"
+   ],
+   [
+    "l'acqua naturale",
+    "still water"
+   ],
+   [
+    "la bottiglia",
+    "the bottle"
+   ],
+   [
+    "il bicchiere",
+    "the glass"
+   ],
+   [
+    "la forchetta",
+    "the fork"
+   ],
+   [
+    "il coltello",
+    "the knife"
+   ],
+   [
+    "il cucchiaio",
+    "the spoon"
+   ],
+   [
+    "il tovagliolo",
+    "the napkin"
+   ],
+   [
+    "alla griglia",
+    "grilled"
+   ],
+   [
+    "al forno",
+    "baked, oven-roasted"
+   ],
+   [
+    "al sangue / ben cotto",
+    "rare / well done"
+   ],
+   [
+    "allergico a",
+    "allergic to"
+   ],
+   [
+    "assaggiare",
+    "to taste, to try"
+   ],
+   [
+    "pagare alla romana",
+    "to split the bill"
+   ]
+  ]
+ },
+ "it-u09-l1": {
+  "dlg": [
+   [
+    "Elena",
+    "Buongiorno, vorrei un biglietto per Venezia, per oggi.",
+    "Good morning, I would like a ticket to Venice, for today."
+   ],
+   [
+    "Paolo",
+    "Buongiorno. Solo andata o andata e ritorno?",
+    "Good morning. One-way or round-trip?"
+   ],
+   [
+    "Elena",
+    "Andata e ritorno: torno domenica sera. A che ora parte il prossimo treno?",
+    "Round-trip: I'm coming back Sunday evening. What time does the next train leave?"
+   ],
+   [
+    "Paolo",
+    "C'è un regionale alle dieci e quaranta, ma deve cambiare treno a Padova. Il treno diretto parte alle undici e un quarto.",
+    "There's a regional train at 10:40, but you have to change trains in Padua. The direct train leaves at 11:15."
+   ],
+   [
+    "Elena",
+    "Quanto dura il viaggio con il treno diretto?",
+    "How long is the trip on the direct train?"
+   ],
+   [
+    "Paolo",
+    "Un'ora e mezza. Parte dal binario sei e arriva a Venezia alle dodici e quarantacinque.",
+    "An hour and a half. It leaves from platform 6 and arrives in Venice at 12:45."
+   ],
+   [
+    "Elena",
+    "Perfetto, prendo il treno delle undici e un quarto. Posso pagare con la carta?",
+    "Perfect, I'll take the 11:15 train. Can I pay by card?"
+   ],
+   [
+    "Paolo",
+    "Certo. Sono trentasei euro. Ecco il biglietto: seconda classe, carrozza cinque.",
+    "Of course. That's thirty-six euros. Here's your ticket: second class, car 5."
+   ]
+  ],
+  "vocab": [
+   [
+    "il biglietto",
+    "the ticket"
+   ],
+   [
+    "solo andata",
+    "one-way"
+   ],
+   [
+    "andata e ritorno",
+    "round-trip"
+   ],
+   [
+    "l'orario",
+    "the schedule, the timetable"
+   ],
+   [
+    "il binario",
+    "the platform, the track"
+   ],
+   [
+    "la coincidenza",
+    "the connection"
+   ],
+   [
+    "in ritardo / in orario",
+    "late / on time"
+   ],
+   [
+    "cancellato / cancellata",
+    "canceled"
+   ],
+   [
+    "lo sciopero",
+    "the strike"
+   ],
+   [
+    "la partenza / l'arrivo",
+    "the departure / the arrival"
+   ],
+   [
+    "il viaggio",
+    "the trip, the journey"
+   ],
+   [
+    "durare",
+    "to last"
+   ],
+   [
+    "cambiare treno",
+    "to change trains"
+   ],
+   [
+    "perdere il treno",
+    "to miss the train"
+   ],
+   [
+    "convalidare",
+    "to validate (a ticket)"
+   ],
+   [
+    "la metro",
+    "the subway, the metro"
+   ],
+   [
+    "l'autobus",
+    "the bus"
+   ],
+   [
+    "la fermata",
+    "the stop"
+   ],
+   [
+    "il posto",
+    "the seat"
+   ]
+  ]
+ },
+ "it-u09-l2": {
+  "dlg": [
+   [
+    "Davide",
+    "Buonasera, ho una prenotazione a nome Martini.",
+    "Good evening, I have a reservation under the name Martini."
+   ],
+   [
+    "Francesca",
+    "Buonasera e benvenuto a Verona! Sì, una camera matrimoniale per tre notti, dal dieci al tredici. Ha un documento, per favore?",
+    "Good evening and welcome to Verona! Yes, a room with one big bed for three nights, from the 10th to the 13th. Do you have an ID, please?"
+   ],
+   [
+    "Davide",
+    "Certo, ecco la mia carta d'identità. La colazione è inclusa?",
+    "Of course, here's my ID card. Is breakfast included?"
+   ],
+   [
+    "Francesca",
+    "Sì, è inclusa: è dalle sette alle dieci, al primo piano. La sua camera è al quarto piano. Ecco la chiave.",
+    "Yes, it's included: it's from 7 to 10, on the first floor. Your room is on the fourth floor. Here's the key."
+   ],
+   [
+    "Davide",
+    "Grazie. Entro che ora devo lasciare la camera l'ultimo giorno?",
+    "Thank you. By what time do I have to check out on the last day?"
+   ],
+   [
+    "Francesca",
+    "Entro le undici. Ma può lasciare la valigia qui alla reception, se vuole.",
+    "By 11 o'clock. But you can leave your suitcase here at the front desk, if you like."
+   ],
+   [
+    "Davide",
+    "Scusi, sono di nuovo io. In camera l'aria condizionata non funziona.",
+    "Excuse me, it's me again. In the room, the air conditioning doesn't work."
+   ],
+   [
+    "Francesca",
+    "Mi dispiace molto! Mando subito un tecnico. Oppure vuole cambiare camera?",
+    "I'm so sorry! I'll send a technician right away. Or would you like to change rooms?"
+   ],
+   [
+    "Davide",
+    "Preferisco cambiare camera, grazie. Molto gentile!",
+    "I'd rather change rooms, thank you. That's very kind of you!"
+   ]
+  ],
+  "vocab": [
+   [
+    "l'albergo",
+    "the hotel"
+   ],
+   [
+    "prenotare",
+    "to book, to reserve"
+   ],
+   [
+    "la prenotazione",
+    "the reservation"
+   ],
+   [
+    "la camera singola",
+    "the single room"
+   ],
+   [
+    "la camera doppia",
+    "the double room"
+   ],
+   [
+    "la camera matrimoniale",
+    "the room with one big bed"
+   ],
+   [
+    "libero / libera",
+    "available, free"
+   ],
+   [
+    "la notte",
+    "the night"
+   ],
+   [
+    "la colazione inclusa",
+    "breakfast included"
+   ],
+   [
+    "la chiave",
+    "the key"
+   ],
+   [
+    "il piano",
+    "the floor"
+   ],
+   [
+    "il documento",
+    "the ID"
+   ],
+   [
+    "lasciare la camera",
+    "to check out of the room"
+   ],
+   [
+    "funzionare",
+    "to work, to function"
+   ],
+   [
+    "la doccia",
+    "the shower"
+   ],
+   [
+    "l'asciugamano",
+    "the towel"
+   ],
+   [
+    "l'aria condizionata",
+    "the air conditioning"
+   ],
+   [
+    "rumoroso / rumorosa",
+    "noisy"
+   ],
+   [
+    "Molto gentile!",
+    "That's very kind of you!"
+   ]
+  ]
+ },
+ "it-u05-l3": {
+  "dlg": [
+   [
+    "Paolo",
+    "Francesca, cosa facciamo domenica? Ti piacciono i musei?",
+    "Francesca, what shall we do on Sunday? Do you like museums?"
+   ],
+   [
+    "Francesca",
+    "Sì, mi piacciono molto! Per esempio il Museo Egizio.",
+    "Yes, I like them a lot! For example, the Egyptian Museum."
+   ],
+   [
+    "Paolo",
+    "Anche a me! E dopo il museo, una cioccolata calda in centro?",
+    "Me too! And after the museum, a hot chocolate downtown?"
+   ],
+   [
+    "Francesca",
+    "Sì, la cioccolata calda mi piace tanto!",
+    "Yes, I love hot chocolate!"
+   ],
+   [
+    "Paolo",
+    "Invitiamo anche Sara e Luca?",
+    "Shall we invite Sara and Luca too?"
+   ],
+   [
+    "Francesca",
+    "Luca sì, ma a Sara non piacciono i musei. Le piace solo la montagna!",
+    "Luca yes, but Sara doesn't like museums. She only likes the mountains!"
+   ],
+   [
+    "Paolo",
+    "E a Luca? Gli piace l'arte?",
+    "And Luca? Does he like art?"
+   ],
+   [
+    "Francesca",
+    "Sì, a lui piace tutto: musei, cinema, teatro…",
+    "Yes, he likes everything: museums, movies, theater…"
+   ],
+   [
+    "Paolo",
+    "Allora siamo in tre. Ci vediamo domenica alle dieci a Torino Porta Nuova!",
+    "So there will be three of us. See you Sunday at ten at Torino Porta Nuova!"
+   ]
+  ],
+  "vocab": [
+   [
+    "piacere",
+    "to be pleasing, to like"
+   ],
+   [
+    "mi piace / mi piacciono",
+    "I like (it pleases me)"
+   ],
+   [
+    "la musica",
+    "music"
+   ],
+   [
+    "il calcio",
+    "soccer"
+   ],
+   [
+    "lo sport",
+    "sports"
+   ],
+   [
+    "il film / i film",
+    "movie / movies"
+   ],
+   [
+    "il museo",
+    "museum"
+   ],
+   [
+    "il fumetto",
+    "comic book"
+   ],
+   [
+    "viaggiare",
+    "to travel"
+   ],
+   [
+    "il mare",
+    "the sea"
+   ],
+   [
+    "la montagna",
+    "the mountains"
+   ],
+   [
+    "il formaggio",
+    "cheese"
+   ],
+   [
+    "i dolci",
+    "sweets, desserts, pastries"
+   ],
+   [
+    "il pesce",
+    "fish"
+   ],
+   [
+    "la verdura",
+    "vegetables"
+   ],
+   [
+    "anche a me",
+    "me too (with piacere)"
+   ],
+   [
+    "neanche a me",
+    "me neither (with piacere)"
+   ],
+   [
+    "a me sì / a me no",
+    "I do / I don't"
+   ]
+  ]
+ },
+ "es-u02-l2": {
+  "dlg": [
+   [
+    "Jorge",
+    "¡Hola, Lucía! ¿Dónde estás?",
+    "Hi, Lucía! Where are you?"
+   ],
+   [
+    "Lucía",
+    "Estoy en la estación de Granada. ¡Por fin!",
+    "I'm at the Granada train station. Finally!"
+   ],
+   [
+    "Jorge",
+    "¡Qué bien! ¿Cómo estás? ¿Estás cansada?",
+    "Great! How are you? Are you tired?"
+   ],
+   [
+    "Lucía",
+    "Sí, estoy un poco cansada, pero estoy contenta.",
+    "Yes, I'm a little tired, but I'm happy."
+   ],
+   [
+    "Jorge",
+    "Yo estoy en el centro, en un bar con Ana. Ana es la hermana de Pablo.",
+    "I'm downtown, in a bar with Ana. Ana is Pablo's sister."
+   ],
+   [
+    "Lucía",
+    "¿Ana? ¿Cómo es? ¿Es simpática?",
+    "Ana? What's she like? Is she nice?"
+   ],
+   [
+    "Jorge",
+    "Sí, es simpática y tranquila. Es profesora de música.",
+    "Yes, she's nice and calm. She's a music teacher."
+   ],
+   [
+    "Lucía",
+    "Perfecto. ¿Y dónde está el bar?",
+    "Perfect. And where's the bar?"
+   ],
+   [
+    "Jorge",
+    "Está en la plaza Nueva. Son las seis y media. ¡Hasta ahora!",
+    "It's on Plaza Nueva. It's half past six. See you in a bit!"
+   ]
+  ],
+  "vocab": [
+   [
+    "estar",
+    "to be (location, state)"
+   ],
+   [
+    "¿Cómo estás?",
+    "How are you?"
+   ],
+   [
+    "bien / mal",
+    "well, fine / bad, unwell"
+   ],
+   [
+    "cansado / cansada",
+    "tired"
+   ],
+   [
+    "contento / contenta",
+    "happy, pleased"
+   ],
+   [
+    "enfadado / enfadada",
+    "angry, annoyed"
+   ],
+   [
+    "nervioso / nerviosa",
+    "nervous"
+   ],
+   [
+    "enfermo / enferma",
+    "sick, ill"
+   ],
+   [
+    "aburrido / aburrida",
+    "boring; bored"
+   ],
+   [
+    "listo / lista",
+    "smart; ready"
+   ],
+   [
+    "simpático / simpática",
+    "nice, friendly"
+   ],
+   [
+    "tranquilo / tranquila",
+    "calm, quiet"
+   ],
+   [
+    "serio / seria",
+    "serious"
+   ],
+   [
+    "hoy",
+    "today"
+   ],
+   [
+    "el museo",
+    "the museum"
+   ],
+   [
+    "la estación",
+    "the (train) station"
+   ],
+   [
+    "el centro",
+    "the center, downtown"
+   ],
+   [
+    "la playa",
+    "the beach"
+   ]
+  ]
+ },
+ "fr-u04-l3": {
+  "dlg": [
+   [
+    "Julien",
+    "Bonsoir Madame, bonsoir Monsieur. Voici la carte.",
+    "Good evening, ma'am, good evening, sir. Here's the menu."
+   ],
+   [
+    "Chloé",
+    "Merci. Le plat du jour, qu'est-ce que c'est ?",
+    "Thank you. What's today's special?"
+   ],
+   [
+    "Julien",
+    "C'est un bœuf bourguignon. Et en entrée, il y a une soupe à l'oignon.",
+    "It's beef bourguignon. And as a starter, there's onion soup."
+   ],
+   [
+    "Nicolas",
+    "Pour moi, le menu à vingt-deux euros : la soupe et le bœuf bourguignon.",
+    "For me, the twenty-two-euro set menu: the soup and the beef bourguignon."
+   ],
+   [
+    "Chloé",
+    "Je vais prendre un steak frites, s'il vous plaît.",
+    "I'll have steak and fries, please."
+   ],
+   [
+    "Julien",
+    "Très bien. Quelle cuisson pour le steak ?",
+    "Very good. How would you like your steak?"
+   ],
+   [
+    "Chloé",
+    "À point, s'il vous plaît. Et une carafe d'eau : je ne bois pas de vin ce soir.",
+    "Medium, please. And a jug of water: I'm not drinking wine tonight."
+   ],
+   [
+    "Nicolas",
+    "Moi, je prends un verre de vin rouge. J'adore le vin de Bourgogne !",
+    "I'll have a glass of red wine. I love Burgundy wine!"
+   ],
+   [
+    "Julien",
+    "Parfait. Un verre de bourgogne et une carafe d'eau : j'arrive tout de suite !",
+    "Perfect. A glass of Burgundy and a jug of water: I'll be right back!"
+   ]
+  ],
+  "vocab": [
+   [
+    "boire",
+    "to drink"
+   ],
+   [
+    "la carte",
+    "the menu"
+   ],
+   [
+    "le menu",
+    "the set menu"
+   ],
+   [
+    "l'entrée (f.)",
+    "the starter, the appetizer"
+   ],
+   [
+    "le plat",
+    "the main course; the dish"
+   ],
+   [
+    "le plat du jour",
+    "today's special"
+   ],
+   [
+    "le dessert",
+    "the dessert"
+   ],
+   [
+    "l'addition (f.)",
+    "the check"
+   ],
+   [
+    "une carafe d'eau",
+    "a jug of tap water"
+   ],
+   [
+    "le serveur / la serveuse",
+    "the waiter / the waitress"
+   ],
+   [
+    "un café",
+    "an espresso"
+   ],
+   [
+    "un crème",
+    "a coffee with milk"
+   ],
+   [
+    "une pression",
+    "a draft beer"
+   ],
+   [
+    "saignant / saignante",
+    "rare (meat)"
+   ],
+   [
+    "à point",
+    "medium (meat)"
+   ],
+   [
+    "bien cuit / bien cuite",
+    "well done"
+   ],
+   [
+    "le pourboire",
+    "the tip"
+   ],
+   [
+    "l'eau gazeuse (f.)",
+    "sparkling water"
+   ]
+  ]
+ },
+ "de-u01-l4": {
+  "dlg": [
+   [
+    "Jonas",
+    "Hallo, Lena! Die Wohnung in Leipzig ist sehr schön!",
+    "Hi, Lena! The apartment in Leipzig is really nice!"
+   ],
+   [
+    "Lena",
+    "Danke, Jonas! Und das ist das Zimmer. Es ist klein, aber schön.",
+    "Thanks, Jonas! And this is the bedroom. It's small, but nice."
+   ],
+   [
+    "Jonas",
+    "Der Tisch ist auch schön. Ist er neu?",
+    "The table is nice too. Is it new?"
+   ],
+   [
+    "Lena",
+    "Nein, er ist alt. Er ist von Oma Helga. Aber der Stuhl ist neu.",
+    "No, it's old. It's from Grandma Helga. But the chair is new."
+   ],
+   [
+    "Jonas",
+    "Und die Lampe? Ist sie teuer?",
+    "And the lamp? Is it expensive?"
+   ],
+   [
+    "Lena",
+    "Nein, sie ist billig. Sie ist alt, aber sie ist gut.",
+    "No, it's cheap. It's old, but it's good."
+   ],
+   [
+    "Jonas",
+    "Und was ist das hier? Ist das eine Uhr?",
+    "And what's this here? Is it a watch?"
+   ],
+   [
+    "Lena",
+    "Nein, das ist das Handy von Anna. Sie wohnt auch hier, aber sie ist in Hamburg!",
+    "No, that's Anna's cell phone. She lives here too, but she's in Hamburg!"
+   ],
+   [
+    "Jonas",
+    "Oje! Das Handy ist hier, und Anna ist in Hamburg!",
+    "Oh dear! The phone is here, and Anna is in Hamburg!"
+   ]
+  ],
+  "vocab": [
+   [
+    "der Tisch (pl. die Tische)",
+    "the table"
+   ],
+   [
+    "der Stuhl (pl. die Stühle)",
+    "the chair"
+   ],
+   [
+    "die Lampe (pl. die Lampen)",
+    "the lamp"
+   ],
+   [
+    "das Fenster (pl. die Fenster)",
+    "the window"
+   ],
+   [
+    "die Tür (pl. die Türen)",
+    "the door"
+   ],
+   [
+    "das Buch (pl. die Bücher)",
+    "the book"
+   ],
+   [
+    "der Schlüssel (pl. die Schlüssel)",
+    "the key"
+   ],
+   [
+    "die Tasche (pl. die Taschen)",
+    "the bag"
+   ],
+   [
+    "die Uhr (pl. die Uhren)",
+    "the watch, the clock"
+   ],
+   [
+    "das Handy (pl. die Handys)",
+    "the cell phone"
+   ],
+   [
+    "das Zimmer (pl. die Zimmer)",
+    "the room, the bedroom"
+   ],
+   [
+    "die Wohnung (pl. die Wohnungen)",
+    "the apartment"
+   ],
+   [
+    "der Kaffee",
+    "coffee"
+   ],
+   [
+    "groß / klein",
+    "big, tall / small"
+   ],
+   [
+    "alt / neu",
+    "old / new"
+   ],
+   [
+    "gut / schlecht",
+    "good / bad"
+   ],
+   [
+    "teuer / billig",
+    "expensive / cheap"
+   ],
+   [
+    "heiß / kalt",
+    "hot / cold"
+   ],
+   [
+    "schön",
+    "beautiful, nice"
+   ],
+   [
+    "aber",
+    "but"
+   ]
+  ]
+ }
+}

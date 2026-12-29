@@ -25,6 +25,8 @@ const COURSES = JSON.parse(readFileSync(new URL("./courses-en.json", import.meta
 const HOMES = { en: "/", fr: "/fr/", es: "/es/", de: "/de/" };
 const PLANE = readFileSync(new URL("./assets/plane.svg", import.meta.url), "utf8").trim();
 const YEAR = new Date().getFullYear();
+import { GUIDES } from "./guides.mjs";
+const GL = JSON.parse(readFileSync(new URL("./guides-lessons.json", import.meta.url), "utf8"));
 const L3 = ["fr", "en", "es", "de"]; // langues du site
 const DE = JSON.parse(readFileSync(new URL("./de.json", import.meta.url), "utf8")); // allemand, rangé par texte anglais
 const MISSING = new Set();
@@ -64,7 +66,7 @@ function page({ file, title, desc, body, lang = null, alts = null, ld = null, no
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 ${alts ? Object.entries(alts).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${BASE}${p.slice(1)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${BASE}">` : ""}
 <meta name="apple-itunes-app" content="app-id=${APPLE_ID}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ld && JSON.stringify(ld).includes('"Article"') ? "article" : "website"}">
 <meta property="og:site_name" content="NOE">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
@@ -94,6 +96,7 @@ ${lang ? `document.documentElement.className = "js";${file === "index.html" ? ' 
     <nav class="nav" aria-label="Navigation">
       <a class="opt" href="${h}#how">${T("Comment ça marche", "How it works", "Cómo funciona")}</a>
       <a class="opt" href="${h}#plans">${T("Formules", "Pricing", "Precios")}</a>
+      ${lang === "en" ? '<a class="opt" href="/guides/">Guides</a>' : ""}
       <a class="opt" href="/aide.html${hash}">${T("Aide", "Help", "Ayuda")}</a>
     </nav>
     <div class="langs-switch" role="group" aria-label="${{ fr: "Langue du site", en: "Site language", es: "Idioma del sitio", de: "Sprache der Website" }[lang] || "Language"}">
@@ -113,6 +116,7 @@ ${body}
       <div>© ${YEAR} GBH · ${mail}</div>
       <nav aria-label="${{ fr: "Liens", es: "Enlaces" }[lang] || "Links"}">
         ${lang === "en" ? LEARN.map((c) => `<a href="/${c.slug}/">Learn ${c.name}</a>`).join("\n        ") : ""}
+        ${lang === "en" ? '<a href="/guides/">Free guides</a>\n        <a href="/about/">About NOE</a>' : ""}
         <a href="${STORE}">App Store</a>
         <a href="/aide.html${hash}">${T("Aide et assistance", "Help and support", "Ayuda y soporte")}</a>
         <a href="/confidentialite.html${hash}">${T("Confidentialité", "Privacy", "Privacidad")}</a>
@@ -349,7 +353,9 @@ const homePage = (l) => { ONE = l; const out = page({
   </div>
 </section>
 
-<section class="band" id="contact" aria-labelledby="h-band">
+${l === "en" ? `<section aria-labelledby="h-guides"><div class="wrap"><div class="section-head" data-r><p class="eyebrow">Free guides</p><h2 id="h-guides">Start speaking before you download</h2></div><div class="gcards">${["order-coffee-in-italian", "hebrew-alphabet", "ser-vs-estar", "order-food-in-french", "der-die-das", "practice-speaking-a-language-alone"].map((x) => guideCard(GUIDES.find((g) => g.slug === x))).join("")}</div><p class="faq-more"><a href="/guides/">See all guides</a></p></div></section>
+
+` : ""}<section class="band" id="contact" aria-labelledby="h-band">
   <div class="wrap" data-r>
     <div class="band-plane" aria-hidden="true">${PLANE.replace(/role="img"[^>]*aria-label="[^"]*"/, 'aria-hidden="true"')}</div>
     <h2 id="h-band">${T("Prêt à parler ?", "Ready to speak?", "¿Listo para hablar?")}</h2>
@@ -375,10 +381,27 @@ const LEARN = [
     q: ["Do I need to know the Hebrew alphabet first?", "No. The course starts with the 22 letters and the vowel marks, a few at a time, with words you can use right away. It then teaches you to read without vowels, the way Hebrew is written in Israel. This is modern Hebrew, not biblical Hebrew."] },
 ];
 const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const bracket = (m) => m.match(/^(.*?)\s*\[(.+)\]$/);
+const dialogue = (dlg, code) => `<div class="dialogue">${dlg.map(([who, t, en]) => { const m = bracket(en), rtl = code === "he"; return `<div class="line"><div class="line-top"><b>${esc(who)}</b><button type="button" class="say-btn" data-say="${esc(t).replace(/"/g, "&quot;")}" data-lang="${VOICE[code]}" hidden>Listen</button></div><p class="say" lang="${code}"${rtl ? ' dir="rtl"' : ""}>${esc(t)}</p>${m ? `<p class="translit">${esc(m[2])}</p>` : ""}<p class="muted">${esc(m ? m[1] : en)}</p></div>`; }).join("")}</div>`;
+const vocab = (v, code) => `<dl class="facts">${v.map(([w, m]) => { const x = bracket(m); return `<div><dt lang="${code}"${code === "he" ? ' dir="auto"' : ""}>${esc(w)}</dt><dd>${esc(x ? `${x[1]} (${x[2]})` : m)}</dd></div>`; }).join("")}</dl>`;
+const VOICE = { it: "it-IT", es: "es-ES", fr: "fr-FR", de: "de-DE", he: "he-IL" };
+// Écoute (voix du téléphone, seulement si une voix existe pour la langue) et exercices.
+const GUIDE_JS = `<script>
+(function () {
+  var S = window.speechSynthesis, bs = document.querySelectorAll(".say-btn");
+  function voice(l) { return S.getVoices().filter(function (v) { var x = v.lang.replace("_", "-").toLowerCase(), y = l.toLowerCase(); return x === y || x.slice(0, 2) === y.slice(0, 2) || (y === "he-il" && x.slice(0, 2) === "iw"); })[0]; }
+  function show() { for (var i = 0; i < bs.length; i++) if (voice(bs[i].getAttribute("data-lang"))) bs[i].hidden = false; }
+  if (S && bs.length) { show(); S.onvoiceschanged = show;
+    for (var i = 0; i < bs.length; i++) bs[i].onclick = function () { var l = this.getAttribute("data-lang"), u = new SpeechSynthesisUtterance(this.getAttribute("data-say")); u.lang = l; u.voice = voice(l) || null; u.rate = .9; S.cancel(); S.speak(u); }; }
+  var qs = document.querySelectorAll(".quiz-q");
+  for (var q = 0; q < qs.length; q++) (function (box) { var os = box.querySelectorAll("button"), out = box.querySelector(".why");
+    for (var k = 0; k < os.length; k++) os[k].onclick = function () { var ok = this.hasAttribute("data-ok"); this.className = ok ? "ok" : "ko"; out.hidden = false; out.textContent = (ok ? "Correct. " : "Not quite. ") + out.getAttribute("data-why"); }; })(qs[q]);
+})();
+</script>`;
+const guideCard = (g) => `<a class="gcard" href="/guides/${g.slug}/"><span class="eyebrow">${g.code ? `${LANGS[g.code][0]} ${LANGS[g.code][2]}` : "🗣️ Any language"}</span><b>${g.h1}</b></a>`;
 const learnPage = (c) => { ONE = "en"; const C = COURSES[c.code], S = C.sample, rtl = c.code === "he" ? ' dir="rtl"' : "";
   const desc = `${c.code === "he" ? "Learn modern Hebrew from the alphabet up" : `Learn ${c.name} by speaking`}: ${C.lessons} short lessons from zero to ${c.top}, and AI characters who talk back. Free for 7 days.`;
   const cta = storeBtn();
-  const line = ([who, t, en]) => { const m = en.match(/^(.*?)\s*\[(.+)\]$/); return `<div class="line"><b>${esc(who)}</b><p class="say" lang="${c.code}"${rtl}>${esc(t)}</p>${m ? `<p class="translit">${esc(m[2])}</p>` : ""}<p class="muted">${esc(m ? m[1] : en)}</p></div>`; };
   const out = page({ file: `${c.slug}/index.html`, lang: "en", title: c.title, desc,
     ld: { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "NOE", item: BASE }, { "@type": "ListItem", position: 2, name: `Learn ${c.name}`, item: `${BASE}${c.slug}/` }] },
     body: `<article class="doc learn"><div class="wrap">
@@ -389,12 +412,14 @@ const learnPage = (c) => { ONE = "en"; const C = COURSES[c.code], S = C.sample, 
 <p class="small muted">Free for 7 days, then from $8.99 a month in the US. Cancel anytime.</p>
 <h2>Try a real lesson: ${esc(S.title)}</h2>
 <p>This dialogue comes straight from the app. Read each line out loud${c.code === "he" ? "; the pronunciation is in italics" : ""}.</p>
-<div class="dialogue">${S.dlg.map(line).join("")}</div>
+${dialogue(S.dlg, c.code)}
 <h3>Words from this lesson</h3>
-<dl class="facts">${S.vocab.map(([w, m]) => { const x = m.match(/^(.*?)\s*\[(.+)\]$/); return `<div><dt lang="${c.code}"${rtl ? ' dir="auto"' : ""}>${esc(w)}</dt><dd>${esc(x ? `${x[1]} (${x[2]})` : m)}</dd></div>`; }).join("")}</dl>
+${vocab(S.vocab, c.code)}
 <p>In the app, you hear the lines, do exercises that explain your mistakes, then play a scene like this one with an AI character.</p>
 <h2>What the ${c.name} course covers</h2>
 ${C.levels.map((v) => `<section class="level"><h3><span class="lv">${v.cecr}</span> ${esc(v.t)}</h3><p>${esc(v.goal)}</p><ul>${v.units.map((u) => `<li><b>${esc(u.t)}</b>: ${esc(u.goal.charAt(0).toLowerCase() + u.goal.slice(1))}</li>`).join("")}</ul></section>`).join("\n")}
+${GUIDES.some((g) => g.code === c.code) ? `<h2>Free ${c.name} guides</h2>
+<div class="gcards">${GUIDES.filter((g) => g.code === c.code).map(guideCard).join("")}</div>` : ""}
 <h2>Questions</h2>
 <h3>${c.q[0]}</h3><p>${c.q[1]}</p>
 <h3>Who do I talk to?</h3><p>AI characters, not real people. You speak or type, they answer out loud and gently correct you. Premium includes up to 20 minutes of conversation a day, Expert up to 60.</p>
@@ -402,8 +427,56 @@ ${C.levels.map((v) => `<section class="level"><h3><span class="lv">${v.cecr}</sp
 <div class="cta">${cta}</div>
 <h2>Learn another language</h2>
 <p class="more">${LEARN.filter((x) => x !== c).map((x) => `<a href="/${x.slug}/">${LANGS[x.code][0]} ${x.name}</a>`).join("")}</p>
-</div></article>` });
+</div></article>${GUIDE_JS}` });
   ONE = null; return out; };
+
+const PUB = "2026-12-29"; // date de première publication des guides ; g.updated la remplace pour la mise à jour
+const org = { "@type": "Organization", "@id": BASE + "#publisher", name: "NOE", url: BASE, logo: BASE + "assets/noe-256.png", parentOrganization: { "@type": "Organization", name: CO.name }, sameAs: [STORE, "https://www.tiktok.com/@noe.langues"] };
+const crumbs = (...xs) => ({ "@type": "BreadcrumbList", itemListElement: [["NOE", ""], ...xs].map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + p })) });
+const guidePage = (g) => { ONE = "en"; const L = g.lesson && GL[g.lesson], c = LEARN.find((x) => x.code === g.code), upd = g.updated || PUB, url = `guides/${g.slug}/`;
+  const out = page({ file: url + "index.html", lang: "en", title: g.title, desc: g.desc.replace(/"/g, "&quot;"),
+    ld: { "@context": "https://schema.org", "@graph": [{ "@type": "Article", headline: g.h1, description: g.desc, url: BASE + url, mainEntityOfPage: BASE + url, inLanguage: "en-US", image: BASE + "assets/share.jpg", datePublished: PUB, dateModified: upd, author: org, publisher: org }, crumbs(["Guides", "guides/"], [g.h1, url])] },
+    body: `<article class="doc learn guide"><div class="wrap">
+<p class="eyebrow"><a href="/guides/">Guides</a>${c ? ` · <a href="/${c.slug}/">${LANGS[g.code][0]} ${c.name}</a>` : ""}</p>
+<h1>${g.h1}</h1>
+<p class="byline small muted">By <a href="/about/">NOE</a> · Updated <time datetime="${upd}">${new Date(upd + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</time></p>
+<p class="answer">${g.answer}</p>
+${g.body}
+<h2>Where English speakers slip</h2>
+<p>${g.slip}</p>
+${L ? `<h2>Practice out loud</h2>
+<p>This dialogue comes from the NOE course. Read both parts, then cover one and answer from memory.${g.code === "he" ? " The pronunciation is in italics." : ""}</p>
+${dialogue(L.dlg, g.code)}
+<h2>Words to keep</h2>
+${vocab(L.vocab.slice(0, 12), g.code)}` : ""}
+${g.quiz ? `<h2>Check yourself</h2>
+${g.quiz.map(([q, os, ok, why]) => `<div class="quiz-q"><p><b>${q}</b></p><div class="opts">${os.map((o, i) => `<button type="button"${i === ok ? " data-ok" : ""}>${o}</button>`).join("")}</div><p class="why" data-why="${why.replace(/"/g, "&quot;")}" hidden role="status"></p></div>`).join("")}
+<noscript><p>Answers: ${g.quiz.map(([, os, ok]) => os[ok]).join("; ")}.</p></noscript>` : ""}
+<aside class="gcta"><h2>${c ? `Say it to someone who answers` : "Try it with someone who answers"}</h2><p>In NOE, you play scenes like this out loud with an AI character who replies and gently corrects you. Free for 7 days, then from $8.99 a month in the US.</p><div class="cta">${storeBtn()}${c ? `<a class="btn" href="/${c.slug}/">See the ${c.name} course</a>` : ""}</div></aside>
+<h2>Read next</h2>
+<div class="gcards">${g.related.map((x) => guideCard(GUIDES.find((y) => y.slug === x))).join("")}</div>
+</div></article>${GUIDE_JS}` });
+  ONE = null; return out; };
+const guidesIndex = () => { ONE = "en"; const out = page({ file: "guides/index.html", lang: "en", title: "Free Language Guides: Speak From the First Day | NOE", desc: "Short, practical guides to Hebrew, Italian, Spanish, French and German: real dialogues to read out loud, common mistakes and quick exercises.",
+  ld: { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", name: "Free language guides", url: BASE + "guides/", publisher: org }, crumbs(["Guides", "guides/"])] },
+  body: `<article class="doc learn"><div class="wrap"><p class="eyebrow"><a href="/">NOE</a></p><h1>Free language guides</h1><p class="lead">Each guide answers one question, gives you a dialogue to say out loud and points out the mistake English speakers usually make. You don't need the app to use them.</p>
+${[...LEARN.filter((c) => GUIDES.some((g) => g.code === c.code)).sort((a, b) => GUIDES.filter((g) => g.code === b.code).length - GUIDES.filter((g) => g.code === a.code).length).map((c) => [`${LANGS[c.code][0]} ${c.name}`, GUIDES.filter((g) => g.code === c.code), c]), ["🗣️ Any language", GUIDES.filter((g) => !g.code)]].map(([t, gs, c]) => `<h2>${t}</h2><div class="gcards">${gs.map(guideCard).join("")}</div>${c ? `<p class="small"><a href="/${c.slug}/">See the full ${c.name} course</a></p>` : ""}`).join("\n")}
+</div></article>` }); ONE = null; return out; };
+const aboutPage = () => { ONE = "en"; const out = page({ file: "about/index.html", lang: "en", title: "About NOE: The App for Learning Languages by Speaking", desc: "What NOE is, which languages and levels it covers, what it costs, how the lessons are made and who publishes it.",
+  ld: { "@context": "https://schema.org", "@graph": [{ "@type": "AboutPage", url: BASE + "about/", name: "About NOE", mainEntity: org }, crumbs(["About NOE", "about/"])] },
+  body: `<article class="doc learn"><div class="wrap"><p class="eyebrow"><a href="/">NOE</a></p><h1>About NOE</h1>
+<p class="answer">NOE is an iPhone app for learning a language by speaking. Each day you take a short lesson, get your answers corrected, then talk out loud with an AI character.</p>
+<h2>The facts</h2>
+<dl class="facts"><div><dt>Languages for English speakers</dt><dd>Spanish, French, Italian, German, Hebrew</dd></div><div><dt>Levels</dt><dd>From zero to C1; Hebrew to B1</dd></div><div><dt>App languages</dt><dd>English, French, Spanish, German</dd></div><div><dt>Device</dt><dd>iPhone, iOS 15 or later</dd></div><div><dt>Free trial</dt><dd>7 days</dd></div><div><dt>US price</dt><dd>Premium $8.99 a month or $79.99 a year; Expert $17.99 a month or $129.99 a year</dd></div><div><dt>Conversation time</dt><dd>Up to 20 minutes a day with Premium, up to 60 with Expert</dd></div><div><dt>Publisher</dt><dd>GBH, Paris, France</dd></div></dl>
+<h2>Who it's for</h2>
+<p>People who want to speak, not only recognize words, and who would rather make their first mistakes in private. It isn't for you if you want live lessons with a human teacher, an Android app or a course that's free for good.</p>
+<h2>How the lessons and guides are made</h2>
+<p>Lessons are written in advance with the help of AI, then checked for accuracy in a separate pass. During a conversation, an AI model writes the character's replies and corrections, so they can sometimes be wrong. Our <a href="/guides/">free guides</a> are adapted from the lessons.</p>
+<p>Found a mistake? Write to ${mail} and we'll fix it.</p>
+<h2>Press and partnerships</h2>
+<p>We're happy to give reviewers and teachers free access, with no conditions on what they write. Contact ${mail}.</p>
+<div class="cta">${storeBtn()}<a class="btn" href="/guides/">Read the free guides</a></div>
+</div></article>` }); ONE = null; return out; };
 
 // Pages de texte en trois langues : un bloc par langue, le script affiche celle choisie.
 const docPage = (file, title, desc, blocks) => page({ file, title, desc, body: `<article class="doc"><div class="wrap">\n${L3.map((l) => `<div data-l="${l}" lang="${l}">${blocks[l]}</div>`).join("\n")}\n</div></article>` });
@@ -462,12 +535,16 @@ const notFound = page({
 const put = (dir, html) => { if (dir) mkdirSync(dir, { recursive: true }); writeFileSync(`${dir ? dir + "/" : ""}index.html`, html); };
 put("", homePage("en")); put("fr", homePage("fr")); put("es", homePage("es")); put("de", homePage("de"));
 for (const c of LEARN) put(c.slug, learnPage(c));
+put("guides", guidesIndex()); put("about", aboutPage());
+for (const g of GUIDES) put(`guides/${g.slug}`, guidePage(g));
+const INDEXNOW = "a7c41f0e93d84b6db2e5f1709c3a6e58"; // clé publique IndexNow (Bing et partenaires), voir .github/workflows/indexnow.yml
+writeFileSync(`${INDEXNOW}.txt`, INDEXNOW);
 writeFileSync("aide.html", help);
 writeFileSync("confidentialite.html", privacy);
 writeFileSync("mentions-legales.html", legal);
 writeFileSync("404.html", notFound);
 writeFileSync("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
-writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "fr/", "es/", "de/", ...LEARN.map((c) => c.slug + "/"), "aide.html", "confidentialite.html", "mentions-legales.html"].map((p) => `  <url><loc>${BASE}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "fr/", "es/", "de/", ...LEARN.map((c) => c.slug + "/"), "guides/", ...GUIDES.map((g) => `guides/${g.slug}/`), "about/", "aide.html", "confidentialite.html", "mentions-legales.html"].map((p) => `  <url><loc>${BASE}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 if (DOMAIN) writeFileSync("CNAME", DOMAIN + "\n"); else if (existsSync("CNAME")) rmSync("CNAME");
 writeFileSync(".nojekyll", "");
 console.log(`Site construit pour ${BASE} (contact : ${EMAIL})`);

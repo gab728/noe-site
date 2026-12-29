@@ -251,6 +251,22 @@ html.js .feature[data-r].in .feature-shot { transform: none; }
 .learn .facts { margin-bottom: 20px; }
 .more { display: flex; flex-wrap: wrap; gap: 10px; } .more a { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-weight: 800; color: var(--ink); text-decoration: none; }
 
+/* Guides */
+.answer { font-size: 20px; background: var(--sun-soft); border-radius: 18px; padding: 18px 22px; margin: 18px 0 28px; }
+.byline { margin: 0; } .guide h1 { margin-bottom: .3em; }
+.he { font-size: 1.18em; font-weight: 700; unicode-bidi: isolate; } .big-he { font-size: 26px; }
+.tbl { overflow-x: auto; margin: 16px 0 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: 16px; } .tbl th, .tbl td { text-align: left; padding: 11px 16px; border-top: 1px solid var(--line); vertical-align: top; } .tbl thead th { border-top: 0; color: var(--muted); font-size: 14px; }
+.tbl em, .guide em { font-style: normal; font-weight: 800; }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; }
+.line-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 28px; }
+.say-btn, .opts button { font: 800 14.5px/1.3 "Nunito", sans-serif; color: var(--ink); background: var(--soft); border: 1.5px solid transparent; border-radius: 999px; padding: 8px 16px; min-height: 40px; cursor: pointer; }
+.say-btn[hidden] { display: none; }
+.quiz-q { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin-bottom: 12px; } .quiz-q p { margin: 0 0 10px; } .quiz-q .why { margin: 12px 0 0; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; } .opts button { text-align: left; border-radius: 14px; } .opts .ok { border-color: var(--ok); } .opts .ko { border-color: var(--coral); }
+.gcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; } .gcard { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; color: var(--ink); text-decoration: none; line-height: 1.35; } .gcard .eyebrow { display: block; margin-bottom: 8px; } .gcard:hover { border-color: var(--ink); }
+.gcta { background: var(--soft); border-radius: 24px; padding: 4px 24px 14px; margin-top: 48px; } .gcta h2 { margin-top: 24px; }
+
 /* Pied de page : éditeur visible sur chaque page */
 .foot { border-top: 1px solid var(--line); padding: 36px 0 44px; font-size: 15px; color: var(--muted); }
 .foot-brand { display: flex; gap: 12px; align-items: center; color: var(--ink); margin-bottom: 16px; line-height: 1.35; }
