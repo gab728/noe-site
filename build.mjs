@@ -549,3 +549,4 @@ if (DOMAIN) writeFileSync("CNAME", DOMAIN + "\n"); else if (existsSync("CNAME"))
 writeFileSync(".nojekyll", "");
 console.log(`Site construit pour ${BASE} (contact : ${EMAIL})`);
 if (MISSING.size) { console.error("Allemand manquant :\n" + JSON.stringify([...MISSING], null, 1)); process.exitCode = 1; }
+writeFileSync("google215b506226d8c5c1.html", "google-site-verification: google215b506226d8c5c1.html"); // Search Console : ne pas retirer
