@@ -16,27 +16,31 @@ const APP = "https://gab728.github.io/Italiano-passo-passo/";
 const APPLE_ID = "6837946015";
 const STORE = `https://apps.apple.com/app/id${APPLE_ID}`; // sans pays : Apple ouvre la boutique du visiteur
 const COURSES = JSON.parse(readFileSync(new URL("./courses-en.json", import.meta.url), "utf8"));
-const HOMES = { en: "/", fr: "/fr/", es: "/es/" };
+const HOMES = { en: "/", fr: "/fr/", es: "/es/", de: "/de/" };
 const PLANE = readFileSync(new URL("./assets/plane.svg", import.meta.url), "utf8").trim();
 const YEAR = new Date().getFullYear();
-const L3 = ["fr", "en", "es"];
+const L3 = ["fr", "en", "es", "de"]; // langues du site
+const DE = JSON.parse(readFileSync(new URL("./de.json", import.meta.url), "utf8")); // allemand, rangé par texte anglais
+const MISSING = new Set();
+const de = (en) => { if (!(en in DE)) MISSING.add(en); return DE[en] ?? en; };
 
 const CO = {
   name: "GBH", street: "23 rue d'Anjou", city: "75008 Paris", siren: "934 041 229", siret: "934 041 229 00014",
   rcs: "934 041 229 R.C.S. Paris", vat: "FR18934041229", president: "Gabriel Brami",
-  form: { fr: "Société par actions simplifiée (SAS)", en: "French simplified joint-stock company (SAS)", es: "Sociedad por acciones simplificada (SAS) francesa" },
-  capital: { fr: "1 000 €", en: "€1,000", es: "1.000 €" },
+  form: { fr: "Société par actions simplifiée (SAS)", en: "French simplified joint-stock company (SAS)", es: "Sociedad por acciones simplificada (SAS) francesa", de: "Vereinfachte Aktiengesellschaft französischen Rechts (SAS)" },
+  capital: { fr: "1 000 €", en: "€1,000", es: "1.000 €", de: "1.000 €" },
 };
 
 // Texte dans les trois langues (l'espagnol reprend l'anglais s'il manque).
 let ONE = null; // langue unique de la page en cours ; null = les trois dans la page
-const T = (fr, en, es = en, tag = "span") => ONE ? { fr, en, es }[ONE] : `<${tag} data-l="fr">${fr}</${tag}><${tag} data-l="en">${en}</${tag}><${tag} data-l="es">${es}</${tag}>`;
+const T = (fr, en, es = en, tag = "span") => ONE ? { fr, en, es, get de() { return de(en); } }[ONE] : `<${tag} data-l="de">${de(en)}</${tag}><${tag} data-l="fr">${fr}</${tag}><${tag} data-l="en">${en}</${tag}><${tag} data-l="es">${es}</${tag}>`;
 const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
-const fixApp = (h) => h.replaceAll(LEGAL.CONTACT, EMAIL).replace(/confidentialite\.html#(en|es)/g, "confidentialite.html");
+const fixApp = (h) => h.replaceAll(LEGAL.CONTACT, EMAIL).replace(/confidentialite\.html#(en|es|de)/g, "confidentialite.html");
 const editor = {
   fr: `NOE est une application éditée par <b>GBH</b>, société par actions simplifiée au capital de 1 000 €, ${CO.street}, ${CO.city}, France — RCS Paris ${CO.siren}.`,
   en: `NOE is an app published by <b>GBH</b>, a French simplified joint-stock company (SAS) with a share capital of €1,000, ${CO.street}, ${CO.city}, France — Paris trade register ${CO.siren}.`,
   es: `NOE es una aplicación editada por <b>GBH</b>, sociedad por acciones simplificada francesa con un capital de 1.000 €, ${CO.street}, ${CO.city}, Francia — Registro Mercantil de París ${CO.siren}.`,
+  de: `NOE ist eine App von <b>GBH</b>, einer vereinfachten Aktiengesellschaft französischen Rechts (SAS) mit einem Kapital von 1.000 €, ${CO.street}, ${CO.city}, Frankreich — Handelsregister Paris ${CO.siren}.`,
 };
 
 function page({ file, title, desc, body, lang = null, alts = null, ld = null, noindex = false }) {
@@ -71,9 +75,9 @@ ${alts ? Object.entries(alts).map(([l, p]) => `<link rel="alternate" hreflang="$
 <link rel="stylesheet" href="/style.css">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
 <script>
-${lang ? `document.documentElement.className = "js";${file === "index.html" ? ' (function () { var h = { "#fr": "/fr/", "#es": "/es/" }[location.hash]; if (h) location.replace(h); })();' : ""}` : `/* Langue : #fr, #en ou #es dans l'adresse, sinon le dernier choix, sinon celle du navigateur (anglais par défaut). */
-(function () { var d = document.documentElement, h = (location.hash.match(/^#(fr|en|es)$/) || [])[1], l = h || ""; try { l = l || localStorage.getItem("noe-lang") || ""; } catch (e) {}
-  if (!l) { var n = (navigator.language || "en").slice(0, 2).toLowerCase(); l = n === "fr" || n === "es" ? n : "en"; } d.lang = l; d.className = "js"; })();`}
+${lang ? `document.documentElement.className = "js";${file === "index.html" ? ' (function () { var h = { "#fr": "/fr/", "#es": "/es/", "#de": "/de/" }[location.hash]; if (h) location.replace(h); })();' : ""}` : `/* Langue : #fr, #en ou #es dans l'adresse, sinon le dernier choix, sinon celle du navigateur (anglais par défaut). */
+(function () { var d = document.documentElement, h = (location.hash.match(/^#(fr|en|es|de)$/) || [])[1], l = h || ""; try { l = l || localStorage.getItem("noe-lang") || ""; } catch (e) {}
+  if (!l) { var n = (navigator.language || "en").slice(0, 2).toLowerCase(); l = n === "fr" || n === "es" || n === "de" ? n : "en"; } d.lang = l; d.className = "js"; })();`}
 </script>
 </head>
 <body>
@@ -98,7 +102,7 @@ ${body}
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><img src="/assets/noe-64.png" width="40" height="40" alt=""><div><b>NOE</b><br>${T("Apprends une langue en parlant.", "Learn a language by speaking.", "Aprende un idioma hablando.")}</div></div>
-    <p class="editor">${T(editor.fr, editor.en, editor.es)}</p>
+    <p class="editor">${ONE ? editor[ONE] : L3.map((l) => `<span data-l="${l}">${editor[l]}</span>`).join("")}</p>
     <div class="foot-row">
       <div>© ${YEAR} GBH · ${mail}</div>
       <nav aria-label="Liens">
@@ -149,7 +153,7 @@ const I = {
 
 // Langues proposées selon la langue du visiteur ; code → [drapeau, fr, en, es]
 const LANGS = { it: ["🇮🇹", "Italien", "Italian", "Italiano"], es: ["🇪🇸", "Espagnol", "Spanish", "Español"], en: ["🇬🇧", "Anglais", "English", "Inglés"], fr: ["🇫🇷", "Français", "French", "Francés"], de: ["🇩🇪", "Allemand", "German", "Alemán"], he: ["🇮🇱", "Hébreu", "Hebrew", "Hebreo"] };
-const ORDER = { en: ["es", "fr", "it", "de", "he"], fr: ["it", "en", "es", "de", "he"], es: ["en", "it", "fr", "de", "he"] };
+const ORDER = { en: ["es", "fr", "it", "de", "he"], fr: ["it", "en", "es", "de", "he"], es: ["en", "it", "fr", "de", "he"], de: ["en", "es", "it", "fr", "he"] };
 const hellos = [["Ciao!", "it"], ["¡Hola!", "es"], ["Hello!", "en"], ["Bonjour !", "fr"], ["שָׁלוֹם", "he"]];
 
 const steps = [
@@ -190,7 +194,7 @@ const extras = [
 ];
 
 // Prix : ceux de l'App Store (États-Unis pour l'anglais, zone euro pour le français et l'espagnol).
-const PRICE = { en: { p: ["$8.99", "$79.99"], e: ["$17.99", "$129.99"] }, fr: { p: ["9,99 €", "89,99 €"], e: ["19,99 €", "149,99 €"] }, es: { p: ["9,99 €", "89,99 €"], e: ["19,99 €", "149,99 €"] } };
+const PRICE = { en: { p: ["$8.99", "$79.99"], e: ["$17.99", "$129.99"] }, fr: { p: ["9,99 €", "89,99 €"], e: ["19,99 €", "149,99 €"] }, es: { p: ["9,99 €", "89,99 €"], e: ["19,99 €", "149,99 €"] }, de: { p: ["9,99 €", "89,99 €"], e: ["19,99 €", "149,99 €"] } };
 const plans = [
   ["Premium", "p", "Pour progresser tous les jours", "To improve every day", "Para progresar cada día",
     [["Toutes les leçons, sans limite", "All lessons, unlimited", "Todas las lecciones, sin límite"], ["20 minutes de conversation par jour", "20 minutes of conversation a day", "20 minutos de conversación al día"], ["Mode voiture, mains libres", "Hands-free car mode", "Modo coche, manos libres"], ["Toutes les langues incluses", "All languages included", "Todos los idiomas incluidos"]], true],
@@ -234,6 +238,7 @@ const HOME = {
   fr: ["NOE : apprendre une langue en parlant | App iPhone", "Apprends l'italien, l'anglais, l'espagnol, l'allemand ou l'hébreu en parlant : leçons courtes, corrections immédiates, personnages qui te répondent. 7 jours gratuits."],
   es: ["NOE: aprende idiomas hablando | App para iPhone", "Aprende inglés, italiano, francés, alemán o hebreo hablando: lecciones cortas, corrección al instante y personajes que te responden. 7 días gratis."],
 };
+HOME.de = ["NOE: Sprachen lernen durch Sprechen | iPhone-App", "Lerne Englisch, Spanisch, Italienisch, Französisch oder Hebräisch durch Sprechen: kurze Lektionen, sofortige Korrektur, KI-Figuren, die antworten. 7 Tage gratis."];
 const appLd = (l) => ({
   "@context": "https://schema.org", "@type": "MobileApplication", "@id": BASE + "#app", name: "NOE", alternateName: ["NOE: Learn Languages", "NOE Langues"], url: BASE + HOMES[l].slice(1), description: HOME[l][1],
   applicationCategory: "EducationalApplication", operatingSystem: "iOS 15.0 or later", downloadUrl: STORE, installUrl: STORE, sameAs: [STORE, "https://www.tiktok.com/@noe.langues"], inLanguage: l,
@@ -246,7 +251,7 @@ const webBtn = () => `<a class="btn" href="${APP}">${T("Ouvrir sur le web", "Ope
 const homePage = (l) => { ONE = l; const out = page({
   file: HOMES[l].slice(1) + "index.html", lang: l, alts: HOMES, title: HOME[l][0], desc: HOME[l][1], ld: appLd(l),
   body: `${l === "en" ? `
-<p class="suggest" data-suggest="fr" lang="fr" hidden><a href="/fr/">Voir NOE en français →</a></p><p class="suggest" data-suggest="es" lang="es" hidden><a href="/es/">Ver NOE en español →</a></p>` : ""}
+<p class="suggest" data-suggest="fr" lang="fr" hidden><a href="/fr/">Voir NOE en français →</a></p><p class="suggest" data-suggest="es" lang="es" hidden><a href="/es/">Ver NOE en español →</a></p><p class="suggest" data-suggest="de" lang="de" hidden><a href="/de/">NOE auf Deutsch ansehen →</a></p>` : ""}
 <section class="hero" aria-labelledby="h1">
   <div class="sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i></div>
   <div class="wrap">
@@ -399,12 +404,12 @@ ${C.levels.map((v) => `<section class="level"><h3><span class="lv">${v.cecr}</sp
 // Pages de texte en trois langues : un bloc par langue, le script affiche celle choisie.
 const docPage = (file, title, desc, blocks) => page({ file, title, desc, body: `<article class="doc"><div class="wrap">\n${L3.map((l) => `<div data-l="${l}" lang="${l}">${blocks[l]}</div>`).join("\n")}\n</div></article>` });
 const sections = (secs) => secs.map(([h, html]) => `<h2>${h}</h2>\n${fixApp(html)}`).join("\n");
-const LAST = { fr: "Dernière mise à jour", en: "Last updated", es: "Última actualización" };
+const LAST = { fr: "Dernière mise à jour", en: "Last updated", es: "Última actualización", de: "Zuletzt aktualisiert" };
 
 const help = docPage("aide.html", "Help and support — NOE", "NOE help: sign-in, microphone, voices, reminders, subscription, progress and account deletion. Contact: " + EMAIL, Object.fromEntries(L3.map((l) => {
   const H = LEGAL.HELP[l];
-  const contactBox = { fr: ["Nous écrire", "Réponse sous deux jours ouvrés."], en: ["Email us", "We reply within two business days."], es: ["Escríbenos", "Respondemos en dos días laborables."] }[l];
-  return [l, `<p class="eyebrow">${{ fr: "Assistance", en: "Support", es: "Soporte" }[l]}</p><h1>${H.title}</h1><p class="lead">${fixApp(H.intro)}</p>
+  const contactBox = { fr: ["Nous écrire", "Réponse sous deux jours ouvrés."], en: ["Email us", "We reply within two business days."], es: ["Escríbenos", "Respondemos en dos días laborables."], de: ["Schreib uns", "Wir antworten innerhalb von zwei Werktagen."] }[l];
+  return [l, `<p class="eyebrow">${{ fr: "Assistance", en: "Support", es: "Soporte", de: "Support" }[l]}</p><h1>${H.title}</h1><p class="lead">${fixApp(H.intro)}</p>
 <div class="help-contact"><div><b>${contactBox[0]}</b><br><span class="big">${mail}</span><br><span class="muted">${contactBox[1]}</span></div></div>
 ${sections(H.sections)}`];
 })));
@@ -413,6 +418,7 @@ const SITE_PRIV = {
   fr: ["Ce site (noelang.app)", "Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. L'hébergeur (GitHub Pages) reçoit l'adresse IP de votre appareil pour afficher les pages et peut la garder brièvement dans ses journaux, pour la sécurité. Les polices sont hébergées sur ce site. Votre choix de langue reste dans votre navigateur."],
   en: ["This website (noelang.app)", "This website sets no cookies and uses no analytics. The host (GitHub Pages) receives your device's IP address to serve the pages and may keep it briefly in its logs for security. Fonts are hosted on this site. Your language choice stays in your browser."],
   es: ["Este sitio (noelang.app)", "Este sitio no usa cookies ni herramientas de medición de audiencia. El alojamiento (GitHub Pages) recibe la dirección IP de tu dispositivo para mostrar las páginas y puede guardarla brevemente en sus registros, por seguridad. Las fuentes se alojan en este sitio. Tu elección de idioma se queda en tu navegador."],
+  de: ["Diese Website (noelang.app)", "Diese Website setzt keine Cookies und verwendet keine Analysetools. Der Hoster (GitHub Pages) erhält die IP-Adresse deines Geräts, um die Seiten auszuliefern, und kann sie aus Sicherheitsgründen kurzzeitig in seinen Protokollen speichern. Die Schriften werden auf dieser Website gehostet. Deine Sprachauswahl bleibt in deinem Browser."],
 };
 const privacy = docPage("confidentialite.html", "Privacy policy — NOE", "NOE privacy policy: data used, purposes, providers, retention, your rights and account deletion.", Object.fromEntries(L3.map((l) => {
   const P = LEGAL.PRIVACY[l];
@@ -424,10 +430,11 @@ ${sections(P.sections)}
 const factRows = (l) => {
   const k = { fr: ["Dénomination", "Forme", "Capital social", "Siège social", "Immatriculation", "N° de TVA", "Directeur de la publication", "président"],
     en: ["Legal name", "Legal form", "Share capital", "Registered office", "Registration", "VAT number", "Publication director", "President"],
-    es: ["Denominación", "Forma jurídica", "Capital social", "Domicilio social", "Registro", "N.º de IVA", "Director de la publicación", "presidente"] }[l];
+    es: ["Denominación", "Forma jurídica", "Capital social", "Domicilio social", "Registro", "N.º de IVA", "Director de la publicación", "presidente"],
+    de: ["Firma", "Rechtsform", "Stammkapital", "Sitz", "Registereintrag", "USt-IdNr.", "Verantwortlich für den Inhalt", "Präsident"] }[l];
   return `<dl class="facts">
   <div><dt>${k[0]}</dt><dd>${CO.name}</dd></div><div><dt>${k[1]}</dt><dd>${CO.form[l]}</dd></div><div><dt>${k[2]}</dt><dd>${CO.capital[l]}</dd></div>
-  <div><dt>${k[3]}</dt><dd>${CO.street}, ${CO.city}, ${l === "es" ? "Francia" : "France"}</dd></div><div><dt>${k[4]}</dt><dd>${CO.rcs} · SIRET ${CO.siret}</dd></div>
+  <div><dt>${k[3]}</dt><dd>${CO.street}, ${CO.city}, ${{ es: "Francia", de: "Frankreich" }[l] || "France"}</dd></div><div><dt>${k[4]}</dt><dd>${CO.rcs} · SIRET ${CO.siret}</dd></div>
   <div><dt>${k[5]}</dt><dd>${CO.vat}</dd></div><div><dt>${k[6]}</dt><dd>${CO.president}, ${k[7]}</dd></div><div><dt>Contact</dt><dd>${mail}</dd></div></dl>`;
 };
 const LG = {
@@ -437,6 +444,8 @@ const LG = {
     ipTxt: "The NOE name, the Lino mascot, texts, lessons and visuals belong to GBH. Any reproduction without written permission is prohibited. The Nunito typeface is used under the SIL Open Font License." },
   es: { t: "Aviso legal", ed: "Editor", host: "Alojamiento", hostTxt: "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos.", ip: "Propiedad intelectual",
     ipTxt: "El nombre NOE, la mascota Lino, los textos, las lecciones y los elementos visuales pertenecen a GBH. Queda prohibida cualquier reproducción sin autorización escrita. La fuente Nunito se usa bajo la licencia SIL Open Font License." },
+  de: { t: "Impressum", ed: "Anbieter", host: "Hosting", hostTxt: "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.", ip: "Geistiges Eigentum",
+    ipTxt: "Der Name NOE, das Maskottchen Lino, die Texte, Lektionen und Bilder gehören GBH. Jede Vervielfältigung ohne schriftliche Genehmigung ist untersagt. Die Schrift Nunito wird unter der SIL Open Font License verwendet." },
 };
 const legal = docPage("mentions-legales.html", "Legal notice — NOE", "Legal notice for NOE, an app published by GBH (SAS, Paris trade register 934 041 229).", Object.fromEntries(L3.map((l) => [l,
   `<p class="eyebrow">NOE · GBH</p><h1>${LG[l].t}</h1><p class="lead">${editor[l]}</p><h2>${LG[l].ed}</h2>${factRows(l)}<h2>${LG[l].host}</h2><p>${LG[l].hostTxt}</p><h2>${LG[l].ip}</h2><p>${LG[l].ipTxt}</p>`])));
@@ -447,14 +456,15 @@ const notFound = page({
 });
 
 const put = (dir, html) => { if (dir) mkdirSync(dir, { recursive: true }); writeFileSync(`${dir ? dir + "/" : ""}index.html`, html); };
-put("", homePage("en")); put("fr", homePage("fr")); put("es", homePage("es"));
+put("", homePage("en")); put("fr", homePage("fr")); put("es", homePage("es")); put("de", homePage("de"));
 for (const c of LEARN) put(c.slug, learnPage(c));
 writeFileSync("aide.html", help);
 writeFileSync("confidentialite.html", privacy);
 writeFileSync("mentions-legales.html", legal);
 writeFileSync("404.html", notFound);
 writeFileSync("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
-writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "fr/", "es/", ...LEARN.map((c) => c.slug + "/"), "aide.html", "confidentialite.html", "mentions-legales.html"].map((p) => `  <url><loc>${BASE}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "fr/", "es/", "de/", ...LEARN.map((c) => c.slug + "/"), "aide.html", "confidentialite.html", "mentions-legales.html"].map((p) => `  <url><loc>${BASE}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 if (DOMAIN) writeFileSync("CNAME", DOMAIN + "\n"); else if (existsSync("CNAME")) rmSync("CNAME");
 writeFileSync(".nojekyll", "");
 console.log(`Site construit pour ${BASE} (contact : ${EMAIL})`);
+if (MISSING.size) { console.error("Allemand manquant :\n" + JSON.stringify([...MISSING], null, 1)); process.exitCode = 1; }

@@ -40,9 +40,10 @@ p { margin: 0 0 1em; }
 .skip:focus { left: 12px; }
 
 /* Langues : une seule visible à la fois. */
-html[lang="fr"] [data-l="en"], html[lang="fr"] [data-l="es"],
-html[lang="en"] [data-l="fr"], html[lang="en"] [data-l="es"],
-html[lang="es"] [data-l="fr"], html[lang="es"] [data-l="en"] { display: none !important; }
+html[lang="fr"] [data-l]:not([data-l="fr"]),
+html[lang="en"] [data-l]:not([data-l="en"]),
+html[lang="es"] [data-l]:not([data-l="es"]),
+html[lang="de"] [data-l]:not([data-l="de"]) { display: none !important; }
 
 /* En-tête */
 .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s, background .2s; }

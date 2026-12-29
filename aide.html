@@ -26,24 +26,24 @@
 
 <script>
 /* Langue : #fr, #en ou #es dans l'adresse, sinon le dernier choix, sinon celle du navigateur (anglais par défaut). */
-(function () { var d = document.documentElement, h = (location.hash.match(/^#(fr|en|es)$/) || [])[1], l = h || ""; try { l = l || localStorage.getItem("noe-lang") || ""; } catch (e) {}
-  if (!l) { var n = (navigator.language || "en").slice(0, 2).toLowerCase(); l = n === "fr" || n === "es" ? n : "en"; } d.lang = l; d.className = "js"; })();
+(function () { var d = document.documentElement, h = (location.hash.match(/^#(fr|en|es|de)$/) || [])[1], l = h || ""; try { l = l || localStorage.getItem("noe-lang") || ""; } catch (e) {}
+  if (!l) { var n = (navigator.language || "en").slice(0, 2).toLowerCase(); l = n === "fr" || n === "es" || n === "de" ? n : "en"; } d.lang = l; d.className = "js"; })();
 </script>
 </head>
 <body>
-<a class="skip" href="#main"><span data-l="fr">Aller au contenu</span><span data-l="en">Skip to content</span><span data-l="es">Ir al contenido</span></a>
+<a class="skip" href="#main"><span data-l="de">Zum Inhalt springen</span><span data-l="fr">Aller au contenu</span><span data-l="en">Skip to content</span><span data-l="es">Ir al contenido</span></a>
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="/" aria-label="NOE"><img src="/assets/noe-64.png" width="34" height="34" alt="">NOE</a>
     <nav class="nav" aria-label="Navigation">
-      <a class="opt" href="/#how"><span data-l="fr">Comment ça marche</span><span data-l="en">How it works</span><span data-l="es">Cómo funciona</span></a>
-      <a class="opt" href="/#plans"><span data-l="fr">Formules</span><span data-l="en">Pricing</span><span data-l="es">Precios</span></a>
-      <a class="opt" href="/aide.html"><span data-l="fr">Aide</span><span data-l="en">Help</span><span data-l="es">Ayuda</span></a>
+      <a class="opt" href="/#how"><span data-l="de">So funktioniert's</span><span data-l="fr">Comment ça marche</span><span data-l="en">How it works</span><span data-l="es">Cómo funciona</span></a>
+      <a class="opt" href="/#plans"><span data-l="de">Preise</span><span data-l="fr">Formules</span><span data-l="en">Pricing</span><span data-l="es">Precios</span></a>
+      <a class="opt" href="/aide.html"><span data-l="de">Hilfe</span><span data-l="fr">Aide</span><span data-l="en">Help</span><span data-l="es">Ayuda</span></a>
     </nav>
     <div class="langs-switch" role="group" aria-label="Langue · Language · Idioma">
-      <button type="button" data-set="fr" lang="fr">FR</button><button type="button" data-set="en" lang="en">EN</button><button type="button" data-set="es" lang="es">ES</button>
+      <button type="button" data-set="fr" lang="fr">FR</button><button type="button" data-set="en" lang="en">EN</button><button type="button" data-set="es" lang="es">ES</button><button type="button" data-set="de" lang="de">DE</button>
     </div>
-    <a class="btn primary sm try" href="https://apps.apple.com/app/id6837946015"><span data-l="fr">Télécharger</span><span data-l="en">Get the app</span><span data-l="es">Descargar</span></a>
+    <a class="btn primary sm try" href="https://apps.apple.com/app/id6837946015"><span data-l="de">App laden</span><span data-l="fr">Télécharger</span><span data-l="en">Get the app</span><span data-l="es">Descargar</span></a>
   </div>
 </header>
 <main id="main">
@@ -102,20 +102,38 @@
 <p><b>Perfil → Eliminar mi cuenta y mis datos</b> y confirma. Todo se borra de inmediato. También puedes escribirnos para pedirlo.</p>
 <h2>Privacidad</h2>
 <p>Consulta la <a href="confidentialite.html">política de privacidad</a>.</p></div>
+<div data-l="de" lang="de"><p class="eyebrow">Support</p><h1>Hilfe</h1><p class="lead">Eine Frage zu NOE? Hier findest du die Antworten auf die häufigsten. Für alles andere schreib uns an <a href="mailto:contact@noelang.app">contact@noelang.app</a>, wir antworten dir so schnell wie möglich.</p>
+<div class="help-contact"><div><b>Schreib uns</b><br><span class="big"><a href="mailto:contact@noelang.app">contact@noelang.app</a></span><br><span class="muted">Wir antworten innerhalb von zwei Werktagen.</span></div></div>
+<h2>Ich kann mich nicht anmelden</h2>
+<p>Prüfe die E-Mail-Adresse, mit der du dich registriert hast. Passwort vergessen: Tippe auf dem Anmeldebildschirm auf „Passwort vergessen“ und folge dem Link, den du per E-Mail erhältst (schau auch im Spam-Ordner nach).</p>
+<h2>Das Mikrofon funktioniert nicht</h2>
+<p>Erlaube NOE den Zugriff auf das Mikrofon: auf dem iPhone unter <b>Einstellungen → NOE → Mikrofon</b>; auf Android unter <b>Einstellungen → Apps → NOE → Berechtigungen → Mikrofon</b>. Im Browser erlaubst du das Mikrofon für die Website (Symbol links neben der Adresse).</p>
+<h2>Ich höre die Stimmen nicht</h2>
+<p>Dreh die Lautstärke hoch und prüfe auf dem iPhone, dass der Stummmodus ausgeschaltet ist. Wenn die natürliche Stimme nicht verfügbar ist, verwendet die App die Stimme deines Telefons.</p>
+<h2>Erinnerungen</h2>
+<p>Aktiviere sie unter <b>Profil → Erinnerungen</b> und wähle die Uhrzeit. Zum Abschalten: an derselben Stelle oder in den Benachrichtigungseinstellungen deines Telefons. Höchstens eine Erinnerung pro Tag, und keine mehr, sobald du geübt hast.</p>
+<h2>Mein Abo</h2>
+<p>Im Web: <b>Profil → Mein Abo verwalten</b>, um den Tarif zu wechseln, die Karte zu aktualisieren oder zu kündigen. Abo in der iPhone-App abgeschlossen: <b>Einstellungen → [dein Name] → Abonnements</b>. Auf Android: <b>Google Play → Profil → Zahlungen und Abos</b>. Die Kündigung wird zum Ende des bezahlten Zeitraums wirksam.</p>
+<h2>Mein Fortschritt ist verschwunden</h2>
+<p>Melde dich mit demselben Konto an: Dein Fortschritt wird online gespeichert und erscheint auf jedem Gerät wieder. Wenn du offline warst, wird er synchronisiert, sobald du wieder Netz hast.</p>
+<h2>Mein Konto löschen</h2>
+<p><b>Profil → Mein Konto und meine Daten löschen</b>, dann bestätigen. Alles wird sofort gelöscht. Du kannst uns auch schreiben, um es zu beantragen.</p>
+<h2>Datenschutz</h2>
+<p>Siehe die <a href="confidentialite.html">Datenschutzerklärung</a>.</p></div>
 </div></article>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><img src="/assets/noe-64.png" width="40" height="40" alt=""><div><b>NOE</b><br><span data-l="fr">Apprends une langue en parlant.</span><span data-l="en">Learn a language by speaking.</span><span data-l="es">Aprende un idioma hablando.</span></div></div>
-    <p class="editor"><span data-l="fr">NOE est une application éditée par <b>GBH</b>, société par actions simplifiée au capital de 1 000 €, 23 rue d'Anjou, 75008 Paris, France — RCS Paris 934 041 229.</span><span data-l="en">NOE is an app published by <b>GBH</b>, a French simplified joint-stock company (SAS) with a share capital of €1,000, 23 rue d'Anjou, 75008 Paris, France — Paris trade register 934 041 229.</span><span data-l="es">NOE es una aplicación editada por <b>GBH</b>, sociedad por acciones simplificada francesa con un capital de 1.000 €, 23 rue d'Anjou, 75008 Paris, Francia — Registro Mercantil de París 934 041 229.</span></p>
+    <div class="foot-brand"><img src="/assets/noe-64.png" width="40" height="40" alt=""><div><b>NOE</b><br><span data-l="de">Lerne eine Sprache durch Sprechen.</span><span data-l="fr">Apprends une langue en parlant.</span><span data-l="en">Learn a language by speaking.</span><span data-l="es">Aprende un idioma hablando.</span></div></div>
+    <p class="editor"><span data-l="fr">NOE est une application éditée par <b>GBH</b>, société par actions simplifiée au capital de 1 000 €, 23 rue d'Anjou, 75008 Paris, France — RCS Paris 934 041 229.</span><span data-l="en">NOE is an app published by <b>GBH</b>, a French simplified joint-stock company (SAS) with a share capital of €1,000, 23 rue d'Anjou, 75008 Paris, France — Paris trade register 934 041 229.</span><span data-l="es">NOE es una aplicación editada por <b>GBH</b>, sociedad por acciones simplificada francesa con un capital de 1.000 €, 23 rue d'Anjou, 75008 Paris, Francia — Registro Mercantil de París 934 041 229.</span><span data-l="de">NOE ist eine App von <b>GBH</b>, einer vereinfachten Aktiengesellschaft französischen Rechts (SAS) mit einem Kapital von 1.000 €, 23 rue d'Anjou, 75008 Paris, Frankreich — Handelsregister Paris 934 041 229.</span></p>
     <div class="foot-row">
       <div>© 2026 GBH · <a href="mailto:contact@noelang.app">contact@noelang.app</a></div>
       <nav aria-label="Liens">
         
         <a href="https://apps.apple.com/app/id6837946015">App Store</a>
-        <a href="/aide.html"><span data-l="fr">Aide et assistance</span><span data-l="en">Help and support</span><span data-l="es">Ayuda y soporte</span></a>
-        <a href="/confidentialite.html"><span data-l="fr">Confidentialité</span><span data-l="en">Privacy</span><span data-l="es">Privacidad</span></a>
-        <a href="/mentions-legales.html"><span data-l="fr">Mentions légales</span><span data-l="en">Legal notice</span><span data-l="es">Aviso legal</span></a>
+        <a href="/aide.html"><span data-l="de">Hilfe und Support</span><span data-l="fr">Aide et assistance</span><span data-l="en">Help and support</span><span data-l="es">Ayuda y soporte</span></a>
+        <a href="/confidentialite.html"><span data-l="de">Datenschutz</span><span data-l="fr">Confidentialité</span><span data-l="en">Privacy</span><span data-l="es">Privacidad</span></a>
+        <a href="/mentions-legales.html"><span data-l="de">Impressum</span><span data-l="fr">Mentions légales</span><span data-l="en">Legal notice</span><span data-l="es">Aviso legal</span></a>
       </nav>
     </div>
   </div>
